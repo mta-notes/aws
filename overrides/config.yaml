@@ -1,0 +1,9 @@
+# מתמזג לתוך quartz.config.yaml של הבסיס (plugins ממוזג לפי source).
+plugins:
+  # תיבות ההבלטה של Callout Studio: הצבעים והאייקונים, וגם תיבות השורה
+  # ([!שאלה], [!תשובה]) שבלעדיו מוצגות כטקסט. ההגדרות שלו בעמוד
+  # content/callout-studio-quartz.md, ש-scripts/import-notes.mjs מעתיק מהכספת.
+  # זה מה ש-"npx quartz plugin add github:Callout-Studio/quartz" היה כותב, אבל כאן
+  # quartz.config.yaml ו-quartz.lock.json נבנים מחדש בכל בנייה, ולכן התוסף כתוב כאן.
+  - source: "github:Callout-Studio/quartz"
+    enabled: true

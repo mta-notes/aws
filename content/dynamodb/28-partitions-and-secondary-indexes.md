@@ -1,0 +1,112 @@
+---
+title: "Partitions ו־secondary indexes"
+group: "NoSQL עם DynamoDB"
+topic: 8
+description: "איך DynamoDB מחלק נתונים ל-partitions לפי ה-hash של ה-partition key, ושני סוגי ה-secondary indexes - local ו-global."
+---
+
+## 28.1 Partitions
+
+> [!הגדרה] Partition
+> **הקצאה של אחסון** לטבלה. היא מגובה בכונני **SSD** (solid state drives), ומשוכפלת **אוטומטית על פני כמה Availability Zones** ב־Region. את ניהול ה־partitions DynamoDB עושה **לגמרי בעצמו**.
+
+![[deck5-slide24.png]]
+
+> [!חשוב] ה־partition key קובע את ה־partition
+> נתוני הטבלה נשמרים ב־partitions **לפי ה־partition key**.
+> - **Simple primary key:** DynamoDB שומר ומחזיר כל פריט לפי **ערך ה־partition key** שלו.
+> - **Composite primary key:** DynamoDB שומר את כל הפריטים עם **אותו partition key** **קרוב פיזית** זה לזה, ו**ממיין** אותם בתוך ה־partition לפי ה־sort key.
+
+> [!למבחן] שמות נוספים
+> - ה־**partition key** נקרא גם **hash attribute**.
+> - ה־**sort key** נקרא גם **range attribute**.
+
+## 28.2 דוגמה: simple primary key
+
+![[deck5-slide25.png]]
+
+לטבלה `Pets` יש **simple primary key** (‏`AnimalType`), והיא מתפרסת על כמה partitions.
+
+> [!הגדרה] Hash function
+> פונקציה של DynamoDB שמקבלת את **ערך ה־partition key** כקלט, והפלט שלה **קובע לאיזה partition** הנתונים ייכנסו.
+
+כשמוסיפים פריט, DynamoDB מחשב את ה־**hash** של ה־partition key (כאן, של המחרוזת `Dog`) כדי לקבוע באיזה partition לשים אותו. שימו לב: **הפריטים לא נשמרים בסדר ממוין**.
+
+## 28.3 דוגמה: composite primary key
+
+![[deck5-slide26.png]]
+
+עכשיו ל־`Pets` יש **composite primary key**: ‏`AnimalType` (‏partition key) ו־`Name` (‏sort key).
+
+1. DynamoDB שוב מחשב את ה־hash של ה־partition key, כדי לקבוע באיזה partition לשים את הפריט.
+2. ב־partition הזה כבר יש כמה פריטים עם אותו partition key.
+3. לכן DynamoDB שומר את הפריט החדש **בין הפריטים עם אותו partition key**, **בסדר עולה לפי ה־sort key**.
+
+בדוגמה, הפריט עם `Dog` ו־`Rover` נכתב בין `Fido` ל־`Spot`.
+
+> [!למבחן] סיכום partitions
+> - עם **simple primary key**, ה־key קובע לאיזה partition הפריט נכנס.
+> - עם **composite primary key**, ה־partition key **עדיין** קובע את ה־partition, אבל **הסדר בתוכו** נקבע לפי ה־sort key.
+> - **המפתח לא כותב את פונקציית ה־hash**: DynamoDB משתמש בפונקציה **פנימית** משלו.
+
+## 28.4 Secondary indexes
+
+> [!מוטיבציה] הבעיה
+> שאילתה רגילה עובדת לפי ה־**primary key**. מה אם רוצים לחפש לפי **attributes אחרים**?
+
+> [!הגדרה] Secondary index
+> אינדקס שמגדיר **key חלופי** (alternate key), כדי להריץ שאילתות לפי attributes **שאינם חלק מה־primary key** של הטבלה, בנוסף לשאילתות לפי ה־primary key.
+
+![[deck5-slide29.png]]
+
+secondary index מכיל:
+
+- את ה־attributes של ה־**key החלופי**.
+- את ה־attributes של ה־**primary key** (‏partition key ו־sort key).
+- **תת־קבוצה אופציונלית** של attributes אחרים מטבלת הבסיס (**projected attributes**). כשיוצרים אינדקס, קובעים אילו attributes **יועתקו** (projected) אליו. לכל הפחות, DynamoDB מעתיק את attributes ה־key.
+
+## 28.5 Local מול global
+
+![[deck5-slide30.png]]
+
+> [!הגדרה] Local secondary index (LSI)
+> אינדקס עם **אותו partition key** כמו טבלת הבסיס, אבל **sort key שונה**. הוא **local** כי כל partition שלו מוגבל ל־partition של טבלת הבסיס עם אותו ערך partition key.
+
+> [!הגדרה] Global secondary index (GSI)
+> אינדקס עם partition key ו־sort key, ש**שניהם יכולים להיות שונים** מה־keys של טבלת הבסיס. הוא **global** כי שאילתות עליו יכולות להתפרס על **כל הנתונים** בטבלה, **בכל ה־partitions**.
+
+> [!למבחן] LSI מול GSI
+> | | **Local secondary index** | **Global secondary index** |
+> | --- | --- | --- |
+> | **Partition key** | **אותו** כמו בטבלה | יכול להיות **שונה** |
+> | **Sort key** | **שונה** (כל attribute סקלרי) | יכול להיות **שונה** |
+> | **טווח** | partition אחד של הטבלה | כל הנתונים, בכל ה־partitions |
+> | **מגבלת גודל** | סך הפריטים המאונדקסים לכל ערך partition key **עד 10 GB** | **אין** מגבלת גודל |
+> | **Provisioned throughput** | **משותף** עם הטבלה | **נפרד**, הגדרות קריאה/כתיבה משלו |
+> | **כמה אפשר לטבלה** | עד **5** | עד **20** (ברירת מחדל) |
+
+## 28.6 דוגמאות
+
+לטבלה `Music` יש partition key ‏`Artist` ו־sort key ‏`SongTitle`. אפשר לשאול לפי `Artist`, או לפי `Artist` ו־`SongTitle`.
+
+> [!דוגמה] LSI: לפי אמן ואלבום
+> ![[deck5-slide31.png]]
+>
+> רוצים לשאול לפי `Artist` **ו־`AlbumTitle`**. יוצרים **local secondary index** בשם `ArtistAlbumTitle` מטבלת `Music`: **אותו partition key** (‏`Artist`), אבל **sort key אחר** (‏`AlbumTitle`).
+
+> [!דוגמה] GSI: לפי ז'אנר ואלבום
+> ![[deck5-slide32.png]]
+>
+> רוצים לשאול לפי `Genre` ו־`AlbumTitle`. **אי אפשר** לעשות את זה על טבלת `Music`. לכן יוצרים **global secondary index** בשם `GenreAlbumTitle`, שבו `Genre` הוא ה־partition key ו־`AlbumTitle` הוא ה־sort key, ושואלים את האינדקס כמעט כמו שואלים את הטבלה.
+>
+> שימו לב: השילוב של `Genre` ו־`AlbumTitle` **לא חייב להיות ייחודי**, כי כמה אלבומים יכולים להיות באותו ז'אנר.
+
+> [!tip] איך מחליטים
+> אם ה־partition key **נשאר אותו דבר** ורק רוצים למיין או לחפש לפי attribute אחר → **LSI**. אם צריך **partition key אחר** → **GSI**.
+
+> [!אמלק] אמל"ק
+> - **Partition** = הקצאת אחסון לטבלה, על SSD, משוכפלת בין AZs, ומנוהלת לגמרי על ידי DynamoDB.
+> - ה־**hash** של ה־**partition key** (‏hash attribute) קובע את ה־partition. עם composite key, הפריטים באותו partition **ממוינים לפי ה־sort key** (‏range attribute).
+> - **Secondary index** = key חלופי לשאילתות לפי attributes שאינם ב־primary key, עם projected attributes.
+> - **LSI** = אותו partition key, sort key שונה, עד 10 GB לכל ערך partition key, throughput משותף, עד 5.
+> - **GSI** = partition key ו־sort key שונים, על כל הנתונים, בלי מגבלת גודל, throughput נפרד, עד 20.
