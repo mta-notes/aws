@@ -25,7 +25,7 @@ https://{restapi_id}.execute-api.{region}.amazonaws.com/{stage_name}/
 | --- | --- |
 | `{restapi_id}` | **המזהה** של ה־API |
 | `{region}` | ה־**Region** של AWS |
-| `{stage_name}` | **שם ה־stage** של הפריסה (נרחיב [[rest-apis/36-deployment-and-access-control#36.1 Stages|בחלק 36]]) |
+| `{stage_name}` | **שם ה־stage** של הפריסה (נרחיב [[rest-apis/36-deployment-and-access-control#36.1 Stages\|בחלק 36]]) |
 
 ## 34.2 דוגמה: HTTP API שמחובר ל־Lambda
 
