@@ -1,0 +1,878 @@
+{
+  "callouts": [
+    {
+      "builtIn": false,
+      "colorDark": "#e879f9",
+      "colorLight": "#a21caf",
+      "customized": true,
+      "defaultFolded": false,
+      "displayName": "אמלק",
+      "foldable": false,
+      "icon": {
+        "type": "lucide",
+        "value": "zap"
+      },
+      "id": "אמלק",
+      "source": "user"
+    },
+    {
+      "builtIn": false,
+      "colorDark": "#60a5fa",
+      "colorLight": "#1d4ed8",
+      "customized": true,
+      "defaultFolded": false,
+      "displayName": "הגדרה",
+      "foldable": false,
+      "icon": {
+        "type": "lucide",
+        "value": "book-open"
+      },
+      "id": "הגדרה",
+      "source": "user"
+    },
+    {
+      "builtIn": false,
+      "colorDark": "#f472b6",
+      "colorLight": "#be185d",
+      "customized": true,
+      "defaultFolded": false,
+      "displayName": "למבחן",
+      "foldable": false,
+      "icon": {
+        "type": "lucide",
+        "value": "graduation-cap"
+      },
+      "id": "למבחן",
+      "source": "user"
+    },
+    {
+      "builtIn": false,
+      "colorDark": "#fb923c",
+      "colorLight": "#b93c0a",
+      "customized": true,
+      "defaultFolded": false,
+      "displayName": "מלכודת",
+      "foldable": false,
+      "icon": {
+        "type": "lucide",
+        "value": "triangle-alert"
+      },
+      "id": "מלכודת",
+      "source": "user"
+    },
+    {
+      "builtIn": false,
+      "colorDark": "#d6b08a",
+      "colorLight": "#7a5638",
+      "customized": true,
+      "defaultFolded": false,
+      "displayName": "פלשבק",
+      "foldable": false,
+      "icon": {
+        "type": "lucide",
+        "value": "history"
+      },
+      "id": "פלשבק",
+      "source": "user"
+    },
+    {
+      "builtIn": false,
+      "colorDark": "#facc15",
+      "colorLight": "#946000",
+      "customized": true,
+      "defaultFolded": false,
+      "displayName": "שאלה",
+      "foldable": false,
+      "icon": {
+        "type": "lucide",
+        "value": "message-circle-question"
+      },
+      "id": "שאלה",
+      "source": "user"
+    },
+    {
+      "builtIn": false,
+      "colorDark": "#4ade80",
+      "colorLight": "#13763a",
+      "customized": true,
+      "defaultFolded": false,
+      "displayName": "תשובה",
+      "foldable": false,
+      "icon": {
+        "type": "lucide",
+        "value": "message-circle-check"
+      },
+      "id": "תשובה",
+      "source": "user"
+    },
+    {
+      "builtIn": false,
+      "colorDark": "#22d3ee",
+      "colorLight": "#0e7490",
+      "customized": true,
+      "defaultFolded": false,
+      "displayName": "מוטיבציה",
+      "foldable": false,
+      "icon": {
+        "type": "lucide",
+        "value": "lightbulb"
+      },
+      "id": "מוטיבציה",
+      "source": "user"
+    },
+    {
+      "builtIn": false,
+      "colorDark": "#94a3b8",
+      "colorLight": "#64748b",
+      "customized": true,
+      "defaultFolded": true,
+      "displayName": "לא קריטי",
+      "foldable": true,
+      "icon": {
+        "type": "lucide",
+        "value": "eye-off"
+      },
+      "id": "לא-קריטי",
+      "source": "user"
+    },
+    {
+      "builtIn": false,
+      "colorDark": "#a78bfa",
+      "colorLight": "#6d28d9",
+      "customized": true,
+      "defaultFolded": false,
+      "displayName": "דוגמה",
+      "foldable": false,
+      "icon": {
+        "type": "lucide",
+        "value": "sparkles"
+      },
+      "id": "דוגמה",
+      "source": "user"
+    },
+    {
+      "builtIn": false,
+      "colorDark": "#818cf8",
+      "colorLight": "#4338ca",
+      "customized": true,
+      "defaultFolded": false,
+      "displayName": "מעבדה",
+      "foldable": false,
+      "icon": {
+        "type": "lucide",
+        "value": "flask-conical"
+      },
+      "id": "מעבדה",
+      "source": "user"
+    },
+    {
+      "builtIn": false,
+      "colorDark": "#f87171",
+      "colorLight": "#b91c1c",
+      "customized": true,
+      "defaultFolded": false,
+      "displayName": "חשוב",
+      "foldable": false,
+      "icon": {
+        "type": "lucide",
+        "value": "circle-alert"
+      },
+      "id": "חשוב",
+      "source": "user"
+    }
+  ],
+  "settings": {
+    "autocomplete": {
+      "enabled": true
+    },
+    "competitorImportBannerHandled": false,
+    "contextMenu": {
+      "enabled": true,
+      "items": {
+        "heading": [
+          {
+            "enabled": true,
+            "id": "cutSection"
+          },
+          {
+            "enabled": true,
+            "id": "copySection"
+          },
+          {
+            "enabled": true,
+            "id": "deleteSection"
+          },
+          {
+            "enabled": true,
+            "id": "edit"
+          },
+          {
+            "enabled": true,
+            "id": "openSettings"
+          }
+        ],
+        "inline": [
+          {
+            "enabled": true,
+            "id": "edit"
+          },
+          {
+            "enabled": true,
+            "id": "openSettings"
+          }
+        ],
+        "regular": [
+          {
+            "enabled": true,
+            "id": "copyMarkdown"
+          },
+          {
+            "enabled": true,
+            "id": "foldDefaults"
+          },
+          {
+            "enabled": true,
+            "id": "edit"
+          },
+          {
+            "enabled": true,
+            "id": "openSettings"
+          }
+        ]
+      }
+    },
+    "customCommands": [],
+    "customPalettes": [],
+    "disabledFixedCommands": [],
+    "fallbackCalloutId": "note",
+    "globalStyle": {
+      "alignContentWithTitle": false,
+      "borderRadius": 4,
+      "borderSides": {
+        "bottom": false,
+        "left": false,
+        "right": false,
+        "top": false
+      },
+      "borderWidth": 2.5,
+      "contentScale": 1,
+      "heading": {
+        "borderRadius": 4,
+        "borderSides": {
+          "bottom": false,
+          "left": false,
+          "right": false,
+          "top": false
+        },
+        "borderWidth": 1.5,
+        "marginTop": 0.5,
+        "paddingBottom": 0.25,
+        "paddingTop": 0.25
+      },
+      "inline": {
+        "borderRadius": 16,
+        "borderSides": {
+          "bottom": false,
+          "left": false,
+          "right": false,
+          "top": false
+        },
+        "borderWidth": 1.5,
+        "fontScale": 1
+      },
+      "titleScale": 1
+    },
+    "headingCallouts": {
+      "enabled": true,
+      "refCleanTitles": true,
+      "refShowIcon": true,
+      "showFoldArrow": true
+    },
+    "iconLibraries": {
+      "hidden": [],
+      "order": [
+        "lucide",
+        "material",
+        "tabler",
+        "emoji",
+        "octicons",
+        "fa",
+        "rpg-awesome",
+        "simple-icons",
+        "image"
+      ]
+    },
+    "iconSources": {
+      "lastCategory": {
+        "material": ""
+      },
+      "lastEmojiSkinTone": 0,
+      "materialStyleDefault": "rounded",
+      "materialWeightDefault": 300
+    },
+    "inlineCallouts": {
+      "allowContent": true,
+      "enabled": true
+    },
+    "language": "auto",
+    "metadataColors": {
+      "enabled": true
+    },
+    "quickInsertSource": "all",
+    "suggestions": {
+      "callouts": true,
+      "metadata": true,
+      "metadataWords": [],
+      "themeCallouts": true,
+      "themeMetadata": true
+    },
+    "themeCalloutStyles": {
+      "enabled": true
+    },
+    "userImages": [],
+    "welcomeSeen": false
+  },
+  "version": 5,
+  "calloutStudioSync": {
+    "version": 2,
+    "stamps": {
+      "[\"settings\",\"iconLibraries\",\"order\"]": [
+        1,
+        "34a4d14a-6006-4a90-b1c0-615b162e8fef"
+      ],
+      "[\"callouts\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"אמלק\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"אמלק\",\"builtIn\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"אמלק\",\"colorDark\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"אמלק\",\"colorLight\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"אמלק\",\"customized\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"אמלק\",\"defaultFolded\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"אמלק\",\"displayName\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"אמלק\",\"foldable\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"אמלק\",\"icon\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"אמלק\",\"id\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"אמלק\",\"source\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"הגדרה\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"הגדרה\",\"builtIn\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"הגדרה\",\"colorDark\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"הגדרה\",\"colorLight\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"הגדרה\",\"customized\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"הגדרה\",\"defaultFolded\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"הגדרה\",\"displayName\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"הגדרה\",\"foldable\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"הגדרה\",\"icon\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"הגדרה\",\"id\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"הגדרה\",\"source\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"למבחן\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"למבחן\",\"builtIn\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"למבחן\",\"colorDark\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"למבחן\",\"colorLight\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"למבחן\",\"customized\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"למבחן\",\"defaultFolded\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"למבחן\",\"displayName\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"למבחן\",\"foldable\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"למבחן\",\"icon\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"למבחן\",\"id\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"למבחן\",\"source\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"מלכודת\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"מלכודת\",\"builtIn\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"מלכודת\",\"colorDark\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"מלכודת\",\"colorLight\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"מלכודת\",\"customized\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"מלכודת\",\"defaultFolded\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"מלכודת\",\"displayName\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"מלכודת\",\"foldable\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"מלכודת\",\"icon\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"מלכודת\",\"id\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"מלכודת\",\"source\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"פלשבק\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"פלשבק\",\"builtIn\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"פלשבק\",\"colorDark\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"פלשבק\",\"colorLight\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"פלשבק\",\"customized\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"פלשבק\",\"defaultFolded\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"פלשבק\",\"displayName\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"פלשבק\",\"foldable\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"פלשבק\",\"icon\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"פלשבק\",\"id\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"פלשבק\",\"source\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"שאלה\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"שאלה\",\"builtIn\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"שאלה\",\"colorDark\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"שאלה\",\"colorLight\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"שאלה\",\"customized\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"שאלה\",\"defaultFolded\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"שאלה\",\"displayName\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"שאלה\",\"foldable\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"שאלה\",\"icon\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"שאלה\",\"id\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"שאלה\",\"source\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"תשובה\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"תשובה\",\"builtIn\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"תשובה\",\"colorDark\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"תשובה\",\"colorLight\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"תשובה\",\"customized\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"תשובה\",\"defaultFolded\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"תשובה\",\"displayName\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"תשובה\",\"foldable\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"תשובה\",\"icon\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"תשובה\",\"id\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"תשובה\",\"source\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"מוטיבציה\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"מוטיבציה\",\"builtIn\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"מוטיבציה\",\"colorDark\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"מוטיבציה\",\"colorLight\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"מוטיבציה\",\"customized\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"מוטיבציה\",\"defaultFolded\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"מוטיבציה\",\"displayName\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"מוטיבציה\",\"foldable\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"מוטיבציה\",\"icon\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"מוטיבציה\",\"id\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"מוטיבציה\",\"source\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"לא-קריטי\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"לא-קריטי\",\"builtIn\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"לא-קריטי\",\"colorDark\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"לא-קריטי\",\"colorLight\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"לא-קריטי\",\"customized\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"לא-קריטי\",\"defaultFolded\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"לא-קריטי\",\"displayName\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"לא-קריטי\",\"foldable\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"לא-קריטי\",\"icon\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"לא-קריטי\",\"id\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"לא-קריטי\",\"source\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"דוגמה\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"דוגמה\",\"builtIn\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"דוגמה\",\"colorDark\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"דוגמה\",\"colorLight\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"דוגמה\",\"customized\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"דוגמה\",\"defaultFolded\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"דוגמה\",\"displayName\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"דוגמה\",\"foldable\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"דוגמה\",\"icon\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"דוגמה\",\"id\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"דוגמה\",\"source\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"מעבדה\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"מעבדה\",\"builtIn\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"מעבדה\",\"colorDark\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"מעבדה\",\"colorLight\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"מעבדה\",\"customized\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"מעבדה\",\"defaultFolded\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"מעבדה\",\"displayName\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"מעבדה\",\"foldable\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"מעבדה\",\"icon\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"מעבדה\",\"id\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"מעבדה\",\"source\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"חשוב\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"חשוב\",\"builtIn\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"חשוב\",\"colorDark\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"חשוב\",\"colorLight\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"חשוב\",\"customized\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"חשוב\",\"defaultFolded\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"חשוב\",\"displayName\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"חשוב\",\"foldable\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"חשוב\",\"icon\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"חשוב\",\"id\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ],
+      "[\"callouts\",\"חשוב\",\"source\"]": [
+        1,
+        "244872ab-dc6c-4ff0-a003-ee23a870cce7"
+      ]
+    },
+    "fingerprint": "21f80316342fe5d9"
+  }
+}

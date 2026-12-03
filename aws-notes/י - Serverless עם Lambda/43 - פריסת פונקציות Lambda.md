@@ -1,0 +1,151 @@
+---
+publish: true
+url: lambda/43-deploying-lambda
+description: deployment packages (.zip או container image) והמגבלות שלהם, versions ו-aliases, custom runtimes, Lambda layers ופריסה מה-CLI.
+---
+# חלק 43: פריסת פונקציות Lambda
+
+## 43.1 Deployment packages
+
+> [!הגדרה] Deployment package
+> החבילה שצריך ליצור כדי לפרוס פונקציה דרך ה־Lambda API, כלי שורת הפקודה או ה־SDKs. צריך אותה גם אם הפונקציה כתובה **בשפה מקומפלת**, או כדי **להוסיף תלויות**.
+
+![[deck7-slide59.png]]
+
+יש שני סוגים:
+
+| | **.zip archive** | **Container image** |
+| --- | --- | --- |
+| **runtime** | בוחרים runtime **כשיוצרים את הפונקציה** | בוחרים runtime **והפצת Linux** כשיוצרים את ה־image |
+| **איך** | דוחסים את קוד האפליקציה והתלויות, ומעלים ל־Lambda. כשכותבים ב־console, Lambda יוצר את ה־.zip **אוטומטית** | אורזים את הקוד והתלויות כ־container image, ומעלים ל־container registry ב־**Amazon ECR** (Elastic Container Registry) |
+| **היתרון** | | אפשר להשתמש בכלים, ב־workflows ובתלויות **המוכרים של containers** |
+
+## 43.2 העלאת .zip
+
+![[deck7-slide60.png]]
+
+יש שלוש דרכים לתת ל־Lambda חבילת .zip:
+
+1. **העורך ב־Lambda console:** אם הקוד **לא צריך ספריות מותאמות** (חוץ מה־AWS SDK), עורכים אותו **inline** ב־console, וה־console דוחס אותו לחבילה. **אידיאלי למקרים פשוטים.**
+2. **העלאה ישירה מה־IDE:** ברוב המקרים שבהם צריך ספריות מותאמות, יוצרים את החבילה ב־IDE ומעלים דרך ה־console.
+3. **דחיסה והעלאה ל־S3 bucket:** מעלים את החבילה ל־S3, ומספקים את ה־bucket, ה־object key וגרסה אופציונלית. Lambda **טוען את הקוד ישירות מ־S3**.
+
+> [!למבחן] מגבלות גודל של deployment package
+> | מגבלה | גודל |
+> | --- | --- |
+> | **דחוס**, בהעלאה ישירה | **50 MB** |
+> | **לא דחוס**, כולל layers | **250 MB** |
+> | בעורך ה־console | **3 MB** |
+> | קובץ בודד | **512 KB** |
+
+## 43.3 פריסה כ־container image
+
+![[deck7-slide61.png]]
+
+1. **`docker push`:** מעלים את ה־image ל־**Amazon ECR**.
+2. **CreateFunction** (סטטוס **PENDING**): שירות Lambda **מושך** את ה־image מ־ECR, **מבצע לו אופטימיזציה**, ו**פורס** אותו ל־Lambda.
+3. **Invoke** (סטטוס **ACTIVE**): אחרי שהתהליך וההגדרות הסתיימו, הפונקציה **מוכנה להפעלה**.
+
+## 43.4 Versions
+
+> [!הגדרה] Version
+> **עותק בלתי ניתן לשינוי** (immutable) של הקוד ושל ההגדרות של פונקציית Lambda.
+
+![[deck7-slide62.png]]
+
+- כשיוצרים פונקציה, יש **גרסה אחת בלבד**: **`$LATEST`**.
+  `arn:aws:lambda:aws-region:acct-id:function:helloworld:$LATEST`
+- כש**מפרסמים** (publish) גרסה חדשה, Lambda יוצר **snapshot** של `$LATEST`.
+- **לכל גרסה יש ARN משלה**, עם **מספר גרסה רץ** חדש:
+  `arn:aws:lambda:aws-region:acct-id:function:helloworld:1`
+
+עם versions עובדים עם וריאציות שונות של הפונקציה בתהליך הפיתוח, כמו development, ‏beta ו־production.
+
+## 43.5 Aliases
+
+> [!הגדרה] Alias
+> **מצביע שאפשר לשנות** (mutable) ל**גרסה מסוימת** של פונקציה. **לכל alias יש ARN משלו**.
+
+![[deck7-slide63.png]]
+
+משתמשים ב־alias ב־ARN כדי להפנות לגרסה שמשויכת אליו כרגע. כך קל **לקדם (promote) או להחזיר אחורה (roll back)** גרסאות **בלי לשנות קוד**, ולא צריך לדעת לאיזו גרסה מפנים. בדוגמה, ה־alias ‏`test` מצביע על **גרסה 2**:
+`arn:aws:lambda:aws-region:acct-id:function:helloworld:test`
+
+![[deck7-slide64.png]]
+
+> [!דוגמה] S3 מפעיל את הפונקציה
+> S3 מפעיל את הפונקציה כשנוצרים אובייקטים חדשים ב־bucket. את המיפוי שומרים בהגדרות ה־**bucket notifications**, עם ה־ARN של הפונקציה.
+> - **בלי aliases:** בכל פעם שמפרסמים גרסה חדשה, צריך **לעדכן את הגדרות ה־notification** ב־S3, כדי ש־S3 יפעיל את הגרסה הנכונה.
+> - **עם aliases:** מציינים ב־notification את ה־**ARN של ה־alias** (למשל `PROD`). כשמקדמים גרסה חדשה ל־production, **רק מעדכנים את ה־alias** ‏`PROD` שיצביע על הגרסה היציבה האחרונה. **לא צריך לגעת ב־S3.**
+
+> [!למבחן] version מול alias
+> - **Version** = snapshot **קבוע** (immutable), עם ARN עם מספר.
+> - **Alias** = **מצביע שאפשר להזיז** (mutable) לגרסה, עם ARN עם שם.
+
+ראינו שימוש דומה ב־aliases [[ט - REST APIs עם API Gateway/36 - פריסה ובקרת גישה#36.2 Stage variables|עם stage variables ב־API Gateway]].
+
+## 43.6 Custom runtimes
+
+![[deck7-slide65.png]]
+
+- עם **custom runtimes** אפשר להשתמש **בשפות אחרות** ב־Lambda.
+- Lambda נותן **runtime interface** לקבלת אירועים ולשליחת תשובות.
+- קובץ ה־**`bootstrap`** הוא **נקודת הכניסה** של ה־runtime.
+- אפשר לפרוס custom runtime **ליד קוד הפונקציה**, או **ב־layer**.
+
+## 43.7 Lambda layers
+
+> [!מוטיבציה] הבעיה
+> כשבונים אפליקציות serverless, נפוץ שיש **קוד משותף** לכמה פונקציות: קוד מותאם שכמה פונקציות משתמשות בו, או ספרייה סטנדרטית. פעם היה צריך **לארוז ולפרוס את הקוד המשותף יחד עם כל פונקציה** שמשתמשת בו.
+
+> [!הגדרה] Layer
+> **ארכיון .zip** שמכיל ספריות, custom runtime או תלויות אחרות. עם layers משתמשים בספריות בפונקציה **בלי לכלול אותן ב־deployment package**.
+
+![[deck7-slide66.png]]
+
+היתרונות: **ניהול מרכזי** של קוד ונתונים משותפים, **חבילות קטנות יותר**, ופריסות **מהירות יותר**. גם נמנעים משגיאות שקורות כשמתקינים ואורזים תלויות עם הקוד.
+
+> [!tip] שיטת העבודה המומלצת
+> **חבילות קטנות**, ותלויות משותפות **ב־layers**. ב־Node.js, ‏Python ו־Ruby, אם החבילה **מתחת ל־3 MB**, אפשר לפתח את הקוד ב־Lambda console.
+
+> [!למבחן] המגבלות של layers
+> - עד **5 layers** לפונקציה.
+> - הגודל הכולל אחרי פריסה של הפונקציה **וכל ה־layers** לא יכול לעבור **250 MB**.
+
+> [!לא-קריטי]- layer ציבורי לדוגמה
+> AWS פרסמה layer ציבורי עם **NumPy ו־SciPy**, ספריות מדעיות ל־Python, שעוזר לאפליקציות של עיבוד נתונים ו־machine learning.
+
+## 43.8 פריסה מה־CLI
+
+**יצירת פונקציה:**
+
+![[deck7-slide67.png]]
+
+```bash
+aws lambda create-function \
+    --function-name my-function \
+    --runtime nodejs10.x \
+    --zip-file fileb://my-function.zip \
+    --handler my-function.handler \
+    --role arn:aws:iam::123456789012:role/service-role/MyTestFunction-role-tges6bf4
+```
+
+הפלט כולל, בין השאר, את `FunctionArn`, ‏`"Version": "$LATEST"`, ‏`"MemorySize": 128`, ‏`"Timeout": 3`, ה־`Handler` וה־`Runtime`.
+
+**עדכון קוד של פונקציה קיימת:**
+
+![[deck7-slide68.png]]
+
+```bash
+aws lambda update-function-code \
+    --function-name my-function \
+    --zip-file fileb://my-function.zip
+```
+
+> [!אמלק] אמל"ק
+> - **Deployment package:** ‏**.zip** (runtime בזמן יצירת הפונקציה) או **container image** (ב־**ECR**).
+> - **.zip** מעלים מה־console (פשוט), מה־IDE, או דרך **S3**. **מגבלות:** ‏50 MB דחוס, ‏250 MB לא דחוס (עם layers), ‏3 MB ב־console, ‏512 KB לקובץ.
+> - **Versions** = snapshots **קבועים** עם ARN ממוספר. מתחילים מ־`$LATEST`, ו־publish יוצר גרסה חדשה.
+> - **Aliases** = מצביעים **שאפשר להזיז** לגרסה, עם ARN משלהם. מקדמים או מחזירים גרסאות בלי לשנות קוד או הגדרות (למשל ב־S3).
+> - **Custom runtimes** = שפות אחרות, עם קובץ **bootstrap**.
+> - **Layers** = קוד משותף ב־.zip, עד **5** לפונקציה, ועד **250 MB** ביחד.
