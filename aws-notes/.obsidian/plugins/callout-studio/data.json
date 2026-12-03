@@ -289,7 +289,9 @@
       "showFoldArrow": true
     },
     "iconLibraries": {
-      "hidden": [],
+      "hidden": [
+        "image"
+      ],
       "order": [
         "lucide",
         "material",
@@ -871,8 +873,12 @@
       "[\"callouts\",\"חשוב\",\"source\"]": [
         2,
         "c23671af-72df-4393-a60b-62f7fe39335a"
+      ],
+      "[\"settings\",\"iconLibraries\",\"hidden\"]": [
+        3,
+        "6c5f2989-e6fe-4254-ac2d-8e322e1500c3"
       ]
     },
-    "fingerprint": "9183a3f0088ccc6c"
+    "fingerprint": "4e942f3331dad128"
   }
 }
