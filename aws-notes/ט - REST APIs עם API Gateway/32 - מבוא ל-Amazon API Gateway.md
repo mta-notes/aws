@@ -40,13 +40,14 @@ description: API gateway כ-proxy, מה זה Amazon API Gateway, RESTful מול 
 
 ![[deck6-slide18.png]]
 
-> [!למבחן] שני הפרוטוקולים
-> | **RESTful** | **WebSockets** |
-> | --- | --- |
-> | בקשה/תשובה (request/response) | **ערוץ תקשורת דו־כיווני** |
-> | שיטות HTTP (‏GET, ‏POST) | |
-> | תקשורת **קצרה** | תקשורת **ארוכה** |
-> | **Stateless** | **Stateful** |
+ההבדלים בין שני הפרוטוקולים:
+
+| **RESTful** | **WebSockets** |
+| --- | --- |
+| בקשה/תשובה (request/response) | **ערוץ תקשורת דו־כיווני** |
+| שיטות HTTP (‏GET, ‏POST) | |
+| תקשורת **קצרה** | תקשורת **ארוכה** |
+| **Stateless** | **Stateful** |
 
 > [!לא-קריטי]- הערה על המונח RESTful
 > לא כל בקשת HTTP שאפליקציה שולחת היא באמת RESTful. אבל לשם הפשטות, בנושא הזה משתמשים במונח RESTful כדי להבדיל בין HTTP ל־WebSockets.

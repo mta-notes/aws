@@ -64,11 +64,7 @@ description: הרכיבים של DynamoDB (טבלה, פריט, attribute ו-prim
 
 בתרשים יש שני סוגי פריטים: **key-value item** (שורה עם attributes כמו `Title` כ־String, ‏`Price` כ־Number ו־`InCirculation` כ־Boolean), ו־**document item** ב־JSON, עם **Map** (‏`next_anniversary` שמכיל year, ‏month ו־day) ו־**List** (‏`children`).
 
-> [!למבחן] גודל פריט
-> **הגודל של פריט** הוא סכום האורכים של **השמות והערכים** של ה־attributes שלו. פריט יכול להיות **עד 400 KB**.
-
-> [!מעבדה]- הדגמה מוקלטת: ה־Console של DynamoDB
-> ההדגמה (קצת יותר מ־2 דקות) מראה איך יוצרים טבלה ב־DynamoDB מה־Console, ואיך עובדים איתה מה־AWS CLI: שאילתות על הטבלה והוספת נתונים.
+**הגודל של פריט** הוא סכום האורכים של **השמות והערכים** של ה־attributes שלו. פריט יכול להיות **עד 400 KB**.
 
 > [!אמלק] אמל"ק
 > - **רכיבים:** טבלה → פריטים (כמו שורות) → attributes (כמו עמודות). ה־**primary key** מזהה כל פריט באופן ייחודי.

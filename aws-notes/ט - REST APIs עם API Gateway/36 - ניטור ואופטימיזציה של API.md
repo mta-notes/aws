@@ -1,7 +1,7 @@
 ---
 publish: true
 url: rest-apis/36-monitoring-and-optimizing
-description: מדדי ברירת המחדל ו-access logs ב-CloudWatch, כלי ניטור נוספים (X-Ray, Config, CloudTrail), caching ודחיסת payload, ומעבדות 6 ו-6.1.
+description: מדדי ברירת המחדל ו-access logs ב-CloudWatch, כלי ניטור נוספים (X-Ray, Config, CloudTrail), ו-caching ודחיסת payload.
 ---
 # חלק 36: ניטור ואופטימיזציה של API
 
@@ -64,8 +64,7 @@ description: מדדי ברירת המחדל ו-access logs ב-CloudWatch, כלי
 
 ## 36.5 דחיסת payload
 
-> [!מוטיבציה] למה?
-> **דחיסה** מקטינה את כמות הנתונים שנשלחת מ־API Gateway ל־clients, וזה יכול **להוריד עלויות** ו**לשפר ביצועים**.
+**דחיסה** מקטינה את כמות הנתונים שנשלחת מ־API Gateway ל־clients, וזה יכול **להוריד עלויות** ו**לשפר ביצועים**.
 
 ![[deck6-slide80.png]]
 
@@ -90,26 +89,6 @@ aws apigateway update-rest-api \
 
 בדוגמה, payload לא דחוס (`{"type": "dog", "price": 249.99}`) הופך אחרי דחיסה ב־gzip לרצף בינארי קצר.
 
-## 36.6 המעבדות
-
-> [!מעבדה]- מעבדה 6: First Class Integration REST API עם API Gateway
-> מעבדה של כ־45 דקות: פיתוח REST API עם first-class integration ב־Amazon API Gateway.
-
-> [!מעבדה]- מעבדה 6.1: פיתוח REST APIs עם Amazon API Gateway
-> ![[deck6-slide86.png]]
->
-> **התרחיש:** במעבדה הקודמת, בתפקיד סופיה, יצרתם טבלת DynamoDB בשם `FoodProducts` עם פריטי התפריט של בית הקפה, טענתם אליה נתונים, וכתבתם קוד שמחלץ פריטים ייחודיים. עכשיו מוסיפים את האפשרות **לשאול את התפריט דרך קריאות REST API**. בפיתוח הראשוני משתמשים ב־**mock endpoints**, ובמעבדה הבאה מחליפים אותם ב־endpoints אמיתיים שמתחברים ל־DynamoDB.
->
-> **המשימות** (כ־120 דקות):
-> 1. מכינים את סביבת הפיתוח.
-> 2. יוצרים את ה־endpoint הראשון (GET).
-> 3. יוצרים את ה־endpoint השני (GET).
-> 4. יוצרים את ה־endpoint השלישי (POST).
-> 5. פורסים את ה־API.
-> 6. מעדכנים את האתר כך שישתמש ב־APIs.
->
-> **התוצר:** האתר ב־S3 (קבצי HTML ו־JavaScript). משתמש טוען את דף הבית, בוחר קישור, וה־resources ‏`products` ו־`create_report` ב־API Gateway מפעילים mock endpoints.
-
 > [!אמלק] אמל"ק
 > - **CloudWatch** מקבל מ־API Gateway: ‏**Count**, ‏**4XXError / 5XXError**, ‏**IntegrationLatency** (זמן ה־backend) ו־**Latency** (הלוך־חזור מלא), ו־access logs.
 > - **access logs:** יוצרים log group ומגדירים logging על stage.
@@ -117,7 +96,7 @@ aws apigateway update-rest-api \
 > - **Caching** = תשובות מהירות ופחות עומס על ה־backend, עם cache keys, לכל stage או method.
 > - **דחיסת payload** (‏deflate, ‏gzip, ‏identity) מורידה עלות ומשפרת ביצועים. `minimumCompressionSize` = ‏0 דוחס הכל.
 
-## 36.7 שאלות לתרגול
+## 36.6 שאלות לתרגול
 
 > [!שאלה|ltr] Question 1
 > A mobile media application is considering Amazon API Gateway as the entry point for its clients.

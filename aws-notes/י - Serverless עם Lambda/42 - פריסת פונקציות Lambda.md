@@ -30,7 +30,7 @@ description: deployment packages (.zip או container image) והמגבלות ש
 2. **העלאה ישירה מה־IDE:** ברוב המקרים שבהם צריך ספריות מותאמות, יוצרים את החבילה ב־IDE ומעלים דרך ה־console.
 3. **דחיסה והעלאה ל־S3 bucket:** מעלים את החבילה ל־S3, ומספקים את ה־bucket, ה־object key וגרסה אופציונלית. Lambda **טוען את הקוד ישירות מ־S3**.
 
-> [!למבחן] מגבלות גודל של deployment package
+> [!חשוב] מגבלות גודל של deployment package
 > | מגבלה | גודל |
 > | --- | --- |
 > | **דחוס**, בהעלאה ישירה | **50 MB** |
@@ -78,9 +78,10 @@ description: deployment packages (.zip או container image) והמגבלות ש
 > - **בלי aliases:** בכל פעם שמפרסמים גרסה חדשה, צריך **לעדכן את הגדרות ה־notification** ב־S3, כדי ש־S3 יפעיל את הגרסה הנכונה.
 > - **עם aliases:** מציינים ב־notification את ה־**ARN של ה־alias** (למשל `PROD`). כשמקדמים גרסה חדשה ל־production, **רק מעדכנים את ה־alias** ‏`PROD` שיצביע על הגרסה היציבה האחרונה. **לא צריך לגעת ב־S3.**
 
-> [!למבחן] version מול alias
-> - **Version** = snapshot **קבוע** (immutable), עם ARN עם מספר.
-> - **Alias** = **מצביע שאפשר להזיז** (mutable) לגרסה, עם ARN עם שם.
+ההבדל בין version ל־alias:
+
+- **Version** = snapshot **קבוע** (immutable), עם ARN עם מספר.
+- **Alias** = **מצביע שאפשר להזיז** (mutable) לגרסה, עם ARN עם שם.
 
 ראינו שימוש דומה ב־aliases [[ט - REST APIs עם API Gateway/35 - פריסה ובקרת גישה#35.2 Stage variables|עם stage variables ב־API Gateway]].
 
@@ -95,8 +96,7 @@ description: deployment packages (.zip או container image) והמגבלות ש
 
 ## 42.7 Lambda layers
 
-> [!מוטיבציה] הבעיה
-> כשבונים אפליקציות serverless, נפוץ שיש **קוד משותף** לכמה פונקציות: קוד מותאם שכמה פונקציות משתמשות בו, או ספרייה סטנדרטית. פעם היה צריך **לארוז ולפרוס את הקוד המשותף יחד עם כל פונקציה** שמשתמשת בו.
+כשבונים אפליקציות serverless, נפוץ שיש **קוד משותף** לכמה פונקציות: קוד מותאם שכמה פונקציות משתמשות בו, או ספרייה סטנדרטית. פעם היה צריך **לארוז ולפרוס את הקוד המשותף יחד עם כל פונקציה** שמשתמשת בו.
 
 > [!הגדרה] Layer
 > **ארכיון .zip** שמכיל ספריות, custom runtime או תלויות אחרות. עם layers משתמשים בספריות בפונקציה **בלי לכלול אותן ב־deployment package**.
@@ -108,9 +108,10 @@ description: deployment packages (.zip או container image) והמגבלות ש
 > [!tip] שיטת העבודה המומלצת
 > **חבילות קטנות**, ותלויות משותפות **ב־layers**. ב־Node.js, ‏Python ו־Ruby, אם החבילה **מתחת ל־3 MB**, אפשר לפתח את הקוד ב־Lambda console.
 
-> [!למבחן] המגבלות של layers
-> - עד **5 layers** לפונקציה.
-> - הגודל הכולל אחרי פריסה של הפונקציה **וכל ה־layers** לא יכול לעבור **250 MB**.
+המגבלות של layers:
+
+- עד **5 layers** לפונקציה.
+- הגודל הכולל אחרי פריסה של הפונקציה **וכל ה־layers** לא יכול לעבור **250 MB**.
 
 > [!לא-קריטי]- layer ציבורי לדוגמה
 > AWS פרסמה layer ציבורי עם **NumPy ו־SciPy**, ספריות מדעיות ל־Python, שעוזר לאפליקציות של עיבוד נתונים ו־machine learning.

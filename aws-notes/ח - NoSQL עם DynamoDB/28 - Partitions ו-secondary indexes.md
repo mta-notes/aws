@@ -17,9 +17,10 @@ description: איך DynamoDB מחלק נתונים ל-partitions לפי ה-hash 
 > - **Simple primary key:** DynamoDB שומר ומחזיר כל פריט לפי **ערך ה־partition key** שלו.
 > - **Composite primary key:** DynamoDB שומר את כל הפריטים עם **אותו partition key** **קרוב פיזית** זה לזה, ו**ממיין** אותם בתוך ה־partition לפי ה־sort key.
 
-> [!למבחן] שמות נוספים
-> - ה־**partition key** נקרא גם **hash attribute**.
-> - ה־**sort key** נקרא גם **range attribute**.
+ל־keys יש גם שמות נוספים:
+
+- ה־**partition key** נקרא גם **hash attribute**.
+- ה־**sort key** נקרא גם **range attribute**.
 
 ## 28.2 דוגמה: simple primary key
 
@@ -44,15 +45,15 @@ description: איך DynamoDB מחלק נתונים ל-partitions לפי ה-hash 
 
 בדוגמה, הפריט עם `Dog` ו־`Rover` נכתב בין `Fido` ל־`Spot`.
 
-> [!למבחן] סיכום partitions
-> - עם **simple primary key**, ה־key קובע לאיזה partition הפריט נכנס.
-> - עם **composite primary key**, ה־partition key **עדיין** קובע את ה־partition, אבל **הסדר בתוכו** נקבע לפי ה־sort key.
-> - **המפתח לא כותב את פונקציית ה־hash**: DynamoDB משתמש בפונקציה **פנימית** משלו.
+לסיכום, כך עובדים partitions:
+
+- עם **simple primary key**, ה־key קובע לאיזה partition הפריט נכנס.
+- עם **composite primary key**, ה־partition key **עדיין** קובע את ה־partition, אבל **הסדר בתוכו** נקבע לפי ה־sort key.
+- **המפתח לא כותב את פונקציית ה־hash**: DynamoDB משתמש בפונקציה **פנימית** משלו.
 
 ## 28.4 Secondary indexes
 
-> [!מוטיבציה] הבעיה
-> שאילתה רגילה עובדת לפי ה־**primary key**. מה אם רוצים לחפש לפי **attributes אחרים**?
+שאילתה רגילה עובדת לפי ה־**primary key**. מה אם רוצים לחפש לפי **attributes אחרים**?
 
 > [!הגדרה] Secondary index
 > אינדקס שמגדיר **key חלופי** (alternate key), כדי להריץ שאילתות לפי attributes **שאינם חלק מה־primary key** של הטבלה, בנוסף לשאילתות לפי ה־primary key.
@@ -75,7 +76,7 @@ secondary index מכיל:
 > [!הגדרה] Global secondary index (GSI)
 > אינדקס עם partition key ו־sort key, ש**שניהם יכולים להיות שונים** מה־keys של טבלת הבסיס. הוא **global** כי שאילתות עליו יכולות להתפרס על **כל הנתונים** בטבלה, **בכל ה־partitions**.
 
-> [!למבחן] LSI מול GSI
+> [!חשוב] LSI מול GSI
 > | | **Local secondary index** | **Global secondary index** |
 > | --- | --- | --- |
 > | **Partition key** | **אותו** כמו בטבלה | יכול להיות **שונה** |

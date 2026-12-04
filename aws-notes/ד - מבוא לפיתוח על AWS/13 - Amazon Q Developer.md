@@ -7,8 +7,7 @@ description: עוזר הקוד מבוסס ה-AI של AWS, איך הוא תומך
 
 ## 13.1 מה זה Amazon Q Developer
 
-> [!מוטיבציה] הבעיה
-> בכתיבת קוד יש אתגרים. כדי להקל על חלק מהם, AWS הציגה את Amazon Q Developer.
+בכתיבת קוד יש אתגרים. כדי להקל על חלק מהם, AWS הציגה את Amazon Q Developer.
 
 > [!הגדרה] Amazon Q Developer
 > **עוזר קוד מבוסס בינה מלאכותית יוצרת** (generative AI-powered coding assistant) למפתחים ולאנשי IT. הוא מייצר קוד ועוזר להבין, לבנות, להרחיב ולתפעל אפליקציות AWS.
