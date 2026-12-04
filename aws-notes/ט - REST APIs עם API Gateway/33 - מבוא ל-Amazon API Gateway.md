@@ -79,3 +79,21 @@ description: API gateway כ-proxy, מה זה Amazon API Gateway, RESTful מול 
 > - האינטגרציה עם שירותי AWS **חוסכת למפתחים לכתוב קוד אינטגרציה**. משלמים על קריאות ועל נתונים שיוצאים.
 > - **RESTful** = בקשה/תשובה, קצר, stateless. **WebSocket** = דו־כיווני, ארוך, stateful.
 > - **REST API** = שליטה מלאה ויותר יכולות. **HTTP API** = proxy פשוט, הכי זול והכי מהיר.
+
+## 33.6 שאלות לתרגול
+
+> [!שאלה] Question 1
+> A serverless application needs request validation, response caching, and API key management.
+>
+> Which API Gateway API type should be used?
+>
+> - A. REST API
+> - B. HTTP API, because it is cheaper and supports all of these features
+> - C. Either one, because both support the same features
+> - D. WebSocket API
+
+> [!תשובה]- תשובה
+> התשובה: **A**. ‏REST API נותן שליטה מלאה ותומך ביכולות ש**עוד לא קיימות** ב־HTTP API. ‏HTTP API מיועד ל־proxy פשוט, זול ומהיר ([[#33.4 שני סוגי RESTful APIs|33.4]]). את היכולות עצמן ראינו בהמשך: validation של הבקשה ([[ט - REST APIs עם API Gateway/35 - אינטגרציות עם API Gateway#35.4 זרימת אינטגרציה|35.4]]), ‏caching ([[ט - REST APIs עם API Gateway/37 - ניטור ואופטימיזציה של API#37.4 Caching|37.4]]), ו־usage plans לכל client ([[ט - REST APIs עם API Gateway/36 - פריסה ובקרת גישה#36.8 Throttling (הגבלת קצב)|36.8]]).
+> - **D:** ‏WebSocket API מיועד לתקשורת דו־כיוונית מתמשכת ([[#33.3 RESTful מול WebSocket|33.3]]), לא ל־REST.
+>
+> מקור: [שאלות התרגול בבלוג של Jayendra Patil על API Gateway](https://jayendrapatil.com/aws-api-gateway/), שאלה 2 (בניסוח חופשי).

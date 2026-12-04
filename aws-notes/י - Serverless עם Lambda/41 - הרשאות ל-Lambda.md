@@ -129,3 +129,22 @@ aws lambda add-permission \
 > - **Execution role** = מה הפונקציה רשאית לעשות. מכיל **IAM policy** (הפעולות) ו־**trust policy** (שמתירה ל־Lambda לקבל את התפקיד, `sts:AssumeRole`). צריך `iam:PassRole` כדי לתת אותו.
 > - event sources של **polling** משתמשים ב־execution role כדי לקרוא מה־stream או התור.
 > - **אנלוגיה:** trust policy = מי מורשה להשתמש בכרטיס, IAM policy = לאן הכרטיס מכניס.
+
+## 41.6 שאלות לתרגול
+
+> [!שאלה] Question 1
+> A new application converts text files to PDF files with a Lambda function. Another application writes the text files to a source S3 bucket, and the function must read them as they arrive. The developer has written an IAM policy that allows access to Amazon S3 and CloudWatch Logs.
+>
+> How should the developer give the function the correct permissions?
+>
+> - A. Create a Lambda execution role in IAM, attach the policy to the role, and assign the role to the function
+> - B. Create a Lambda execution user in IAM, attach the policy to the user, and assign the user to the function
+> - C. Create a Lambda execution role in IAM, attach the policy to the role, and store the role in an environment variable of the function
+> - D. Create a Lambda execution user in IAM, attach the policy to the user, and store the user's credentials in environment variables of the function
+
+> [!תשובה]- תשובה
+> התשובה: **A**. ה־**execution role** קובע מה הפונקציה רשאית לעשות: מצמידים אליו את ה־policy, ונותנים אותו לפונקציה ([[#41.3 הרשאות גישה: execution role|41.3]]).
+> - **B** ו־**D:** לפונקציה לא מצמידים **משתמש**, ופרטי גישה קבועים במשתני סביבה הם סיכון.
+> - **C:** את ה־role נותנים לפונקציה בהגדרות שלה, לא דרך משתנה סביבה.
+>
+> מקור: [שאלות הדוגמה הרשמיות של AWS למבחן DVA-C02](https://d1.awsstatic.com/training-and-certification/docs-dev-associate/AWS-Certified-Developer-Associate_Sample-Questions.pdf), שאלה 5 (בניסוח חופשי).

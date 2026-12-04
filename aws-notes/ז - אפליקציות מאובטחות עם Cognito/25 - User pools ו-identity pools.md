@@ -99,3 +99,22 @@ description: יכולות האבטחה של user pools, זרימת האימות,
 > - **שלושה JWTs:** ‏**ID token** (‏claims על הזהות, חתום), ‏**access token** (‏scopes, חתום), ‏**refresh token** (לקבלת tokens חדשים, מוצפן).
 > - **Identity pool** = פרטי גישה **זמניים** ל־AWS, דרך role של **AWS STS**, עם הרבה סוגי IdPs.
 > - משתמשים ב־Cognito כדי לנהל גישה של משתמשים למשאבי AWS: **user pools** הם ספריות משתמשים, ו־**identity pools** מקשרים משתמשים לפרטי גישה.
+
+## 25.7 שאלות לתרגול
+
+> [!שאלה] Question 1
+> Users of an application sign in either through a SAML identity provider or with Facebook. After sign-in, the application must access a DynamoDB table directly.
+>
+> Which solution requires the least coding?
+>
+> - A. AWS AppSync
+> - B. Amazon Cognito identity pools
+> - C. Amazon Cognito user pools
+> - D. Lambda@Edge
+
+> [!תשובה]- תשובה
+> התשובה: **B**. ‏identity pool מקבל זהות שאומתה אצל IdP חיצוני, ונותן לה **פרטי גישה זמניים של AWS**, שאיתם ניגשים ישירות ל־DynamoDB ([[#25.5 Identity pools|25.5]]).
+> - **C:** ‏user pool **מאמת** משתמשים ומנפיק tokens, אבל לא נותן פרטי גישה לשירותי AWS ([[ז - אפליקציות מאובטחות עם Cognito/24 - Amazon Cognito ומושגי בקרת גישה#24.4 User pools מול identity pools|24.4]]).
+> - **A** ו־**D** לא נותנים פרטי גישה ל־DynamoDB, וידרשו עוד קוד.
+>
+> מקור: [שאלות התרגול בבלוג של Jayendra Patil על Cognito](https://jayendrapatil.com/amazon-cognito/), שאלה 2 (בניסוח חופשי).

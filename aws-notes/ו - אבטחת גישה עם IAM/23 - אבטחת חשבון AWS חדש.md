@@ -143,3 +143,57 @@ description: root user מול IAM, ארבעת הצעדים לאבטחת חשבו
 > - **ארבעה צעדים לחשבון חדש:** (1) להפסיק להשתמש ב־root (IAM user וקבוצה, מחיקת root access keys, ‏password policy), ‏(2) **MFA**, ‏(3) **CloudTrail** (‏90 יום בחינם, trail ליותר), ‏(4) **דוח חיוב** (‏Cost and Usage Report ל־S3).
 > - ב־**IAM Dashboard** יש חמש בדיקות Security Status, והמטרה היא שכולן יהיו ירוקות.
 > - ה־**secret access key** מוצג **פעם אחת**. לא שומרים אותו בקוד או במקום ציבורי.
+
+## 23.8 שאלות לתרגול
+
+> [!שאלה] Question 1
+> Which service can identify the user who made the API call when an Amazon EC2 instance was terminated?
+>
+> - A. AWS Trusted Advisor
+> - B. AWS CloudTrail
+> - C. AWS X-Ray
+> - D. AWS IAM
+
+> [!תשובה]- תשובה
+> התשובה: **B**. ‏CloudTrail **רושם את כל בקשות ה־API** בחשבון, כולל מי ביצע אותן ([[#23.4 צעד 3: להשתמש ב־AWS CloudTrail|23.4]]).
+> - **C:** ‏X-Ray עוקב אחרי בקשות **בתוך אפליקציה** ([[י - Serverless עם Lambda/44 - ניטור ודיבוג#44.4 AWS X-Ray|44.4]]).
+> - **A** נותן המלצות, ו־**D** מנהל זהויות והרשאות, אבל לא רושם מי עשה מה.
+>
+> מקור: [שאלות הדוגמה הרשמיות של AWS למבחן CLF-C01](https://d1.awsstatic.com/training-and-certification/docs-cloud-practitioner/AWS-Certified-Cloud-Practitioner_Sample-Questions.pdf), שאלה 8 (בניסוח חופשי).
+
+___
+
+> [!שאלה] Question 2
+> Which of the following is NOT a best practice for managing AWS access credentials?
+>
+> - A. Enable MFA for privileged users
+> - B. Create individual IAM users
+> - C. Rotate access credentials regularly
+> - D. Create an access key and secret access key for the root user
+
+> [!תשובה]- תשובה
+> התשובה: **D**. ההמלצה היא הפוכה: **להשבית ולמחוק** את ה־access keys של ה־root user ([[#23.2 צעד 1: להפסיק להשתמש ב־root user|23.2]]). זו גם הבדיקה הראשונה ב־Security Status ([[#23.6 סטטוס האבטחה ב־IAM Dashboard|23.6]]).
+> - **A** ו־**B** הן שיטות מומלצות מהחלק הזה ([[#23.3 צעד 2: להפעיל MFA|23.3]]).
+> - **C:** החלפה קבועה של פרטי גישה היא שיטה מומלצת נוספת.
+>
+> מקור: [שאלות התרגול בבלוג של Jayendra Patil על IAM best practices](https://jayendrapatil.com/aws-iam-best-practices/), שאלה 4 (בניסוח חופשי).
+
+___
+
+> [!שאלה] Question 3
+> A CTO is worried about the security of the company's AWS account.
+>
+> What is the best way to prevent attackers from taking over the account?
+>
+> - A. Use a short but complex password on the root account and on all administrators
+> - B. Use an IAM geo-lock that allows sign-in only from one city
+> - C. Use MFA on all users and accounts, especially on the root account
+> - D. Do not write down or remember the root password after the account is created
+
+> [!תשובה]- תשובה
+> התשובה: **C**. דורשים MFA ל**root user** ול**כל ה־IAM users** ([[#23.3 צעד 2: להפעיל MFA|23.3]]). גם אם הסיסמה דלפה, בלי הגורם השני אי אפשר להתחבר.
+> - **A:** סיסמה **קצרה** היא חולשה, גם אם היא מורכבת.
+> - **B:** אין ב־IAM תכונה כזו.
+> - **D:** פרטי הגישה של ה־root user נשמרים **במקום מאובטח**, לא נשכחים.
+>
+> מקור: [שאלות התרגול בבלוג של Jayendra Patil על IAM best practices](https://jayendrapatil.com/aws-iam-best-practices/), שאלה 5 (בניסוח חופשי).

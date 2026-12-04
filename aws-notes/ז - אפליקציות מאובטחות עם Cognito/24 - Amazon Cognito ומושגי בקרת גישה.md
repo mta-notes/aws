@@ -72,3 +72,23 @@ description: המושגים authentication, authorization ו-IdP, התקנים S
 > - **SAML** = החלפת נתוני אימות והרשאה, **OIDC** = אימות דרך IdP חיצוני בלי מסד משתמשים משלכם, **JWT** = העברה מאובטחת של מידע.
 > - **Amazon Cognito** = אימות, הרשאה וניהול משתמשים לאפליקציות web ומובייל, עם IdPs חיצוניים, ופרטי גישה זמניים ל־AWS.
 > - **User pools** = ספריית משתמשים והתחברות. **Identity pools** = פרטי גישה זמניים ל־AWS.
+
+## 24.5 שאלות לתרגול
+
+> [!שאלה] Question 1
+> A company is building a social app for mobile and web. Users must be able to sign in on every platform, and the app must keep each user's preferences.
+>
+> Which service is the best fit?
+>
+> - A. Amazon Cognito
+> - B. AWS Glue
+> - C. Web Identity Federation
+> - D. AWS IAM
+
+> [!תשובה]- תשובה
+> התשובה: **A**. ‏Cognito נותן **אימות, הרשאה וניהול משתמשים** לאפליקציות web ומובייל, ותומך בהתחברות דרך IdPs חברתיים ([[#24.3 מה זה Amazon Cognito|24.3]]).
+> - **D:** ‏IAM מנהל זהויות של **AWS** (עובדים ואפליקציות), לא את משתמשי הקצה של האפליקציה.
+> - **C** הוא מנגנון שצריך לבנות בעצמכם, ו־Cognito כבר עושה אותו.
+> - **B** הוא שירות ETL, לא קשור להתחברות.
+>
+> מקור: [שאלות התרגול בבלוג של Jayendra Patil על Cognito](https://jayendrapatil.com/amazon-cognito/), שאלה 1 (בניסוח חופשי).

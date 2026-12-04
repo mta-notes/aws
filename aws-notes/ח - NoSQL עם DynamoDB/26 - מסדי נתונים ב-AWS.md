@@ -116,3 +116,21 @@ AWS מציעה עוד מסדי נתונים, ואלה רק הדוגמאות הנ
 > - **לא רלציוני (NoSQL):** **בלי סכמה** (פריטים יכולים להיות עם attributes שונים), גדילה **אופקית**, קצב קריאה/כתיבה גבוה בעלות סבירה.
 > - **רלציוני ב־AWS:** ‏**Amazon RDS** עם שישה מנועים, ו־**Aurora** (תואם MySQL ו־PostgreSQL, עד פי 5 / פי 3 מהיר, עשירית מהעלות).
 > - **לא רלציוני ב־AWS:** ‏**DynamoDB** (‏key-value ומסמכים, מילי־שניות בספרה אחת, ACID), ‏**ElastiCache** (בזיכרון), **Neptune** (גרפי).
+
+## 26.7 שאלות לתרגול
+
+> [!שאלה] Question 1
+> Which statement best describes Amazon DynamoDB?
+>
+> - A. An in-memory data store that can boost the performance of databases
+> - B. A graph database engine that is optimized for storing billions of relationships
+> - C. A relational database built for the cloud and compatible with MySQL and PostgreSQL
+> - D. A key-value and document database that scales horizontally and suits internet-scale applications
+
+> [!תשובה]- תשובה
+> התשובה: **D**. ‏DynamoDB הוא מסד key-value ומסמכים, ‏multi-Region, ‏multi-active ועמיד, עם ביצועים של מילי־שניות בספרה אחת ([[#26.6 האפשרויות של AWS: לא רלציוני|26.6]]).
+> - **A** מתאר את **ElastiCache** (בזיכרון, לא קבוע).
+> - **B** מתאר את **Neptune**, המסד הגרפי.
+> - **C** מתאר את **Aurora** ([[#26.5 האפשרויות של AWS: רלציוני|26.5]]).
+>
+> מקור: ה־Knowledge Check של מודול 5 בקורס (AWS Academy Cloud Development).

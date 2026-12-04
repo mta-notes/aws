@@ -110,3 +110,54 @@ secondary index מכיל:
 > - **Secondary index** = key חלופי לשאילתות לפי attributes שאינם ב־primary key, עם projected attributes.
 > - **LSI** = אותו partition key, sort key שונה, עד 10 GB לכל ערך partition key, throughput משותף, עד 5.
 > - **GSI** = partition key ו־sort key שונים, על כל הנתונים, בלי מגבלת גודל, throughput נפרד, עד 20.
+
+## 28.7 שאלות לתרגול
+
+> [!שאלה] Question 1
+> Which statement about partitions in Amazon DynamoDB is true?
+>
+> - A. DynamoDB stores data in partitions and chooses the partition based on the range attribute
+> - B. If a table has a simple primary key, DynamoDB stores and retrieves each item based on its hash attribute
+> - C. If a table has a composite primary key, DynamoDB sorts the items by the sort key before it chooses a partition
+> - D. The developer writes a hash function that tells DynamoDB how to partition the items
+
+> [!תשובה]- תשובה
+> התשובה: **B**. ה־partition key נקרא גם **hash attribute**, וה־hash שלו קובע באיזה partition הפריט נשמר ([[#28.1 Partitions|28.1]]).
+> - **A:** ה־range attribute (‏sort key) **לא** קובע את ה־partition.
+> - **C:** ה־partition נבחר לפי ה־hash של ה־partition key. המיון לפי ה־sort key קורה **בתוך** ה־partition.
+> - **D:** ‏DynamoDB משתמש בפונקציית hash **פנימית** משלו.
+>
+> מקור: ה־Knowledge Check של מודול 5 בקורס (AWS Academy Cloud Development).
+
+___
+
+> [!שאלה] Question 2
+> A developer has a restaurants table that can be queried by name (the partition key), or by name and location (the sort key). The developer also wants to query by type of cuisine and average customer rating.
+>
+> What should the developer do?
+>
+> - A. Set up a local secondary index on cuisine and customer rating
+> - B. Set up a global secondary index on cuisine and customer rating
+> - C. Change the table's primary key to a composite key of cuisine and customer rating
+> - D. Run a query that uses the cuisine and average customer rating attributes
+
+> [!תשובה]- תשובה
+> התשובה: **B**. כדי לשאול לפי attributes **שונים** מה־partition key וה־sort key, צריך **GSI**: הוא יכול להיות על שני attributes אחרים לגמרי, בלי לשנות את ה־primary key של הטבלה ([[#28.5 Local מול global|28.5]]).
+> - **A:** ‏LSI נותן רק sort key אחר **עם אותו partition key**, וזה לא עוזר כאן.
+> - **C:** שינוי ה־primary key היה **מבטל** את השאילתות המקוריות (לפי שם, או שם ומיקום).
+> - **D:** אי אפשר לשאול ביעילות לפי attributes שאינם key בלי GSI. נשאר רק Scan, שלא יעיל.
+>
+> מקור: ה־Knowledge Check של מודול 5 בקורס (AWS Academy Cloud Development).
+
+___
+
+> [!שאלה] Question 3
+> True or false: a global secondary index can have a partition key and a sort key that are different from those of the base table.
+>
+> - A. True
+> - B. False
+
+> [!תשובה]- תשובה
+> התשובה: **A**. ל־GSI יכולים להיות partition key ו־sort key **שונים** מאלה של הטבלה. רק ל־LSI חייב להיות אותו partition key ([[#28.5 Local מול global|28.5]]).
+>
+> מקור: [שאלות לדוגמה של Whizlabs למבחן Developer Associate](https://www.whizlabs.com/blog/aws-developer-associate-exam-questions/), שאלה 11 (בניסוח חופשי).

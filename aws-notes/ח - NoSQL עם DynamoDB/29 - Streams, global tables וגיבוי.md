@@ -102,3 +102,74 @@ DynamoDB עושה **מאמץ מיטבי** (best effort) לזהות את הכות
 > - **Global tables** = טבלאות multi-Region ו־multi-active, מנוהלות לגמרי. מציינים Regions, ו־DynamoDB יוצר replicas ומשכפל דרך **Streams**. replica אחת לכל Region, **בלי שכפול חלקי**.
 > - **עדכונים מקבילים:** **last writer wins**, ‏eventual consistency.
 > - **On-demand backup** = גיבוי מלא, בלי הגבלת כמות, בלי לצרוך throughput. **PITR** = שחזור לכל נקודה ב־**35 הימים** האחרונים.
+
+## 29.6 שאלות לתרגול
+
+> [!שאלה] Question 1
+> Which scenarios are example use cases for Amazon DynamoDB Streams? (Choose TWO.)
+>
+> - A. An application that needs the fastest possible read response time, to support real-time bidding
+> - B. An application that repeatedly reads a large set of regional weather data for a long-running analysis
+> - C. An application that automatically notifies all friends in a group on their mobile devices when one friend uploads a new picture
+> - D. An application that must monitor changes to a DynamoDB table and act on specific changes when a value reaches a threshold
+> - E. An application that needs an in-memory data store
+
+> [!תשובה]- תשובה
+> התשובות: **C** ו־**D**. ‏DynamoDB Streams לוכד **רצף מסודר לפי זמן** של שינויים בטבלה. אפשר להשתמש בו כדי **לשלוח התראות** כשנוסף פריט, או **לבצע פעולה אוטומטית** לפי סף ([[#29.1 DynamoDB Streams|29.1]]).
+> - **A**, ‏**B** ו־**E** עוסקים בביצועי קריאה או במאגר בזיכרון, לא בתגובה לשינויים.
+>
+> מקור: ה־Knowledge Check של מודול 5 בקורס (AWS Academy Cloud Development).
+
+___
+
+> [!שאלה] Question 2
+> Which statement about DynamoDB global tables is true?
+>
+> - A. Global tables are a managed solution for replicating tables within a single AWS Region
+> - B. Global tables use Amazon S3 to propagate changes between replicas
+> - C. When a global table is created, DynamoDB does all the work to create identical tables and propagate ongoing changes to the specified Regions
+> - D. With a global table, DynamoDB supports partial replication of some of the items in a table
+
+> [!תשובה]- תשובה
+> התשובה: **C** ([[#29.2 Global tables|29.2]]).
+> - **A:** ‏global tables משכפלות **בין** Regions, לא בתוך Region אחד.
+> - **B:** הן משתמשות ב־**DynamoDB Streams**, לא ב־S3 ([[#29.3 איך השכפל עובד|29.3]]).
+> - **D:** **אין** שכפול חלקי. כל replica מכילה את כל הפריטים.
+>
+> מקור: ה־Knowledge Check של מודול 5 בקורס (AWS Academy Cloud Development).
+
+___
+
+> [!שאלה] Question 3
+> How far back can an Amazon DynamoDB table be restored with point-in-time recovery?
+>
+> - A. The last week
+> - B. The last 10 days
+> - C. The last 35 days
+> - D. The last calendar month
+
+> [!תשובה]- תשובה
+> התשובה: **C**. ‏PITR מאפשר לשחזר טבלה לכל נקודת זמן ב־**35 הימים** האחרונים, ומגן מפני כתיבה או מחיקה בטעות ([[#29.5 גיבוי ושחזור|29.5]]).
+> - **D** מטעה: אורך של חודש קלנדרי משתנה, ו־PITR נותן חלון **קבוע** של 35 יום.
+>
+> מקור: ה־Knowledge Check של מודול 5 בקורס (AWS Academy Cloud Development).
+
+___
+
+> [!שאלה] Question 4
+> An application has customers in three AWS Regions. Its DynamoDB table must be available in all three Regions for low-latency access, and changes made in one Region must propagate seamlessly to the others.
+>
+> Which configuration has the LEAST operational overhead?
+>
+> - A. Create a table with the same name in each of the three Regions
+> - B. Create tables in the three Regions and synchronize the changes with the AWS SDK
+> - C. Configure a multi-Region, multi-active global table that includes the three Regions
+> - D. Use global tables with a primary table in one Region and a read replica in each of the other Regions
+
+> [!תשובה]- תשובה
+> התשובה: **C**. ‏global table הוא פתרון **מנוהל**, ‏**multi-Region** ו־**multi-active**, שמסנכרן את הטבלאות בין ה־Regions בלי לבנות פתרון שכפול משלכם ([[#29.2 Global tables|29.2]]).
+> - **A:** טבלאות עם אותו שם לא מסתנכרנות לבד.
+> - **B:** סנכרון שכותבים בעצמכם הוא בדיוק התקורה שרוצים לחסוך.
+> - **D:** ב־global table אין טבלה ראשית ו־read replicas. כל replica מקבלת גם כתיבות.
+>
+> מקור: [שאלות הדוגמה הרשמיות של AWS למבחן DOP-C02](https://d1.awsstatic.com/training-and-certification/docs-devops-pro/AWS-Certified-DevOps-Engineer-Professional_Sample-Questions.pdf), שאלה 8 (בניסוח חופשי).

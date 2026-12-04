@@ -117,3 +117,20 @@ AWS מעדכנת את התשתית שלה כל הזמן. את המצב העדכ�
 > - **דאטה סנטר:** שם הנתונים נמצאים בפועל, אבל הלקוח בוחר לכל היותר AZ.
 > - **Points of Presence** (edge locations ו־Regional edge caches) משפרים ביצועים בזכות caching של תוכן קרוב למשתמשים, ומשמשים את CloudFront ואת Route 53.
 > - **תכונות התשתית:** אלסטית וניתנת להגדלה, עמידה בתקלות, וזמינה מאוד.
+
+## 9.8 שאלות לתרגול
+
+> [!שאלה] Question 1
+> Which component of the AWS global infrastructure does Amazon CloudFront use to deliver content with low latency?
+>
+> - A. AWS Regions
+> - B. Edge locations
+> - C. Availability Zones
+> - D. Amazon VPC
+
+> [!תשובה]- תשובה
+> התשובה: **B**. מילות המפתח: global infrastructure, CloudFront, low latency. ‏CloudFront שומר עותק של התוכן ב־**Points of Presence** (‏edge locations ו־Regional edge caches) קרוב למשתמשים, ובקשה מנותבת ל־edge location הקרוב ביותר ([[#9.6 Points of Presence|9.6]]).
+> - **A** ו־**C** הם המקומות שבהם השירותים רצים ([[#9.2 AWS Regions|9.2]], [[#9.4 Availability Zones|9.4]]), לא שכבת ה־caching שקרובה למשתמש.
+> - **D** הוא רשת וירטואלית ([[ג - התשתית הגלובלית של AWS/10 - קטגוריות השירותים#10.7 רשת והפצת תוכן|10.7]]).
+>
+> מקור: המצגת של מודול 1 בקורס (AWS Academy Cloud Foundations), וגם [שאלות הדוגמה הרשמיות של AWS למבחן CLF-C01](https://d1.awsstatic.com/training-and-certification/docs-cloud-practitioner/AWS-Certified-Cloud-Practitioner_Sample-Questions.pdf), שאלה 6.

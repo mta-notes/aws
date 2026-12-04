@@ -127,3 +127,96 @@ session = boto3.Session(profile_name='prod')
 > - **MFA** = שני גורמים או יותר (יודעים, יש לכם, אתם). ל־API צריך פרטי גישה זמניים מ־**AWS STS**.
 > - **IAM role** נותן **פרטי גישה זמניים**, לא שייך לאדם אחד, ומשמש להאצלת גישה. מקרים: אפליקציה על EC2, גישה בין חשבונות, federation ואפליקציות מובייל.
 > - **לא שומרים credentials בקוד** או במקום ציבורי. משתמשים בקובץ **`~/.aws/credentials`** עם **profiles**.
+
+## 21.7 שאלות לתרגול
+
+> [!שאלה] Question 1
+> How can a system administrator add an extra layer of sign-in security to a user's AWS Management Console?
+>
+> - A. Use Amazon Cloud Directory
+> - B. Audit the IAM roles
+> - C. Enable multi-factor authentication
+> - D. Enable AWS CloudTrail
+
+> [!תשובה]- תשובה
+> התשובה: **C**. ‏MFA מוסיף גורם שני מעבר לשם משתמש וסיסמה: קוד מהמכשיר של המשתמש ([[#21.3 Multi-factor authentication (MFA)|21.3]]).
+> - **D:** ‏CloudTrail **רושם** פעולות, אבל לא מגן על ההתחברות ([[ו - אבטחת גישה עם IAM/23 - אבטחת חשבון AWS חדש#23.4 צעד 3: להשתמש ב־AWS CloudTrail|23.4]]).
+> - **B:** ביקורת על roles לא מוסיפה שכבה להתחברות.
+>
+> מקור: [שאלות הדוגמה הרשמיות של AWS למבחן CLF-C01](https://d1.awsstatic.com/training-and-certification/docs-cloud-practitioner/AWS-Certified-Cloud-Practitioner_Sample-Questions.pdf), שאלה 7 (בניסוח חופשי).
+
+___
+
+> [!שאלה] Question 2
+> Software running on an EC2 instance needs access to several AWS services.
+>
+> How should access be set up so that no access key pair can be compromised?
+>
+> - A. Enable MFA on the root account
+> - B. Assign an IAM role to the EC2 instance
+> - C. Keep the access keys in comments in the code
+> - D. Assign an IAM user to the EC2 instance
+
+> [!תשובה]- תשובה
+> התשובה: **B**. אפליקציה שרצה על EC2 **מקבלת את התפקיד** בזמן ריצה, ומקבלת **פרטי גישה זמניים**. כך לא שומרים על ה־instance פרטי גישה לטווח ארוך ([[#21.4 IAM roles ופרטי גישה זמניים|21.4]]).
+> - **D:** ל־IAM user יש פרטי גישה **קבועים**, ובדיוק אותם רוצים לא לשמור על השרת.
+> - **C:** מפתחות בקוד הם הדרך הכי בטוחה לחשוף אותם.
+>
+> מקור: [שאלות התרגול בבלוג של Jayendra Patil על IAM roles](https://jayendrapatil.com/aws-iam-role/), שאלה 1 (בניסוח חופשי).
+
+___
+
+> [!שאלה] Question 3
+> An application on EC2 uses the AWS SDK to call Amazon DynamoDB.
+>
+> Which approach follows security best practices?
+>
+> - A. Attach an IAM role with DynamoDB access to the EC2 instance
+> - B. Create an IAM user with DynamoDB access and store its credentials in the application
+> - C. Create an IAM role with EC2 access so the application can be deployed
+> - D. Create an IAM user with DynamoDB and EC2 access and attach it to the application, so the root user is not used
+
+> [!תשובה]- תשובה
+> התשובה: **A**. מצמידים ל־instance **role** עם ההרשאות ל־DynamoDB, וה־SDK משתמש בפרטי הגישה הזמניים שלו ([[#21.4 IAM roles ופרטי גישה זמניים|21.4]]).
+> - **B** ו־**D:** פרטי גישה קבועים בתוך האפליקציה.
+> - **C:** ה־role צריך הרשאה ל־**DynamoDB**, השירות שהאפליקציה קוראת לו.
+>
+> מקור: [שאלות התרגול בבלוג של Jayendra Patil על IAM roles](https://jayendrapatil.com/aws-iam-role/), שאלה 11 (בניסוח חופשי).
+
+___
+
+> [!שאלה] Question 4
+> An application must use an IAM role to access Amazon S3.
+>
+> Which API call does the application make to use the role?
+>
+> - A. IAM:AccessRole
+> - B. STS:GetSessionToken
+> - C. IAM:GetRoleAccess
+> - D. STS:AssumeRole
+
+> [!תשובה]- תשובה
+> התשובה: **D**. מי שמקבל תפקיד מקבל ממנו **פרטי גישה זמניים** ([[#21.4 IAM roles ופרטי גישה זמניים|21.4]]), ואת אלה מנפיק **AWS STS** ([[#21.3 Multi-factor authentication (MFA)|21.3]]). הפעולה היא `sts:AssumeRole`, אותה פעולה שה־trust policy של execution role מתירה ל־Lambda ([[י - Serverless עם Lambda/41 - הרשאות ל-Lambda#41.4 דוגמה ל־execution role|41.4]]).
+> - **A** ו־**C** לא קיימות.
+> - **B** נותנת פרטי גישה זמניים **למשתמש עצמו**, לא לתפקיד.
+>
+> מקור: [שאלות לדוגמה של Whizlabs למבחן Developer Associate](https://www.whizlabs.com/blog/aws-developer-associate-exam-questions/), שאלה 16 (בניסוח חופשי).
+
+___
+
+> [!שאלה] Question 5
+> A third-party SaaS product needs to call EC2 APIs in a company's AWS account. Company policy requires least privilege, and the access must not be usable by any other third party.
+>
+> What should the company do?
+>
+> - A. Give the provider the account's access key and secret access key
+> - B. Create an IAM user with a limited policy and give its new access keys to the provider
+> - C. Create a cross-account IAM role with a limited policy that the provider's AWS account can assume
+> - D. Create an IAM role for EC2 with a limited policy and give the provider its ARN to use when launching their own instances
+
+> [!תשובה]- תשובה
+> התשובה: **C**. role לגישה **בין חשבונות** מאפשר לחשבון AWS אחר לקבל את התפקיד, **בלי לנהל פרטי גישה** לצד שלישי. אם כבר לא רוצים שיגשו, משנים או מוחקים את התפקיד ([[#21.4 IAM roles ופרטי גישה זמניים|21.4]]). ה־policy המוגבלת שומרת על **הרשאה מינימלית** ([[ו - אבטחת גישה עם IAM/22 - הרשאות עם IAM#22.4 עקרון ההרשאה המינימלית|22.4]]).
+> - **A** ו־**B** מוסרים פרטי גישה קבועים לגורם חיצוני.
+> - **D:** ‏role ל־EC2 מיועד ל־instances בחשבון שלכם, לא לחשבון של ספק אחר.
+>
+> מקור: [שאלות התרגול בבלוג של Jayendra Patil על IAM roles](https://jayendrapatil.com/aws-iam-role/), שאלה 10 (בניסוח חופשי).

@@ -149,3 +149,22 @@ aws lambda update-function-code \
 > - **Aliases** = מצביעים **שאפשר להזיז** לגרסה, עם ARN משלהם. מקדמים או מחזירים גרסאות בלי לשנות קוד או הגדרות (למשל ב־S3).
 > - **Custom runtimes** = שפות אחרות, עם קובץ **bootstrap**.
 > - **Layers** = קוד משותף ב־.zip, עד **5** לפונקציה, ועד **250 MB** ביחד.
+
+## 43.9 שאלות לתרגול
+
+> [!שאלה] Question 1
+> A developer deployed an application to a Lambda function. To stay under the deployment package size quota, the developer did not include the dependencies, and now the function fails because they are missing.
+>
+> Which solution fixes this?
+>
+> - A. Add the missing dependencies with the Lambda console editor
+> - B. Put the missing dependencies in another .zip file inside the original deployment package
+> - C. Reference the missing dependencies in the function's environment variables
+> - D. Create a layer that contains the missing dependencies and attach it to the function
+
+> [!תשובה]- תשובה
+> התשובה: **D**. ‏**Lambda layer** הוא ארכיון נפרד עם ספריות ותלויות, שמצמידים לפונקציה. כך ה־deployment package עצמו נשאר קטן ([[#43.7 Lambda layers|43.7]]).
+> - **A** ו־**B** מכניסים את התלויות בחזרה לחבילה, ושוב חורגים מהמכסה.
+> - **C:** משתני סביבה מכילים ערכים, לא קוד.
+>
+> מקור: [שאלות הדוגמה הרשמיות של AWS למבחן DVA-C02](https://d1.awsstatic.com/training-and-certification/docs-dev-associate/AWS-Certified-Developer-Associate_Sample-Questions.pdf), שאלה 10 (בניסוח חופשי).

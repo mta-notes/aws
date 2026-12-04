@@ -77,3 +77,58 @@ description: הרכיבים של DynamoDB (טבלה, פריט, attribute ו-prim
 > - **בלי סכמה:** לכל פריט יכול להיות מספר שונה של attributes.
 > - **סוגים:** Scalar (מספר, מחרוזת, בינארי, בוליאני, null), ‏Set, ‏Document (‏List, ‏Map).
 > - פריט עד **400 KB**.
+
+## 27.4 שאלות לתרגול
+
+> [!שאלה] Question 1
+> Which component is part of an Amazon DynamoDB table?
+>
+> - A. A predefined schema
+> - B. SQL-based queries
+> - C. Attributes
+> - D. Columns
+
+> [!תשובה]- תשובה
+> התשובה: **C**. הרכיבים של DynamoDB הם טבלאות, פריטים, **attributes** ו־primary keys ([[#27.1 הרכיבים הבסיסיים|27.1]]).
+> - **A:** ‏DynamoDB הוא NoSQL **בלי סכמה** קבועה.
+> - **B:** ‏DynamoDB משתמש ב־PartiQL, לא ב־SQL רגיל.
+> - **D:** "עמודות" זה מונח של מסדים רלציוניים. המקבילה ב־DynamoDB היא attributes.
+>
+> מקור: ה־Knowledge Check של מודול 5 בקורס (AWS Academy Cloud Development).
+
+___
+
+> [!שאלה] Question 2
+> A DynamoDB table named SensorReadings stores sensor readings. A sensor ID attribute is the partition key, and a timestamp attribute is the sort key.
+>
+> Which statement is true?
+>
+> - A. The sensor ID together with the timestamp is a simple primary key
+> - B. No two items in the table can have the same partition key
+> - C. No two items in the table can have the same sort key
+> - D. No two items in the table can have the same primary key
+
+> [!תשובה]- תשובה
+> התשובה: **D**. כשיש partition key ו־sort key, **השילוב** שלהם הוא ה־primary key, והוא חייב להיות **ייחודי** לכל פריט ([[#27.2 שני סוגי primary key|27.2]]).
+> - **A:** ‏simple primary key הוא רק partition key. כאן זה **composite**.
+> - **B:** פריטים **יכולים** לחלוק partition key, אם ה־sort keys שלהם שונים.
+> - **C:** ‏sort keys **יכולים** לחזור, כל עוד ה־partition keys שונים.
+>
+> מקור: ה־Knowledge Check של מודול 5 בקורס (AWS Academy Cloud Development).
+
+___
+
+> [!שאלה] Question 3
+> What is the DynamoDB data model?
+>
+> - A. Items have keys and attributes, and an attribute has a name and a value
+> - B. Database, then tables, then items, then attributes
+> - C. A table is a collection of items, each item has a key and one or more attributes, and an attribute has a name and a value
+> - D. A database is a collection of tables, tables have keys and attributes, and an attribute has a name and a value
+
+> [!תשובה]- תשובה
+> התשובה: **C**. הנתונים נשמרים **בטבלאות**, טבלה מכילה **פריטים**, וכל פריט הוא קבוצה של **attributes** עם primary key שמזהה אותו ([[#27.1 הרכיבים הבסיסיים|27.1]]).
+> - **A:** חסרה הטבלה, שמכילה את הפריטים.
+> - **B** ו־**D:** אין ב־DynamoDB רמה של "database" מעל הטבלאות. ב־**D** גם המפתחות שייכים לפריטים, לא לטבלה.
+>
+> מקור: [שאלות התרגול בבלוג של Jayendra Patil על DynamoDB](https://jayendrapatil.com/aws-dynamodb/), שאלה 11 (בניסוח חופשי).
