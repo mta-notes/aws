@@ -181,3 +181,23 @@ API Gateway יושב בין ה־client ל־endpoint, ויכול **להמיר א�
 > - **Lambda non-proxy** = API Gateway עוטף ויכול לשנות (mapping templates ב־**VTL**). **Lambda proxy** = התשובה עוברת כמו שהיא, וה־Lambda קובעת סטטוס (למשל 403).
 > - **First-class integration** = route של HTTP API → API של שירות AWS ישירות, עם mapping שאתם מספקים.
 > - משתמשים ב־**Lambda proxy** וב־**HTTP proxy** למעבר פשוט, ובהמרות כדי לשנות בקשות ותשובות.
+
+## 34.9 שאלות לתרגול
+
+> [!שאלה|ltr] Question 1
+> An API in Amazon API Gateway uses a Lambda proxy integration. Clients receive HTTP 502 errors, although invoking the Lambda function directly returns a valid XML response.
+>
+> What is the most likely cause?
+>
+> - A. A mapping template broke the payload
+> - B. The function returns raw XML instead of the JSON response structure that proxy integration expects
+> - C. API Gateway is missing permission to invoke the function
+> - D. The integration timed out
+
+> [!תשובה]- תשובה
+> התשובה: **B**. ב־**proxy integration** התשובה **עוברת כמו שהיא**, ולכן הפונקציה צריכה לבנות אותה בעצמה במבנה ש־API Gateway מצפה לו: ‏JSON עם `statusCode`, ‏`headers` ו־`body` ([[#34.5 Lambda: non-proxy מול proxy|34.5]]). ‏XML גולמי לא עומד במבנה הזה, ו־API Gateway מחזיר **502**, שגיאת **50x** בצד השרת ([[ט - REST APIs עם API Gateway/31 - מבוא ל-APIs ול-REST#31.5 קודי תשובה|31.5]]). את ה־XML צריך להכניס כמחרוזת לתוך `body`.
+> - **A:** ‏mapping templates משמשים להמרות ב־**non-proxy** ([[#34.6 שינוי בקשות ותשובות ב־non-proxy|34.6]]), לא ב־proxy.
+> - **C:** בלי הרשאה, ההפעלה עצמה הייתה נכשלת. הרמז בשאלה הוא **פורמט התשובה**.
+> - **D:** ‏timeout של האינטגרציה מחזיר **504** (Gateway Timeout), לא 502.
+>
+> מקור: [שאלות התרגול של Cameron McKenzie ב־TheServerSide למבחן AWS Developer](https://www.theserverside.com/blog/Coffee-Talk-Java-News-Stories-and-Opinions/AWS-Certified-Developer-Exam-practice-questions-and-answers/), שאלה 10 (בניסוח חופשי).

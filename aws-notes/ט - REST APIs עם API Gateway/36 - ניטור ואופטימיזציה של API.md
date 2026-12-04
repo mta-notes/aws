@@ -116,3 +116,24 @@ aws apigateway update-rest-api \
 > - **X-Ray** = מעקב בקשות מקצה לקצה, **Config** = ביקורת הגדרות, **CloudTrail** = מי עשה מה.
 > - **Caching** = תשובות מהירות ופחות עומס על ה־backend, עם cache keys, לכל stage או method.
 > - **דחיסת payload** (‏deflate, ‏gzip, ‏identity) מורידה עלות ומשפרת ביצועים. `minimumCompressionSize` = ‏0 דוחס הכל.
+
+## 36.7 שאלות לתרגול
+
+> [!שאלה|ltr] Question 1
+> A mobile media application is considering Amazon API Gateway as the entry point for its clients.
+>
+> Which benefits would this provide? (Select TWO.)
+>
+> - A. Caching of API responses
+> - B. IP address blacklisting
+> - C. Intrusion prevention
+> - D. Load balancing
+> - E. Throttling of traffic
+
+> [!תשובה]- תשובה
+> התשובה: **A** ו־**E**. ל־API Gateway יש **cache** שמחזיר תשובות מהר ומקטין את העומס על ה־backend ([[#36.4 Caching|36.4]]), ו־**throttling** שמגביל את קצב הבקשות ([[ט - REST APIs עם API Gateway/35 - פריסה ובקרת גישה#35.8 Throttling (הגבלת קצב)|35.8]]).
+> - **B:** חסימה לפי כתובת IP אפשרית, אבל דרך **resource policy** או **AWS WAF** ([[ט - REST APIs עם API Gateway/35 - פריסה ובקרת גישה#35.5 IAM resource policies|35.5]], [[ט - REST APIs עם API Gateway/35 - פריסה ובקרת גישה#35.6 AWS WAF|35.6]]). השאלה ישנה, ומתמקדת ביכולות הבסיסיות של API Gateway.
+> - **C:** מניעת חדירות היא לא יכולת של API Gateway.
+> - **D:** חלוקת עומס בין שרתים היא התפקיד של **Elastic Load Balancing**.
+>
+> מקור: [שאלות התרגול בבלוג של Jayendra Patil על API Gateway](https://jayendrapatil.com/aws-api-gateway/), שאלה 1 (בניסוח חופשי).

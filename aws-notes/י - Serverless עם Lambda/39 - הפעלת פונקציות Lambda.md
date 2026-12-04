@@ -100,3 +100,64 @@ aws lambda invoke \
 > - **אסינכרוני** (`Event`, למשל S3 ו־SNS): "שולח ושוכח", Lambda מנסה **עוד פעמיים**, אפשר dead-letter queue, סטטוס **202**.
 > - כששירות AWS הוא ה־trigger, **סוג ההפעלה קבוע** לשירות.
 > - **Pull** עם **event source mapping:** ‏**streams** (‏DynamoDB Streams, ‏Kinesis), שבהם record שגוי חוסם עד תפוגה של 24 שעות, ו**תורים** (‏SQS), שבהם ההודעה חוזרת לתור. ה־polling עצמו בחינם.
+
+## 39.6 שאלות לתרגול
+
+> [!שאלה|ltr] Question 1
+> An ecommerce application runs on Amazon EC2 instances in an Auto Scaling group behind an Application Load Balancer. After each successful order, the application immediately posts the order data to a third-party affiliate's tracking system.
+>
+> During a promotion the group grew from 2 to 20 instances. The application kept working, but the higher request rate overwhelmed the affiliate's system and requests failed.
+>
+> Which combination of changes makes the whole process work correctly under load? (Select TWO.)
+>
+> - A. Move the affiliate call into a new Lambda function and have the application invoke it asynchronously
+> - B. Move the affiliate call into a new Lambda function, have the application put the order data in an Amazon SQS queue, and invoke the function from the queue
+> - C. Increase the timeout of the new Lambda function
+> - D. Decrease the reserved concurrency of the new Lambda function
+> - E. Increase the memory of the new Lambda function
+
+> [!תשובה]- תשובה
+> התשובה: **B** ו־**D**. עם **תור SQS**, ‏Lambda מושך את ההזמנות מהתור (**pull**), והודעה שנכשלת **חוזרת לתור** ולא הולכת לאיבוד ([[#39.4 Pull (polling)|39.4]]). הקטנת ה־**reserved concurrency** מגבילה כמה הפעלות רצות במקביל ([[י - Serverless עם Lambda/38 - מבוא ל-AWS Lambda#38.6 סביבות ריצה זמניות ו־concurrency|38.6]]), וכך **לא מציפים את המערכת בצד השני** ([[י - Serverless עם Lambda/41 - כתיבה והגדרה של פונקציות#41.3 הגדרות ביצועים|41.3]]).
+> - **A:** הפעלה אסינכרונית מנתקת את האפליקציה מהקריאה, אבל לא מגבילה את הקצב, ואירוע שנכשל מקבל רק **שני ניסיונות חוזרים** ([[#39.3 Push אסינכרוני|39.3]]).
+> - **C:** המתנה ארוכה יותר לא מקטינה את העומס על המערכת של השותף.
+> - **E:** זיכרון משפיע על כוח החישוב של הפונקציה, לא על מספר הקריאות לשותף.
+>
+> מקור: [שאלות הדוגמה הרשמיות של AWS למבחן SAP-C02](https://d1.awsstatic.com/training-and-certification/docs-sa-pro/AWS-Certified-Solutions-Architect-Professional_Sample-Questions.pdf), שאלה 8 (בניסוח חופשי).
+
+___
+
+> [!שאלה|ltr] Question 2
+> A subscription service processes sign-up requests with a Lambda function that is triggered from an Amazon SQS queue. Occasionally a malformed message makes the function fail over and over. The team wants to set such messages aside after a set number of failed attempts.
+>
+> Which SQS feature should they configure?
+>
+> - A. A dead-letter queue with a redrive policy that sets maxReceiveCount
+> - B. A FIFO queue with content-based deduplication
+> - C. A shorter message retention period on the main queue
+> - D. A larger maximum message size on the queue
+
+> [!תשובה]- תשובה
+> התשובה: **A**. הודעה שנכשלת **חוזרת לתור**, ו־Lambda מנסה שוב. עם **dead-letter queue**, אחרי מספר ניסיונות שקובעים (`maxReceiveCount`) ההודעה עוברת לתור נפרד, ולא ממשיכה להיכשל בתור הראשי ([[#39.4 Pull (polling)|39.4]]).
+> - **B:** ‏deduplication מונע הודעות **כפולות**, ולא מטפל בהודעות שנכשלות.
+> - **C:** תקופת שמירה קצרה יותר תמחק גם הודעות תקינות שעוד לא עובדו, ולא מפרידה את ההודעות הבעייתיות.
+> - **D:** הגודל המקסימלי של הודעה לא משפיע על הטיפול בכשלונות.
+>
+> מקור: [שאלות הדוגמה החינמיות של CertSafari למבחן Solutions Architect Associate (SAA-C03)](https://www.certsafari.com/aws/solutions-architect-associate/practice-questions), שאלה 12 (בניסוח חופשי).
+
+___
+
+> [!שאלה|ltr] Question 3
+> What is the simplest way to automatically invoke a Lambda function when new items are added to a DynamoDB table?
+>
+> - A. Create an Amazon EventBridge rule for new DynamoDB items
+> - B. Enable DynamoDB Streams and add a Lambda event source mapping
+> - C. Publish a message to an Amazon SNS topic on every write
+> - D. Use Amazon EventBridge Pipes from DynamoDB Streams to Lambda
+
+> [!תשובה]- תשובה
+> התשובה: **B**. מפעילים **DynamoDB Streams** על הטבלה ויוצרים **event source mapping**: ‏Lambda בודק את ה־stream ומפעיל את הפונקציה עם **batches** של records ([[#39.4 Pull (polling)|39.4]]).
+> - **A:** ‏EventBridge לא מקבל מעצמו אירוע על כל פריט חדש בטבלה.
+> - **C:** דורש שינוי בקוד של כל מי שכותב לטבלה.
+> - **D:** אפשרי, אבל מוסיף רכיב נוסף. ה־mapping הישיר פשוט יותר.
+>
+> מקור: [שאלות התרגול של Cameron McKenzie ב־TheServerSide למבחן AWS Developer](https://www.theserverside.com/blog/Coffee-Talk-Java-News-Stories-and-Opinions/AWS-Certified-Developer-Exam-practice-questions-and-answers/), שאלה 35 (בניסוח חופשי).
