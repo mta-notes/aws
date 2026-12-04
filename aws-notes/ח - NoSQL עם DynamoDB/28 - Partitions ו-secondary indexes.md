@@ -90,12 +90,12 @@ secondary index מכיל:
 
 לטבלה `Music` יש partition key ‏`Artist` ו־sort key ‏`SongTitle`. אפשר לשאול לפי `Artist`, או לפי `Artist` ו־`SongTitle`.
 
-> [!דוגמה] LSI: לפי אמן ואלבום
+> [!דוגמה] לדוגמה: LSI: לפי אמן ואלבום
 > ![[deck5-slide31.png]]
 >
 > רוצים לשאול לפי `Artist` **ו־`AlbumTitle`**. יוצרים **local secondary index** בשם `ArtistAlbumTitle` מטבלת `Music`: **אותו partition key** (‏`Artist`), אבל **sort key אחר** (‏`AlbumTitle`).
 
-> [!דוגמה] GSI: לפי ז'אנר ואלבום
+> [!דוגמה] לדוגמה: GSI: לפי ז'אנר ואלבום
 > ![[deck5-slide32.png]]
 >
 > רוצים לשאול לפי `Genre` ו־`AlbumTitle`. **אי אפשר** לעשות את זה על טבלת `Music`. לכן יוצרים **global secondary index** בשם `GenreAlbumTitle`, שבו `Genre` הוא ה־partition key ו־`AlbumTitle` הוא ה־sort key, ושואלים את האינדקס כמעט כמו שואלים את הטבלה.

@@ -51,7 +51,7 @@ description: יכולות האבטחה של user pools, זרימת האימות,
 
 ![[deck4b-slide14.png]]
 
-> [!דוגמה] אפליקציית מובייל → API Gateway → Lambda → DynamoDB
+> [!דוגמה] לדוגמה: אפליקציית מובייל → API Gateway → Lambda → DynamoDB
 > 1. האפליקציה **מתאמתת** מול ה־user pool של Cognito.
 > 2. היא **מקבלת את ה־JWTs**.
 > 3. היא **קוראת למשאב** ב־API Gateway (ושולחת את ה־token).
@@ -76,7 +76,7 @@ description: יכולות האבטחה של user pools, זרימת האימות,
 
 ![[deck4b-slide17.png]]
 
-> [!דוגמה] אפליקציית מובייל → DynamoDB ישירות
+> [!דוגמה] לדוגמה: אפליקציית מובייל → DynamoDB ישירות
 > 1. האפליקציה **מתאמתת** מול ה־user pool.
 > 2. היא **מקבלת את ה־JWTs**.
 > 3. היא **מבקשת AWS credentials** מה־identity pool (‏Amazon Cognito federated identities).

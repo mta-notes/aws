@@ -77,12 +77,12 @@ API Gateway **עוטף** את בקשות ה־client במטא־דאטה ש־Lambd
 
 ![[deck6-slide42.png]]
 
-> [!דוגמה] non-proxy: תשובה רגילה
+> [!דוגמה] לדוגמה: non-proxy: תשובה רגילה
 > ה־Lambda מחזירה `{ "message": "Hello from Lambda!" }`. API Gateway **עוטף** את התשובה כדי שתהיה תשובה תקינה לדפדפן או ל־HTTP client: מוסיף `isBase64Encoded`, ‏`headers` (‏content-type של JSON), ואת התשובה ב־`body`. אם הוא קיבל תשובה מהפונקציה בהצלחה, הוא מוסיף **`statusCode: 200`**.
 
 ![[deck6-slide43.png]]
 
-> [!דוגמה] proxy: תשובת שגיאה מותאמת
+> [!דוגמה] לדוגמה: proxy: תשובת שגיאה מותאמת
 > לפעמים, גם כשהקריאה הצליחה, רוצים להחזיר ל־client **מידע על שגיאה** ולא 200 OK. כאן ה־Lambda מחזירה **403** עם ההודעה שיש בעיית הרשאות. הקריאה ל־API עצמה הצליחה, אז API Gateway **היה מתייחס אליה כ־200 OK**. אבל מה שחשוב ל־client הוא שיש **בעיית הרשאות**. ב־proxy integration, ה־Lambda מחזירה בעצמה **תשובה מותאמת** עם `statusCode: 403`, ‏`headers`, ‏`cookies` ו־`body`.
 
 ## 34.6 שינוי בקשות ותשובות ב־non-proxy
@@ -94,7 +94,7 @@ API Gateway **עוטף** את בקשות ה־client במטא־דאטה ש־Lambd
 > [!הגדרה] Mapping template
 > תבנית של API Gateway, שנכתבת ב־**VTL** (Apache Velocity Template Language), ש**ממירה בקשות** (ותשובות). למשל, למחוק, להוסיף או לערוך פרמטרים.
 
-> [!דוגמה] המרת בקשה עם VTL
+> [!דוגמה] לדוגמה: המרת בקשה עם VTL
 > ![[deck6-slide45.png]]
 >
 > **לפני:** `firstname` ו־`lastname` בנפרד, `city` ו־`state` בשורש, ו־`favoritePizza: "pineapple"`.
@@ -118,7 +118,7 @@ API Gateway **עוטף** את בקשות ה־client במטא־דאטה ש־Lambd
 > }
 > ```
 
-> [!דוגמה] המרת תשובה
+> [!דוגמה] לדוגמה: המרת תשובה
 > ![[deck6-slide47.png]]
 >
 > ה־Lambda מחזירה JSON פשוט, `"message": "Hello from Lambda"`, וה־mapping template ממיר אותו לתשובה שדפדפן יכול להשתמש בה (עם `statusCode`, ‏`headers` ו־`body`).
@@ -158,7 +158,7 @@ API Gateway יושב בין ה־client ל־endpoint, ויכול **להמיר א�
 
 ![[deck6-slide52.png]]
 
-> [!דוגמה] HTTP_PROXY עם header חדש
+> [!דוגמה] לדוגמה: HTTP_PROXY עם header חדש
 > ```bash
 > aws apigatewayv2 create-integration \
 >     --api-id abcdef123 \

@@ -74,7 +74,7 @@ http://DOC-EXAMPLE-BUCKET.s3-website-eu-west-1.amazonaws.com
 - כשיוצרים תיקייה, ה־S3 console יוצר **אובייקט** ששמו הוא שם התיקייה **ואחריו `/`**, ומציג את האובייקט הזה כתיקייה.
 - כששולחים שאילתה ל־bucket עם prefix, מקבלים **רק את האובייקטים שמתחילים ב־prefix הזה**.
 
-> [!דוגמה] ציוני תלמידים
+> [!דוגמה] לדוגמה: ציוני תלמידים
 > ב־bucket יש אובייקטים עם ציוני אנגלית ומתמטיקה של תלמידים לשנת 2021, למשל `2021/DOC-EXAMPLE-BUCKET/english/john.txt` ו־`2021/DOC-EXAMPLE-BUCKET/math/maria.txt`. כדי לקבל (GET) את כל ה־keys של ציוני המתמטיקה ל־2021, מציינים את ה־prefix ‏`2021/DOC-EXAMPLE-BUCKET/math`, ומקבלים:
 > - `2021/DOC-EXAMPLE-BUCKET/math/john.txt`
 > - `2021/DOC-EXAMPLE-BUCKET/math/maria.txt`

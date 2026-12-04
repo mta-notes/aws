@@ -33,7 +33,7 @@ description: הרכיבים של DynamoDB (טבלה, פריט, attribute ו-prim
 > [!הגדרה] Simple primary key
 > מורכב מ**attribute אחד**, שנקרא **partition key**. DynamoDB בונה **אינדקס לא ממוין** על ה־attribute הזה. כל פריט מזוהה באופן ייחודי לפי **ערך ה־partition key** שלו.
 
-> [!דוגמה] הטבלה SensorLocation
+> [!דוגמה] לדוגמה: הטבלה SensorLocation
 > ה־primary key הוא **partition key** בלבד, כי הוא מורכב מ־attribute אחד: `SensorId`. כל פריט מזוהה לפי הערך שלו (`SensorA`, ‏`SensorB`), ולכל חיישן יש **בדיוק מיקום אחד**, שמבוטא בקו רוחב וקו אורך.
 
 > [!הגדרה] Composite primary key
@@ -42,7 +42,7 @@ description: הרכיבים של DynamoDB (טבלה, פריט, attribute ו-prim
 > [!חשוב] מה חייב להיות ייחודי?
 > בטבלה עם partition key ו־sort key, **שני פריטים יכולים להיות עם אותו partition key**, אבל אז הם **חייבים להיות עם sort key שונה**. **השילוב** של שניהם הוא שמזהה פריט באופן ייחודי.
 
-> [!דוגמה] הטבלה SensorReadings
+> [!דוגמה] לדוגמה: הטבלה SensorReadings
 > ה־primary key מורכב מ־`SensorId` (‏partition key) ומ־`Time` (‏sort key). לכל `SensorId` יכולים להיות **הרבה פריטים**, קריאות של החיישן בזמנים שונים. **השילוב** של `SensorId` ו־`Time` מזהה כל פריט. עם התכנון הזה אפשר **לשאול את הטבלה על כל הקריאות של חיישן מסוים**.
 
 ובעברית פשוטה: DynamoDB הוא גם **key-value store** וגם **document store**. בדוגמאות, ה־primary key (‏partition key, ו־sort key אם יש) הוא ה־**key**, ושאר ה־attributes הם ה־**value** שמתאים לו.

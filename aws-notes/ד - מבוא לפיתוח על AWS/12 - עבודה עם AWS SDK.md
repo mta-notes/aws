@@ -18,7 +18,7 @@ description: מה זה AWS SDK, איך בקשה עוברת מהאפליקציה 
 - **AWS Mobile SDK**: Android, iOS, ‎.NET ו־Xamarin, Unity.
 - **AWS IoT Device SDK**: Arduino Yún, C++‎, Embedded C, Java, JavaScript, Python.
 
-> [!דוגמה] אפליקציה לשיתוף מוזיקה
+> [!דוגמה] לדוגמה: אפליקציה לשיתוף מוזיקה
 > האפליקציה צריכה להעלות את קבצי המוזיקה של המשתמשים ל־S3 bucket. היא משתמשת ב־AWS SDK כדי להעלות את הקבצים **מתוך הקוד**.
 
 ## 12.2 איך בקשה עוברת דרך ה־SDK
