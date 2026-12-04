@@ -67,8 +67,7 @@ IAM עונה על שתי שאלות שונות:
 
 המפתחים **מקבלים את התפקיד** (assume the role), וכך יש להם את ההרשאות שהם צריכים. היתרון: כשצריך לשנות את ההרשאות של המפתחים, **מעדכנים רק את ה־policy** של התפקיד, וכל מפתח שמקבל את התפקיד מקבל את ההרשאות המעודכנות.
 
-> [!tip] ההמשך
-> IAM מוסבר לעומק ב[[ו - אבטחת גישה עם IAM/20 - מבוא ל-IAM|פרק 20]].
+IAM מוסבר לעומק ב[[ו - אבטחת גישה עם IAM/20 - מבוא ל-IAM|פרק 20]].
 
 ## 11.5 צעד 3: סביבת הפיתוח
 
@@ -134,8 +133,7 @@ aws ec2 stop-instances --instance-id i-1234567890abcdef0
 aws ec2 run-instances --cli-input-json file://./lcf/webserver.json
 ```
 
-> [!tip] עזרה
-> `help` עובד בכל רמה: `aws help`, ‏`aws ec2 help`, ‏`aws ec2 describe-instances help`.
+`help` עובד בכל רמה: `aws help`, ‏`aws ec2 help`, ‏`aws ec2 describe-instances help`.
 
 ## 11.9 AWS CloudShell
 

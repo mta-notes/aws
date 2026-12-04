@@ -69,8 +69,7 @@ Amazon Q תומך במפתחים בכל השלבים של **מחזור חיי פ
 
 ![[deck2-slide43.png]]
 
-> [!tip] התהליך בקיצור
-> prompt עם `/dev` → תוכנית → Generate code → בדיקת ה־diff → Insert code → בדיקת build.
+ובקיצור, זה התהליך: prompt עם `/dev` → תוכנית → Generate code → בדיקת ה־diff → Insert code → בדיקת build.
 
 > [!אמלק] אמל"ק
 > - **Amazon Q Developer** הוא עוזר קוד מבוסס **generative AI**, שאומן על דוגמאות ותיעוד של AWS (ואפשר לאמן אותו גם על הקוד שלכם).

@@ -44,8 +44,7 @@ description: יכולות האבטחה של user pools, זרימת האימות,
 | **Access token** | **מאשר קריאות API** לפי ה־**custom scopes** של משאבים מוגנים מסוימים | **חתום** (signed) |
 | **Refresh token** | מכיל את המידע שצריך כדי **לקבל ID token או access token חדש** | **מוצפן** (encrypted) |
 
-> [!tip] התפקיד של המפתח
-> לקחת את ה־**ID token** וה־**access token**, ולהעביר אותם הלאה כדי **לאשר גישה** למשאבי האפליקציה.
+התפקיד של המפתח הוא לקחת את ה־**ID token** וה־**access token**, ולהעביר אותם הלאה כדי **לאשר גישה** למשאבי האפליקציה.
 
 ## 25.4 דוגמה: user pool עם API Gateway
 

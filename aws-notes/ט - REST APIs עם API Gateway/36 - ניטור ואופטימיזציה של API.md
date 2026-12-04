@@ -82,8 +82,7 @@ aws apigateway update-rest-api \
     --patch-operations op=replace,path=/minimumCompressionSize,value=0
 ```
 
-> [!tip] ערך 0
-> `minimumCompressionSize` של **0** = **לדחוס את כל ה־payloads**.
+ערך של **0** ב־`minimumCompressionSize` אומר **לדחוס את כל ה־payloads**.
 
 ![[deck6-slide81.png]]
 
