@@ -151,7 +151,7 @@ AWS מעריכה את **כל** ה־policies הרלוונטיות לפי הלוג
 > - D. Explicit allow
 
 > [!תשובה]- תשובה
-> התשובה: **A**. כברירת מחדל **כל הבקשות נדחות** (default deny). אחר כך allow מפורש גובר על ה־deny של ברירת המחדל, ו־deny מפורש גובר על כל allow ([[#22.3 הלוגיקה של הערכת policies|22.3]]).
+> התשובה: **A**. כברירת מחדל **כל הבקשות נדחות** (default deny). אחר כך allow מפורש גובר על ה־deny של ברירת המחדל, ו־deny מפורש גובר על כל allow (ראה [[#22.3 הלוגיקה של הערכת policies|22.3]]).
 >
 > מקור: [שאלות לדוגמה של Whizlabs למבחן Developer Associate](https://www.whizlabs.com/blog/aws-developer-associate-exam-questions/), שאלה 14 (בניסוח חופשי).
 
@@ -166,6 +166,6 @@ ___
 > - D. Users get a little more permission than they need, just in case
 
 > [!תשובה]- תשובה
-> התשובה: **B**. נותנים רק את ההרשאות שצריך כדי לבצע את המשימה, מתחילים מינימלי ומוסיפים לפי הצורך ([[#22.4 עקרון ההרשאה המינימלית|22.4]]).
+> התשובה: **B**. נותנים רק את ההרשאות שצריך כדי לבצע את המשימה, מתחילים מינימלי ומוסיפים לפי הצורך (ראה [[#22.4 עקרון ההרשאה המינימלית|22.4]]).
 >
 > מקור: [שאלות לדוגמה של Whizlabs למבחן Cloud Practitioner](https://www.whizlabs.com/blog/aws-cloud-practitioner-exam-questions/), שאלה 5 (בניסוח חופשי).

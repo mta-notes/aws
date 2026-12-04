@@ -146,8 +146,8 @@ description: root user מול IAM, ארבעת הצעדים לאבטחת חשבו
 > - D. AWS IAM
 
 > [!תשובה]- תשובה
-> התשובה: **B**. ‏CloudTrail **רושם את כל בקשות ה־API** בחשבון, כולל מי ביצע אותן ([[#23.4 צעד 3: להשתמש ב־AWS CloudTrail|23.4]]).
-> - **C:** ‏X-Ray עוקב אחרי בקשות **בתוך אפליקציה** ([[י - Serverless עם Lambda/43 - ניטור ודיבוג#43.4 AWS X-Ray|43.4]]).
+> התשובה: **B**. ‏CloudTrail **רושם את כל בקשות ה־API** בחשבון, כולל מי ביצע אותן (ראה [[#23.4 צעד 3: להשתמש ב־AWS CloudTrail|23.4]]).
+> - **C:** ‏X-Ray עוקב אחרי בקשות **בתוך אפליקציה** (ראה [[י - Serverless עם Lambda/43 - ניטור ודיבוג#43.4 AWS X-Ray|43.4]]).
 > - **A** נותן המלצות, ו־**D** מנהל זהויות והרשאות, אבל לא רושם מי עשה מה.
 >
 > מקור: [שאלות הדוגמה הרשמיות של AWS למבחן CLF-C01](https://d1.awsstatic.com/training-and-certification/docs-cloud-practitioner/AWS-Certified-Cloud-Practitioner_Sample-Questions.pdf), שאלה 8 (בניסוח חופשי).
@@ -163,8 +163,8 @@ ___
 > - D. Create an access key and secret access key for the root user
 
 > [!תשובה]- תשובה
-> התשובה: **D**. ההמלצה היא הפוכה: **להשבית ולמחוק** את ה־access keys של ה־root user ([[#23.2 צעד 1: להפסיק להשתמש ב־root user|23.2]]). זו גם הבדיקה הראשונה ב־Security Status ([[#23.6 סטטוס האבטחה ב־IAM Dashboard|23.6]]).
-> - **A** ו־**B** הן שיטות מומלצות מהפרק הזה ([[#23.3 צעד 2: להפעיל MFA|23.3]]).
+> התשובה: **D**. ההמלצה היא הפוכה: **להשבית ולמחוק** את ה־access keys של ה־root user (ראה [[#23.2 צעד 1: להפסיק להשתמש ב־root user|23.2]]). זו גם הבדיקה הראשונה ב־Security Status (ראה [[#23.6 סטטוס האבטחה ב־IAM Dashboard|23.6]]).
+> - **A** ו־**B** הן שיטות מומלצות מהפרק הזה (ראה [[#23.3 צעד 2: להפעיל MFA|23.3]]).
 > - **C:** החלפה קבועה של פרטי גישה היא שיטה מומלצת נוספת.
 >
 > מקור: [שאלות התרגול בבלוג של Jayendra Patil על IAM best practices](https://jayendrapatil.com/aws-iam-best-practices/), שאלה 4 (בניסוח חופשי).
@@ -182,7 +182,7 @@ ___
 > - D. Do not write down or remember the root password after the account is created
 
 > [!תשובה]- תשובה
-> התשובה: **C**. דורשים MFA ל**root user** ול**כל ה־IAM users** ([[#23.3 צעד 2: להפעיל MFA|23.3]]). גם אם הסיסמה דלפה, בלי הגורם השני אי אפשר להתחבר.
+> התשובה: **C**. דורשים MFA ל**root user** ול**כל ה־IAM users** (ראה [[#23.3 צעד 2: להפעיל MFA|23.3]]). גם אם הסיסמה דלפה, בלי הגורם השני אי אפשר להתחבר.
 > - **A:** סיסמה **קצרה** היא חולשה, גם אם היא מורכבת.
 > - **B:** אין ב־IAM תכונה כזו.
 > - **D:** פרטי הגישה של ה־root user נשמרים **במקום מאובטח**, לא נשכחים.

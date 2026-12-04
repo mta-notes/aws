@@ -143,7 +143,7 @@ aws lambda add-permission \
 > - D. Create a Lambda execution user in IAM, attach the policy to the user, and store the user's credentials in environment variables of the function
 
 > [!תשובה]- תשובה
-> התשובה: **A**. ה־**execution role** קובע מה הפונקציה רשאית לעשות: מצמידים אליו את ה־policy, ונותנים אותו לפונקציה ([[#40.3 הרשאות גישה: execution role|40.3]]).
+> התשובה: **A**. ה־**execution role** קובע מה הפונקציה רשאית לעשות: מצמידים אליו את ה־policy, ונותנים אותו לפונקציה (ראה [[#40.3 הרשאות גישה: execution role|40.3]]).
 > - **B** ו־**D:** לפונקציה לא מצמידים **משתמש**, ופרטי גישה קבועים במשתני סביבה הם סיכון.
 > - **C:** את ה־role נותנים לפונקציה בהגדרות שלה, לא דרך משתנה סביבה.
 >

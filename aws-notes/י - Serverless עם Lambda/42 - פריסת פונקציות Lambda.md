@@ -164,7 +164,7 @@ aws lambda update-function-code \
 > - D. Create a layer that contains the missing dependencies and attach it to the function
 
 > [!תשובה]- תשובה
-> התשובה: **D**. ‏**Lambda layer** הוא ארכיון נפרד עם ספריות ותלויות, שמצמידים לפונקציה. כך ה־deployment package עצמו נשאר קטן ([[#42.7 Lambda layers|42.7]]).
+> התשובה: **D**. ‏**Lambda layer** הוא ארכיון נפרד עם ספריות ותלויות, שמצמידים לפונקציה. כך ה־deployment package עצמו נשאר קטן (ראה [[#42.7 Lambda layers|42.7]]).
 > - **A** ו־**B** מכניסים את התלויות בחזרה לחבילה, ושוב חורגים מהמכסה.
 > - **C:** משתני סביבה מכילים ערכים, לא קוד.
 >
@@ -184,8 +184,8 @@ ___
 > - E. An exchange rate table that an external job updates every few hours
 
 > [!תשובה]- תשובה
-> התשובה: **B** ו־**D**. ‏deployment package הוא **קוד האפליקציה וכל התלויות והספריות** שהיא צריכה ([[י - Serverless עם Lambda/38 - מבוא ל-AWS Lambda#38.5 ממה מורכבת פונקציה|38.5]], [[#42.1 Deployment packages|42.1]]).
-> - **A** ו־**C:** הגדרות שצריך לשנות בלי פריסה מחדש לא שמים בחבילה. מעבירים אותן מבחוץ, למשל ב־environment variables ([[י - Serverless עם Lambda/41 - כתיבה והגדרה של פונקציות#41.5 הגדרות קוד|41.5]]). וגם לא שומרים credentials בתוך הקוד ([[ו - אבטחת גישה עם IAM/21 - אימות עם IAM#21.6 קובץ ה־credentials ו־profiles|21.6]]).
+> התשובה: **B** ו־**D**. ‏deployment package הוא **קוד האפליקציה וכל התלויות והספריות** שהיא צריכה (ראה [[י - Serverless עם Lambda/38 - מבוא ל-AWS Lambda#38.5 ממה מורכבת פונקציה|38.5]], [[#42.1 Deployment packages|42.1]]).
+> - **A** ו־**C:** הגדרות שצריך לשנות בלי פריסה מחדש לא שמים בחבילה. מעבירים אותן מבחוץ, למשל ב־environment variables (ראה [[י - Serverless עם Lambda/41 - כתיבה והגדרה של פונקציות#41.5 הגדרות קוד|41.5]]). וגם לא שומרים credentials בתוך הקוד (ראה [[ו - אבטחת גישה עם IAM/21 - אימות עם IAM#21.6 קובץ ה־credentials ו־profiles|21.6]]).
 > - **E:** נתונים שמתעדכנים כל כמה שעות היו מחייבים פריסה חדשה בכל עדכון.
 >
 > מקור: [שאלות הדוגמה החינמיות של CertSafari למבחן Developer Associate (DVA-C02)](https://www.certsafari.com/aws/developer-associate/practice-questions), שאלה 19 (בניסוח חופשי).

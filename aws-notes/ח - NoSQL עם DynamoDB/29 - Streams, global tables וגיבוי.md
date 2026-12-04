@@ -115,7 +115,7 @@ DynamoDB עושה **מאמץ מיטבי** (best effort) לזהות את הכות
 > - E. An application that needs an in-memory data store
 
 > [!תשובה]- תשובה
-> התשובות: **C** ו־**D**. ‏DynamoDB Streams לוכד **רצף מסודר לפי זמן** של שינויים בטבלה. אפשר להשתמש בו כדי **לשלוח התראות** כשנוסף פריט, או **לבצע פעולה אוטומטית** לפי סף ([[#29.1 DynamoDB Streams|29.1]]).
+> התשובות: **C** ו־**D**. ‏DynamoDB Streams לוכד **רצף מסודר לפי זמן** של שינויים בטבלה. אפשר להשתמש בו כדי **לשלוח התראות** כשנוסף פריט, או **לבצע פעולה אוטומטית** לפי סף (ראה [[#29.1 DynamoDB Streams|29.1]]).
 > - **A**, ‏**B** ו־**E** עוסקים בביצועי קריאה או במאגר בזיכרון, לא בתגובה לשינויים.
 >
 > מקור: ה־Knowledge Check של מודול 5 בקורס (AWS Academy Cloud Development).
@@ -131,9 +131,9 @@ ___
 > - D. With a global table, DynamoDB supports partial replication of some of the items in a table
 
 > [!תשובה]- תשובה
-> התשובה: **C** ([[#29.2 Global tables|29.2]]).
+> התשובה: **C** (ראה [[#29.2 Global tables|29.2]]).
 > - **A:** ‏global tables משכפלות **בין** Regions, לא בתוך Region אחד.
-> - **B:** הן משתמשות ב־**DynamoDB Streams**, לא ב־S3 ([[#29.3 איך השכפל עובד|29.3]]).
+> - **B:** הן משתמשות ב־**DynamoDB Streams**, לא ב־S3 (ראה [[#29.3 איך השכפל עובד|29.3]]).
 > - **D:** **אין** שכפול חלקי. כל replica מכילה את כל הפריטים.
 >
 > מקור: ה־Knowledge Check של מודול 5 בקורס (AWS Academy Cloud Development).
@@ -149,7 +149,7 @@ ___
 > - D. The last calendar month
 
 > [!תשובה]- תשובה
-> התשובה: **C**. ‏PITR מאפשר לשחזר טבלה לכל נקודת זמן ב־**35 הימים** האחרונים, ומגן מפני כתיבה או מחיקה בטעות ([[#29.5 גיבוי ושחזור|29.5]]).
+> התשובה: **C**. ‏PITR מאפשר לשחזר טבלה לכל נקודת זמן ב־**35 הימים** האחרונים, ומגן מפני כתיבה או מחיקה בטעות (ראה [[#29.5 גיבוי ושחזור|29.5]]).
 > - **D** מטעה: אורך של חודש קלנדרי משתנה, ו־PITR נותן חלון **קבוע** של 35 יום.
 >
 > מקור: ה־Knowledge Check של מודול 5 בקורס (AWS Academy Cloud Development).
@@ -167,7 +167,7 @@ ___
 > - D. Use global tables with a primary table in one Region and a read replica in each of the other Regions
 
 > [!תשובה]- תשובה
-> התשובה: **C**. ‏global table הוא פתרון **מנוהל**, ‏**multi-Region** ו־**multi-active**, שמסנכרן את הטבלאות בין ה־Regions בלי לבנות פתרון שכפול משלכם ([[#29.2 Global tables|29.2]]).
+> התשובה: **C**. ‏global table הוא פתרון **מנוהל**, ‏**multi-Region** ו־**multi-active**, שמסנכרן את הטבלאות בין ה־Regions בלי לבנות פתרון שכפול משלכם (ראה [[#29.2 Global tables|29.2]]).
 > - **A:** טבלאות עם אותו שם לא מסתנכרנות לבד.
 > - **B:** סנכרון שכותבים בעצמכם הוא בדיוק התקורה שרוצים לחסוך.
 > - **D:** ב־global table אין טבלה ראשית ו־read replicas. כל replica מקבלת גם כתיבות.

@@ -111,9 +111,9 @@ REST הוא **סגנון**, לא קוד: REST הוא התיאוריה, ו־RESTf
 > - D. Enable sticky sessions at the API Gateway level
 
 > [!תשובה]- תשובה
-> התשובה: **C**. זה עיקרון ה־**statelessness** של REST: השרת **לא שומר מצב** של ה־client בין בקשות ([[#31.6 REST ו־RESTful API|31.6]]). כל בקשה עומדת בפני עצמה, ולכן אפשר לגדול בלי תלות בסביבה מסוימת. מידע שחייבים לשמור נשמר מחוץ לפונקציה, למשל ב־DynamoDB.
+> התשובה: **C**. זה עיקרון ה־**statelessness** של REST: השרת **לא שומר מצב** של ה־client בין בקשות (ראה [[#31.6 REST ו־RESTful API|31.6]]). כל בקשה עומדת בפני עצמה, ולכן אפשר לגדול בלי תלות בסביבה מסוימת. מידע שחייבים לשמור נשמר מחוץ לפונקציה, למשל ב־DynamoDB.
 > - **A:** משתני סביבה הם הגדרות של הפונקציה, לא מקום למידע על session של משתמש.
-> - **B:** ‏`/tmp` שייכת לסביבת ריצה **זמנית**, שנמחקת אחרי זמן קצר ([[י - Serverless עם Lambda/38 - מבוא ל-AWS Lambda#38.6 סביבות ריצה זמניות ו־concurrency|38.6]]).
+> - **B:** ‏`/tmp` שייכת לסביבת ריצה **זמנית**, שנמחקת אחרי זמן קצר (ראה [[י - Serverless עם Lambda/38 - מבוא ל-AWS Lambda#38.6 סביבות ריצה זמניות ו־concurrency|38.6]]).
 > - **D:** ‏sticky sessions קושרות client לשרת מסוים, וזה ההפך מ־stateless. ל־API Gateway גם אין אפשרות כזו.
 >
 > מקור: [שאלות התרגול החינמיות של Educative למבחן Developer Associate](https://www.educative.io/courses/aws-certified-developer-associate/free-aws-certified-developer-associate-exam-practice), שאלה 1 (בניסוח חופשי).

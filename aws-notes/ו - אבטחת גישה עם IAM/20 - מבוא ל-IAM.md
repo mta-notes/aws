@@ -90,9 +90,9 @@ IAM עונה על שתי שאלות:
 > - E. AWS Organizations
 
 > [!תשובה]- תשובה
-> התשובה: **C** ו־**D**. ‏user ו־role הם **זהויות**, ודרכם נעשה האימות ([[#20.3 Users, groups, roles ו־policies|20.3]]). ‏user מייצג אדם או אפליקציה עם פרטי גישה קבועים, ו־role נותן פרטי גישה זמניים.
+> התשובה: **C** ו־**D**. ‏user ו־role הם **זהויות**, ודרכם נעשה האימות (ראה [[#20.3 Users, groups, roles ו־policies|20.3]]). ‏user מייצג אדם או אפליקציה עם פרטי גישה קבועים, ו־role נותן פרטי גישה זמניים.
 > - **B:** ‏policy היא **מסמך** שמפרט הרשאות ומצמידים לזהויות. היא לא זהות.
-> - **E:** שירות לניהול של כמה חשבונות ([[ב - כלכלת ענן וחיובים/06 - AWS Organizations#6.1 מה זה AWS Organizations|6.1]]).
+> - **E:** שירות לניהול של כמה חשבונות (ראה [[ב - כלכלת ענן וחיובים/06 - AWS Organizations#6.1 מה זה AWS Organizations|6.1]]).
 > - **A:** כלי לארגון משאבים, לא זהות.
 >
 > מקור: [מאגר השאלות הפתוח של CloudCertPrep למבחן Cloud Practitioner (CLF-C02)](https://github.com/nastaso/cloudcertprep/blob/main/src/data/clf-c02/domain2.json), שאלה q349 (בניסוח חופשי).
@@ -110,9 +110,9 @@ ___
 > - D. AWS Organizations
 
 > [!תשובה]- תשובה
-> התשובה: **C**. ‏IAM group הוא אוסף של users, ודרכו נותנים **אותו סט של הרשאות** לכמה משתמשים. שיטת העבודה המומלצת: מצמידים policies לקבוצות, ומשייכים אליהן את המשתמשים ([[#20.3 Users, groups, roles ו־policies|20.3]]).
+> התשובה: **C**. ‏IAM group הוא אוסף של users, ודרכו נותנים **אותו סט של הרשאות** לכמה משתמשים. שיטת העבודה המומלצת: מצמידים policies לקבוצות, ומשייכים אליהן את המשתמשים (ראה [[#20.3 Users, groups, roles ו־policies|20.3]]).
 > - **A:** ‏role נותן גישה **זמנית** למי שמקבל אותו. הוא לא מארגן צוותים.
 > - **B:** ‏user הוא אדם אחד.
-> - **D:** ‏Organizations מנהל **חשבונות**, לא עובדים בתוך חשבון ([[ב - כלכלת ענן וחיובים/06 - AWS Organizations#6.1 מה זה AWS Organizations|6.1]]).
+> - **D:** ‏Organizations מנהל **חשבונות**, לא עובדים בתוך חשבון (ראה [[ב - כלכלת ענן וחיובים/06 - AWS Organizations#6.1 מה זה AWS Organizations|6.1]]).
 >
 > מקור: [מאגר השאלות הפתוח של CloudCertPrep למבחן Cloud Practitioner (CLF-C02)](https://github.com/nastaso/cloudcertprep/blob/main/src/data/clf-c02/domain2.json), שאלה q011 (בניסוח חופשי).

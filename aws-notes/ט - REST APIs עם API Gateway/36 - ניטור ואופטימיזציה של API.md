@@ -110,8 +110,8 @@ aws apigateway update-rest-api \
 > - E. Throttling of traffic
 
 > [!תשובה]- תשובה
-> התשובה: **A** ו־**E**. ל־API Gateway יש **cache** שמחזיר תשובות מהר ומקטין את העומס על ה־backend ([[#36.4 Caching|36.4]]), ו־**throttling** שמגביל את קצב הבקשות ([[ט - REST APIs עם API Gateway/35 - פריסה ובקרת גישה#35.8 Throttling (הגבלת קצב)|35.8]]).
-> - **B:** חסימה לפי כתובת IP אפשרית, אבל דרך **resource policy** או **AWS WAF** ([[ט - REST APIs עם API Gateway/35 - פריסה ובקרת גישה#35.5 IAM resource policies|35.5]], [[ט - REST APIs עם API Gateway/35 - פריסה ובקרת גישה#35.6 AWS WAF|35.6]]). השאלה ישנה, ומתמקדת ביכולות הבסיסיות של API Gateway.
+> התשובה: **A** ו־**E**. ל־API Gateway יש **cache** שמחזיר תשובות מהר ומקטין את העומס על ה־backend (ראה [[#36.4 Caching|36.4]]), ו־**throttling** שמגביל את קצב הבקשות (ראה [[ט - REST APIs עם API Gateway/35 - פריסה ובקרת גישה#35.8 Throttling (הגבלת קצב)|35.8]]).
+> - **B:** חסימה לפי כתובת IP אפשרית, אבל דרך **resource policy** או **AWS WAF** (ראה [[ט - REST APIs עם API Gateway/35 - פריסה ובקרת גישה#35.5 IAM resource policies|35.5]], [[ט - REST APIs עם API Gateway/35 - פריסה ובקרת גישה#35.6 AWS WAF|35.6]]). השאלה ישנה, ומתמקדת ביכולות הבסיסיות של API Gateway.
 > - **C:** מניעת חדירות היא לא יכולת של API Gateway.
 > - **D:** חלוקת עומס בין שרתים היא התפקיד של **Elastic Load Balancing**.
 >

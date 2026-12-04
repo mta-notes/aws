@@ -123,7 +123,7 @@ secondary index מכיל:
 > - D. The developer writes a hash function that tells DynamoDB how to partition the items
 
 > [!תשובה]- תשובה
-> התשובה: **B**. ה־partition key נקרא גם **hash attribute**, וה־hash שלו קובע באיזה partition הפריט נשמר ([[#28.1 Partitions|28.1]]).
+> התשובה: **B**. ה־partition key נקרא גם **hash attribute**, וה־hash שלו קובע באיזה partition הפריט נשמר (ראה [[#28.1 Partitions|28.1]]).
 > - **A:** ה־range attribute (‏sort key) **לא** קובע את ה־partition.
 > - **C:** ה־partition נבחר לפי ה־hash של ה־partition key. המיון לפי ה־sort key קורה **בתוך** ה־partition.
 > - **D:** ‏DynamoDB משתמש בפונקציית hash **פנימית** משלו.
@@ -143,7 +143,7 @@ ___
 > - D. Run a query that uses the cuisine and average customer rating attributes
 
 > [!תשובה]- תשובה
-> התשובה: **B**. כדי לשאול לפי attributes **שונים** מה־partition key וה־sort key, צריך **GSI**: הוא יכול להיות על שני attributes אחרים לגמרי, בלי לשנות את ה־primary key של הטבלה ([[#28.5 Local מול global|28.5]]).
+> התשובה: **B**. כדי לשאול לפי attributes **שונים** מה־partition key וה־sort key, צריך **GSI**: הוא יכול להיות על שני attributes אחרים לגמרי, בלי לשנות את ה־primary key של הטבלה (ראה [[#28.5 Local מול global|28.5]]).
 > - **A:** ‏LSI נותן רק sort key אחר **עם אותו partition key**, וזה לא עוזר כאן.
 > - **C:** שינוי ה־primary key היה **מבטל** את השאילתות המקוריות (לפי שם, או שם ומיקום).
 > - **D:** אי אפשר לשאול ביעילות לפי attributes שאינם key בלי GSI. נשאר רק Scan, שלא יעיל.
@@ -159,7 +159,7 @@ ___
 > - B. False
 
 > [!תשובה]- תשובה
-> התשובה: **A**. ל־GSI יכולים להיות partition key ו־sort key **שונים** מאלה של הטבלה. רק ל־LSI חייב להיות אותו partition key ([[#28.5 Local מול global|28.5]]).
+> התשובה: **A**. ל־GSI יכולים להיות partition key ו־sort key **שונים** מאלה של הטבלה. רק ל־LSI חייב להיות אותו partition key (ראה [[#28.5 Local מול global|28.5]]).
 >
 > מקור: [שאלות לדוגמה של Whizlabs למבחן Developer Associate](https://www.whizlabs.com/blog/aws-developer-associate-exam-questions/), שאלה 11 (בניסוח חופשי).
 
@@ -177,7 +177,7 @@ ___
 > - E. Rename `orderStatus` to `status`, so DynamoDB indexes it automatically
 
 > [!תשובה]- תשובה
-> התשובה: **B** ו־**D**. כדי לשאול לפי attribute **אחר** מה־partition key של הטבלה צריך **GSI** ([[#28.5 Local מול global|28.5]]). כאן `orderStatus` הוא ה־partition key של האינדקס ו־`orderDate` ה־sort key, שקובע את המיון. אחר כך עושים **Query** על האינדקס, כי Scan קורא את **כל** הפריטים ולכן יקר ([[ח - NoSQL עם DynamoDB/30 - פעולות על טבלאות#30.8 Query מול Scan|30.8]]).
+> התשובה: **B** ו־**D**. כדי לשאול לפי attribute **אחר** מה־partition key של הטבלה צריך **GSI** (ראה [[#28.5 Local מול global|28.5]]). כאן `orderStatus` הוא ה־partition key של האינדקס ו־`orderDate` ה־sort key, שקובע את המיון. אחר כך עושים **Query** על האינדקס, כי Scan קורא את **כל** הפריטים ולכן יקר (ראה [[ח - NoSQL עם DynamoDB/30 - פעולות על טבלאות#30.8 Query מול Scan|30.8]]).
 > - **A:** ‏Scan נשאר Scan, גם על אינדקס.
 > - **C:** משלמים יותר על אותה פעולה יקרה.
 > - **E:** ‏DynamoDB לא מאנדקס attributes לפי השם שלהם.

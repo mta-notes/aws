@@ -145,9 +145,9 @@ AWS מעדכנת את התשתית שלה כל הזמן. את המצב העדכ�
 > - D. Amazon VPC
 
 > [!תשובה]- תשובה
-> התשובה: **B**. מילות המפתח: global infrastructure, CloudFront, low latency. ‏CloudFront שומר עותק של התוכן ב־**Points of Presence** (‏edge locations ו־Regional edge caches) קרוב למשתמשים, ובקשה מנותבת ל־edge location הקרוב ביותר ([[#9.6 Points of Presence|9.6]]).
-> - **A** ו־**C** הם המקומות שבהם השירותים רצים ([[#9.2 AWS Regions|9.2]], [[#9.4 Availability Zones|9.4]]), לא שכבת ה־caching שקרובה למשתמש.
-> - **D** הוא רשת וירטואלית ([[ג - התשתית הגלובלית של AWS/10 - קטגוריות השירותים#10.7 רשת והפצת תוכן|10.7]]).
+> התשובה: **B**. מילות המפתח: global infrastructure, CloudFront, low latency. ‏CloudFront שומר עותק של התוכן ב־**Points of Presence** (‏edge locations ו־Regional edge caches) קרוב למשתמשים, ובקשה מנותבת ל־edge location הקרוב ביותר (ראה [[#9.6 Points of Presence|9.6]]).
+> - **A** ו־**C** הם המקומות שבהם השירותים רצים (ראה [[#9.2 AWS Regions|9.2]], [[#9.4 Availability Zones|9.4]]), לא שכבת ה־caching שקרובה למשתמש.
+> - **D** הוא רשת וירטואלית (ראה [[ג - התשתית הגלובלית של AWS/10 - קטגוריות השירותים#10.7 רשת והפצת תוכן|10.7]]).
 >
 > מקור: המצגת של מודול 1 בקורס (AWS Academy Cloud Foundations), וגם [שאלות הדוגמה הרשמיות של AWS למבחן CLF-C01](https://d1.awsstatic.com/training-and-certification/docs-cloud-practitioner/AWS-Certified-Cloud-Practitioner_Sample-Questions.pdf), שאלה 6.
 
@@ -164,10 +164,10 @@ ___
 > - D. Edge locations that store full backups of the application
 
 > [!תשובה]- תשובה
-> התשובה: **B**. ‏Regions **מבודדים** זה מזה ([[#9.2 AWS Regions|9.2]]), אז תקלה ב־Region אחד לא פוגעת באחר. אבל משאבים **לא משוכפלים** ביניהם אוטומטית, ולכן צריך סביבה נוספת ב־Region אחר.
-> - **A:** כל ה־AZs נמצאות **בתוך** ה־Region ([[#9.4 Availability Zones|9.4]]). אם כל ה־Region נופל, הן נופלות איתו.
+> התשובה: **B**. ‏Regions **מבודדים** זה מזה (ראה [[#9.2 AWS Regions|9.2]]), אז תקלה ב־Region אחד לא פוגעת באחר. אבל משאבים **לא משוכפלים** ביניהם אוטומטית, ולכן צריך סביבה נוספת ב־Region אחר.
+> - **A:** כל ה־AZs נמצאות **בתוך** ה־Region (ראה [[#9.4 Availability Zones|9.4]]). אם כל ה־Region נופל, הן נופלות איתו.
 > - **C:** ‏AZ אחת היא נקודת כשל אחת.
-> - **D:** ‏edge locations שומרים cache של תוכן קרוב למשתמשים ([[#9.6 Points of Presence|9.6]]), לא גיבויים של אפליקציה.
+> - **D:** ‏edge locations שומרים cache של תוכן קרוב למשתמשים (ראה [[#9.6 Points of Presence|9.6]]), לא גיבויים של אפליקציה.
 >
 > מקור: [שאלות הדוגמה החינמיות של CertSafari למבחן Cloud Practitioner (CLF-C02)](https://www.certsafari.com/aws/cloud-practitioner-foundational/practice-questions), שאלה 18 (בניסוח חופשי).
 
@@ -182,8 +182,8 @@ ___
 > - D. Amazon VPC
 
 > [!תשובה]- תשובה
-> התשובה: **B**. כל AZ היא מיקום מבודד עם חשמל, רשת וחיבוריות יתירים, ו־AWS ממליצה לשכפל בין AZs ([[#9.4 Availability Zones|9.4]]). כך האפליקציה ממשיכה לעבוד גם אם AZ אחת נופלת.
-> - **C:** הלקוח לא בוחר דאטה סנטר, לכל היותר AZ ([[#9.5 דאטה סנטרים|9.5]]).
+> התשובה: **B**. כל AZ היא מיקום מבודד עם חשמל, רשת וחיבוריות יתירים, ו־AWS ממליצה לשכפל בין AZs (ראה [[#9.4 Availability Zones|9.4]]). כך האפליקציה ממשיכה לעבוד גם אם AZ אחת נופלת.
+> - **C:** הלקוח לא בוחר דאטה סנטר, לכל היותר AZ (ראה [[#9.5 דאטה סנטרים|9.5]]).
 > - **A** ו־**D:** שירותי רשת, לא מנגנון של זמינות.
 >
 > מקור: [מאגר השאלות הפתוח של CloudCertPrep למבחן Cloud Practitioner (CLF-C02)](https://github.com/nastaso/cloudcertprep/blob/main/src/data/clf-c02/domain1.json), שאלה q572 (בניסוח חופשי).

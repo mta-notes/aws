@@ -111,8 +111,8 @@ description: יכולות האבטחה של user pools, זרימת האימות,
 > - D. Lambda@Edge
 
 > [!תשובה]- תשובה
-> התשובה: **B**. ‏identity pool מקבל זהות שאומתה אצל IdP חיצוני, ונותן לה **פרטי גישה זמניים של AWS**, שאיתם ניגשים ישירות ל־DynamoDB ([[#25.5 Identity pools|25.5]]).
-> - **C:** ‏user pool **מאמת** משתמשים ומנפיק tokens, אבל לא נותן פרטי גישה לשירותי AWS ([[ז - אפליקציות מאובטחות עם Cognito/24 - Amazon Cognito ומושגי בקרת גישה#24.4 User pools מול identity pools|24.4]]).
+> התשובה: **B**. ‏identity pool מקבל זהות שאומתה אצל IdP חיצוני, ונותן לה **פרטי גישה זמניים של AWS**, שאיתם ניגשים ישירות ל־DynamoDB (ראה [[#25.5 Identity pools|25.5]]).
+> - **C:** ‏user pool **מאמת** משתמשים ומנפיק tokens, אבל לא נותן פרטי גישה לשירותי AWS (ראה [[ז - אפליקציות מאובטחות עם Cognito/24 - Amazon Cognito ומושגי בקרת גישה#24.4 User pools מול identity pools|24.4]]).
 > - **A** ו־**D** לא נותנים פרטי גישה ל־DynamoDB, וידרשו עוד קוד.
 >
 > מקור: [שאלות התרגול בבלוג של Jayendra Patil על Cognito](https://jayendrapatil.com/amazon-cognito/), שאלה 2 (בניסוח חופשי).
