@@ -168,3 +168,23 @@ aws lambda update-function-code \
 > - **C:** משתני סביבה מכילים ערכים, לא קוד.
 >
 > מקור: [שאלות הדוגמה הרשמיות של AWS למבחן DVA-C02](https://d1.awsstatic.com/training-and-certification/docs-dev-associate/AWS-Certified-Developer-Associate_Sample-Questions.pdf), שאלה 10 (בניסוח חופשי).
+
+___
+
+> [!שאלה|ltr] Question 2
+> A team is packaging its application. It must decide what goes inside the deployment package and what the function should get from an external service at runtime.
+>
+> Which items belong inside the deployment package? (Select TWO.)
+>
+> - A. Database credentials and API keys
+> - B. The source code files that implement the handler and the business logic
+> - C. Feature flag values that product managers want to change without a new deployment
+> - D. Third-party library dependencies that the application imports
+> - E. An exchange rate table that an external job updates every few hours
+
+> [!תשובה]- תשובה
+> התשובה: **B** ו־**D**. ‏deployment package הוא **קוד האפליקציה וכל התלויות והספריות** שהיא צריכה ([[י - Serverless עם Lambda/38 - מבוא ל-AWS Lambda#38.5 ממה מורכבת פונקציה|38.5]], [[#42.1 Deployment packages|42.1]]).
+> - **A** ו־**C:** הגדרות שצריך לשנות בלי פריסה מחדש לא שמים בחבילה. מעבירים אותן מבחוץ, למשל ב־environment variables ([[י - Serverless עם Lambda/41 - כתיבה והגדרה של פונקציות#41.5 הגדרות קוד|41.5]]). וגם לא שומרים credentials בתוך הקוד ([[ו - אבטחת גישה עם IAM/21 - אימות עם IAM#21.6 קובץ ה־credentials ו־profiles|21.6]]).
+> - **E:** נתונים שמתעדכנים כל כמה שעות היו מחייבים פריסה חדשה בכל עדכון.
+>
+> מקור: [שאלות הדוגמה החינמיות של CertSafari למבחן Developer Associate (DVA-C02)](https://www.certsafari.com/aws/developer-associate/practice-questions), שאלה 19 (בניסוח חופשי).

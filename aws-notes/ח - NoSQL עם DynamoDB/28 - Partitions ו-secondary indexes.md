@@ -161,3 +161,24 @@ ___
 > התשובה: **A**. ל־GSI יכולים להיות partition key ו־sort key **שונים** מאלה של הטבלה. רק ל־LSI חייב להיות אותו partition key ([[#28.5 Local מול global|28.5]]).
 >
 > מקור: [שאלות לדוגמה של Whizlabs למבחן Developer Associate](https://www.whizlabs.com/blog/aws-developer-associate-exam-questions/), שאלה 11 (בניסוח חופשי).
+
+___
+
+> [!שאלה|ltr] Question 4
+> A DynamoDB table already has a GSI on `customerId`. Queries that filter on the non-key attribute `orderStatus` are slow and expensive at scale.
+>
+> The team wants queries by `orderStatus`, sorted by `orderDate`, to be fast. Which two actions should the developer take? (Select TWO.)
+>
+> - A. Project `orderStatus` into the existing `customerId` GSI, so Scans on that index run faster
+> - B. Create a new GSI with `orderStatus` as the partition key and `orderDate` as the sort key
+> - C. Raise the table's on-demand throughput, so Scans that filter on `orderStatus` don't use too much capacity
+> - D. Change the code to Query the new index with a key condition, instead of a Scan with a filter
+> - E. Rename `orderStatus` to `status`, so DynamoDB indexes it automatically
+
+> [!תשובה]- תשובה
+> התשובה: **B** ו־**D**. כדי לשאול לפי attribute **אחר** מה־partition key של הטבלה צריך **GSI** ([[#28.5 Local מול global|28.5]]). כאן `orderStatus` הוא ה־partition key של האינדקס ו־`orderDate` ה־sort key, שקובע את המיון. אחר כך עושים **Query** על האינדקס, כי Scan קורא את **כל** הפריטים ולכן יקר ([[ח - NoSQL עם DynamoDB/30 - פעולות על טבלאות#30.8 Query מול Scan|30.8]]).
+> - **A:** ‏Scan נשאר Scan, גם על אינדקס.
+> - **C:** משלמים יותר על אותה פעולה יקרה.
+> - **E:** ‏DynamoDB לא מאנדקס attributes לפי השם שלהם.
+>
+> מקור: [שאלות הדוגמה החינמיות של CertSafari למבחן Developer Associate (DVA-C02)](https://www.certsafari.com/aws/developer-associate/practice-questions), שאלה 2 (בניסוח חופשי).

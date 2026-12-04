@@ -163,3 +163,75 @@ aws ec2 run-instances --cli-input-json file://./lcf/webserver.json
 > - כל השירותים מנוהלים דרך **API משותף בסגנון REST**. ניגשים אליו ישירות, דרך ה־**Console**, דרך ה־**CLI** או דרך **SDK**, ואפשר לערבב ביניהם.
 > - **פקודת CLI:** `aws` + שירות + פעולה + פרמטרים (`--`) + אפשרויות (כמו `--query`).
 > - **CloudShell:** CLI בדפדפן, מאומת מראש, עם הכלים מותקנים, בלי עלות, עם 1 GB לכל Region.
+
+## 11.10 שאלות לתרגול
+
+> [!שאלה|ltr] Question 1
+> Which of the following are valid ways for a customer to interact with AWS services? (Select TWO.)
+>
+> - A. Command line interface
+> - B. On-premises
+> - C. Software development kits
+> - D. Software as a service
+> - E. Hybrid
+
+> [!תשובה]- תשובה
+> התשובה: **A** ו־**C**. עובדים עם AWS דרך ה־Console, ה־**CLI**, ה־**SDKs** או ה־API ישירות ([[#11.6 צעד 4: ארבע הדרכים לעבוד עם שירותי AWS|11.6]]).
+> - **B** ו־**E:** מודלי פריסה ([[א - מושגי ענן/01 - מהו מחשוב ענן#1.4 מודלי הפריסה|1.4]]).
+> - **D:** מודל שירות ([[א - מושגי ענן/01 - מהו מחשוב ענן#1.3 מודלי השירות IaaS, PaaS ו־SaaS|1.3]]).
+>
+> מקור: [מאגר השאלות הפתוח של CloudCertPrep למבחן Cloud Practitioner (CLF-C02)](https://github.com/nastaso/cloudcertprep/blob/main/src/data/clf-c02/domain3.json), שאלה q609 (בניסוח חופשי).
+
+___
+
+> [!שאלה|ltr] Question 2
+> Which AWS tool lets you manage AWS services and resources with scripts?
+>
+> - A. AWS Management Console
+> - B. AWS Service Catalog
+> - C. AWS OpsWorks
+> - D. AWS CLI
+
+> [!תשובה]- תשובה
+> התשובה: **D**. ה־AWS CLI הוא כלי קוד פתוח לעבודה עם השירותים מהטרמינל, בפקודות נפרדות או **בסקריפטים** ([[#11.7 כלי שורת הפקודה|11.7]], [[א - מושגי ענן/03 - היכרות עם AWS#3.5 שלוש דרכים לעבוד עם AWS|3.5]]).
+> - **A:** ה־Console הוא ממשק גרפי, ולא מריצים בו סקריפטים.
+> - **B** ו־**C:** לא כלים להרצת פקודות על השירותים.
+>
+> מקור: [מאגר השאלות הפתוח של CloudCertPrep למבחן Cloud Practitioner (CLF-C02)](https://github.com/nastaso/cloudcertprep/blob/main/src/data/clf-c02/domain3.json), שאלה q265 (בניסוח חופשי).
+
+___
+
+> [!שאלה|ltr] Question 3
+> What is the benefit of using an API to access AWS services?
+>
+> - A. It improves the performance of AWS resources
+> - B. It reduces the time needed to provision AWS resources
+> - C. It reduces the number of developers needed
+> - D. It allows programmatic management of AWS resources
+
+> [!תשובה]- תשובה
+> התשובה: **D**. כל השירותים מנוהלים דרך API, וכל דרכי הגישה קוראות לו בסוף ([[#11.6 צעד 4: ארבע הדרכים לעבוד עם שירותי AWS|11.6]]). עם ה־API מנהלים משאבים **באופן תכנותי**, למשל בסקריפט שמפעיל EC2 instances.
+> - **A:** הדרך שבה ניגשים למשאב לא משנה את הביצועים שלו.
+> - **B** ו־**C:** לא היתרון של ה־API עצמו.
+>
+> מקור: [מאגר השאלות הפתוח של CloudCertPrep למבחן Cloud Practitioner (CLF-C02)](https://github.com/nastaso/cloudcertprep/blob/main/src/data/clf-c02/domain1.json), שאלה q307 (בניסוח חופשי).
+
+___
+
+> [!שאלה|ltr] Question 4
+> A startup's only engineer wants to quickly launch a temporary EC2 instance to try a new AMI, check a few settings visually, and terminate it within the hour.
+>
+> Which method needs the least preparation for this one-off task?
+>
+> - A. An AWS CloudFormation stack
+> - B. An AWS SDK script
+> - C. The AWS Management Console
+> - D. The AWS CLI
+
+> [!תשובה]- תשובה
+> התשובה: **C**. ה־Console הוא ממשק גרפי בדפדפן ([[#11.6 צעד 4: ארבע הדרכים לעבוד עם שירותי AWS|11.6]]): מפעילים את ה־instance, מסתכלים על ההגדרות ומוחקים אותו, בלי להכין כלום מראש.
+> - **B:** ‏SDK צריך סביבת פיתוח ושפת תכנות מותקנות ([[#11.5 צעד 3: סביבת הפיתוח|11.5]]).
+> - **D:** את ה־CLI צריך להתקין ולהגדיר לו פרטי גישה עם `aws configure` ([[ו - אבטחת גישה עם IAM/21 - אימות עם IAM#21.6 קובץ ה־credentials ו־profiles|21.6]]).
+> - **A:** צריך קודם לכתוב template מלא.
+>
+> מקור: [שאלות הדוגמה החינמיות של CertSafari למבחן Cloud Practitioner (CLF-C02)](https://www.certsafari.com/aws/cloud-practitioner-foundational/practice-questions), שאלה 15 (בניסוח חופשי).

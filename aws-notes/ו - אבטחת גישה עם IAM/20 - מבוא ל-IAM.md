@@ -83,3 +83,42 @@ IAM עונה על שתי שאלות:
 > - **Authentication = מי** (אימות עם credentials, המבקש נקרא **principal**). **Authorization = מה** (‏IAM בודק את ה־policies ומאשר או דוחה).
 > - **User** = אדם או אפליקציה, עם פרטי גישה **קבועים**. **Group** = אוסף users. **Role** = כמו user, אבל עם פרטי גישה **זמניים** למי שמקבל אותו. **Policy** = מסמך שמפרט הרשאות.
 > - **Best practice:** policies לקבוצות, ומשתמשים לקבוצות.
+
+## 20.4 שאלות לתרגול
+
+> [!שאלה|ltr] Question 1
+> Which of the following are types of AWS Identity and Access Management (IAM) identities? (Select TWO.)
+>
+> - A. AWS Resource Groups
+> - B. IAM policies
+> - C. IAM roles
+> - D. IAM users
+> - E. AWS Organizations
+
+> [!תשובה]- תשובה
+> התשובה: **C** ו־**D**. ‏user ו־role הם **זהויות**, ודרכם נעשה האימות ([[#20.3 Users, groups, roles ו־policies|20.3]]). ‏user מייצג אדם או אפליקציה עם פרטי גישה קבועים, ו־role נותן פרטי גישה זמניים.
+> - **B:** ‏policy היא **מסמך** שמפרט הרשאות ומצמידים לזהויות. היא לא זהות.
+> - **E:** שירות לניהול של כמה חשבונות ([[ב - כלכלת ענן וחיובים/06 - AWS Organizations#6.1 מה זה AWS Organizations|6.1]]).
+> - **A:** כלי לארגון משאבים, לא זהות.
+>
+> מקור: [מאגר השאלות הפתוח של CloudCertPrep למבחן Cloud Practitioner (CLF-C02)](https://github.com/nastaso/cloudcertprep/blob/main/src/data/clf-c02/domain2.json), שאלה q349 (בניסוח חופשי).
+
+___
+
+> [!שאלה|ltr] Question 2
+> An organization has many technical employees who operate its AWS infrastructure.
+>
+> What does AWS provide to organize them into teams and give each team the right permissions?
+>
+> - A. IAM roles
+> - B. IAM users
+> - C. IAM user groups
+> - D. AWS Organizations
+
+> [!תשובה]- תשובה
+> התשובה: **C**. ‏IAM group הוא אוסף של users, ודרכו נותנים **אותו סט של הרשאות** לכמה משתמשים. שיטת העבודה המומלצת: מצמידים policies לקבוצות, ומשייכים אליהן את המשתמשים ([[#20.3 Users, groups, roles ו־policies|20.3]]).
+> - **A:** ‏role נותן גישה **זמנית** למי שמקבל אותו. הוא לא מארגן צוותים.
+> - **B:** ‏user הוא אדם אחד.
+> - **D:** ‏Organizations מנהל **חשבונות**, לא עובדים בתוך חשבון ([[ב - כלכלת ענן וחיובים/06 - AWS Organizations#6.1 מה זה AWS Organizations|6.1]]).
+>
+> מקור: [מאגר השאלות הפתוח של CloudCertPrep למבחן Cloud Practitioner (CLF-C02)](https://github.com/nastaso/cloudcertprep/blob/main/src/data/clf-c02/domain2.json), שאלה q011 (בניסוח חופשי).

@@ -120,3 +120,57 @@ Lambda נותן סביבות **לפי דרישה** כשמגיעות בקשות, 
 > - **מקרי שימוש:** אפליקציות web ו־backends (עם API Gateway), עיבוד נתונים ו־streams, ‏chatbots, ‏Alexa ואוטומציה של IT.
 > - **פונקציה** = הרשאות + אירועים מפעילים + runtime ו־deployment package + הגדרות (זיכרון, timeout, ‏concurrency).
 > - הפונקציות רצות ב**סביבות זמניות**. **Concurrency** = הפעלות במקביל, ומושפע מ־reserved concurrency, ממכסה אזורית, מ־burst ומקצב הבקשות.
+
+## 38.7 שאלות לתרגול
+
+> [!שאלה|ltr] Question 1
+> Which AWS compute service runs code only when it is triggered by events?
+>
+> - A. Amazon EC2
+> - B. Amazon CloudWatch
+> - C. AWS Lambda
+> - D. AWS Elastic Beanstalk
+
+> [!תשובה]- תשובה
+> התשובה: **C**. ‏Lambda **מפעיל את הקוד בתגובה לאירועים**, ומריץ אותו רק כשהוא מופעל ([[#38.1 מה זה Lambda|38.1]], [[#38.2 איך Lambda עובד|38.2]]).
+> - **A** ו־**D:** משאבים שרצים כל הזמן.
+> - **B:** שירות ניטור, לא מריץ קוד.
+>
+> מקור: [מאגר השאלות הפתוח של CloudCertPrep למבחן Cloud Practitioner (CLF-C02)](https://github.com/nastaso/cloudcertprep/blob/main/src/data/clf-c02/domain3.json), שאלה q325 (בניסוח חופשי).
+
+___
+
+> [!שאלה|ltr] Question 2
+> Which factors determine how you are charged for AWS Lambda? (Select TWO.)
+>
+> - A. Storage consumed
+> - B. Number of requests to your functions
+> - C. Number of volumes
+> - D. Placement groups
+> - E. Compute time consumed
+
+> [!תשובה]- תשובה
+> התשובה: **B** ו־**E**. ב־Lambda משלמים **רק על זמן החישוב** ([[#38.2 איך Lambda עובד|38.2]]): לפי **מספר הבקשות** ולפי **משך הריצה** ([[י - Serverless עם Lambda/41 - כתיבה והגדרה של פונקציות#41.3 הגדרות ביצועים|41.3]]).
+> - **C** ו־**D:** מושגים של EC2, לא של Lambda.
+> - **A:** לא חלק מהתמחור של Lambda.
+>
+> מקור: [מאגר השאלות הפתוח של CloudCertPrep למבחן Cloud Practitioner (CLF-C02)](https://github.com/nastaso/cloudcertprep/blob/main/src/data/clf-c02/domain4.json), שאלה q506 (בניסוח חופשי).
+
+___
+
+> [!שאלה|ltr] Question 3
+> Which statements about the programming languages that AWS Lambda supports are true? (Select TWO.)
+>
+> - A. Lambda supports only Python and Node.js, and third-party plugins convert other languages
+> - B. Lambda natively supports several languages, such as Node.js, Python, and Java
+> - C. Lambda is AWS's own programming language for microservices
+> - D. Lambda doesn't support programming languages, because it's a serverless compute service
+> - E. Lambda can support any programming language through an API
+
+> [!תשובה]- תשובה
+> התשובה: **B** ו־**E**. ל־Lambda יש runtimes ל־Node.js, ‏Python, ‏Ruby, ‏Java, ‏Go ו־.NET, ולשפה אחרת מממשים **custom runtime** ([[#38.5 ממה מורכבת פונקציה|38.5]]). ה־custom runtime מקבל אירועים ושולח תשובות דרך **runtime interface** ש־Lambda נותן ([[י - Serverless עם Lambda/42 - פריסת פונקציות Lambda#42.6 Custom runtimes|42.6]]), ולכן כל שפה אפשרית.
+> - **A:** יש הרבה יותר שפות מובנות.
+> - **C:** ‏Lambda הוא שירות חישוב, לא שפה.
+> - **D:** כותבים לו קוד בשפות רגילות ([[#38.3 היכולות של Lambda|38.3]]).
+>
+> מקור: [מאגר השאלות הפתוח של CloudCertPrep למבחן Cloud Practitioner (CLF-C02)](https://github.com/nastaso/cloudcertprep/blob/main/src/data/clf-c02/domain3.json), שאלה q391 (בניסוח חופשי).

@@ -174,3 +174,40 @@ def listResource():
 > - **תשובת שגיאה:** Error, Code (לתוכנות), Message (לבני אדם), Resource, RequestId.
 > - **400 = מטפלים באפליקציה**, **500 = מנסים שוב**. ה־SDKs עושים ניסיונות חוזרים אוטומטיים עם **exponential backoff**.
 > - **Exceptions:** Python זורק `ClientError`, ב־Java ההבדל הוא בין `AmazonServiceException` (השירות דחה) ל־`AmazonClientException` (בעיה בצד ה־client).
+
+## 12.8 שאלות לתרגול
+
+> [!שאלה|ltr] Question 1
+> Which AWS service or feature lets you call AWS services from different programming languages?
+>
+> - A. AWS CLI
+> - B. AWS CodeDeploy
+> - C. AWS SDK
+> - D. AWS Management Console
+
+> [!תשובה]- תשובה
+> התשובה: **C**. ה־SDKs מאפשרים לקרוא לשירותי AWS **מתוך הקוד**, בהרבה שפות: Java, ‏Python ‏(Boto3), ‏JavaScript, ‏Go ועוד ([[#12.1 מה זה AWS SDK|12.1]]).
+> - **A** ו־**D:** עובדים איתם מהטרמינל או מהדפדפן, לא משפת תכנות.
+> - **B:** ‏CodeDeploy פורס אפליקציות.
+>
+> מקור: [מאגר השאלות הפתוח של CloudCertPrep למבחן Cloud Practitioner (CLF-C02)](https://github.com/nastaso/cloudcertprep/blob/main/src/data/clf-c02/domain3.json), שאלה q283 (בניסוח חופשי).
+
+___
+
+> [!שאלה|ltr] Question 2
+> A Python Lambda function uses boto3 to call DynamoDB. During traffic spikes, it sometimes gets a ProvisionedThroughputExceededException (throttling).
+>
+> The developer wants the SDK to retry these errors automatically with backoff, without writing a custom retry loop. What should the developer do?
+>
+> - A. Catch the exception and immediately raise it again to the caller
+> - B. Increase the table's read and write capacity to the maximum
+> - C. Configure a retry mode, such as standard or adaptive, on the boto3 client
+> - D. Set the function's timeout to the 15-minute maximum
+
+> [!תשובה]- תשובה
+> התשובה: **C**. כל AWS SDK מממש **ניסיונות חוזרים אוטומטיים** עם **exponential backoff**, ואפשר להגדיר אותם ([[#12.6 טיפול בשגיאות|12.6]]). ב־boto3 עושים את זה בהגדרות של ה־client, בלי לולאה משלכם.
+> - **A:** זורק את השגיאה הלאה בלי לנסות שוב.
+> - **B:** יקר מאוד, ולא מה שהתבקש.
+> - **D:** ‏timeout ארוך לא גורם לשום ניסיון חוזר ([[י - Serverless עם Lambda/41 - כתיבה והגדרה של פונקציות#41.3 הגדרות ביצועים|41.3]]).
+>
+> מקור: [שאלות הדוגמה החינמיות של CertSafari למבחן Developer Associate (DVA-C02)](https://www.certsafari.com/aws/developer-associate/practice-questions), שאלה 7 (בניסוח חופשי).

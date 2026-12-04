@@ -101,3 +101,39 @@ description: שרתים מול serverless, רמות ההפשטה מ-on-premises 
 > - **רמות הפשטה:** ‏on-premises → שרתים וירטואליים → containers → **serverless** (אפס תחזוקה, תשלום לפי שימוש).
 > - **אפליקציות מודרניות:** חלקים קטנים ומחוברים באופן רופף, שירותי אינטגרציה ייעודיים, ואוטומציה עם קוד.
 > - **מונוליט** = פשוט בהתחלה, אבל קשה לגדול (טכנולוגיה ומסד אחד, pipeline משותף). **Microservices** = מאמץ התחלתי גבוה, ואחר כך גדילה, טכנולוגיה ופריסה **נפרדות** לכל שירות.
+
+## 37.6 שאלות לתרגול
+
+> [!שאלה|ltr] Question 1
+> Why are serverless architectures more economical than server-based architectures?
+>
+> - A. Serverless architectures eliminate all networking costs
+> - B. In server-based architectures compute resources run all the time, while in serverless architectures they are used only when code runs
+> - C. Reserving serverless capacity gives bigger discounts than reserving servers
+> - D. Serverless architectures scale up and down automatically as demand changes
+
+> [!תשובה]- תשובה
+> התשובה: **B**. ב־serverless **הקוד רץ רק כשצריך** אותו, ו**לא משלמים על תשתית** כשהוא לא רץ ([[#37.2 שרתים מול serverless|37.2]]). שרת, לעומת זאת, רץ ומחויב כל הזמן.
+> - **D:** נכון שזה יתרון של serverless ([[#37.3 רמות ההפשטה|37.3]]), אבל זו לא הסיבה שהוא זול יותר.
+> - **A** ו־**C:** לא נכון.
+>
+> מקור: [מאגר השאלות הפתוח של CloudCertPrep למבחן Cloud Practitioner (CLF-C02)](https://github.com/nastaso/cloudcertprep/blob/main/src/data/clf-c02/domain1.json), שאלה q439 (בניסוח חופשי).
+
+___
+
+> [!שאלה|ltr] Question 2
+> A company plans to migrate an application from Amazon EC2 to AWS Lambda.
+>
+> Which responsibilities move to AWS after the migration? (Select TWO.)
+>
+> - A. Application management
+> - B. Capacity management
+> - C. Access control
+> - D. Operating system maintenance
+> - E. Data management
+
+> [!תשובה]- תשובה
+> התשובה: **B** ו־**D**. ‏serverless **מבטל משימות ניהול תשתית**: הקצאת שרתים, patching, **תחזוקת מערכת ההפעלה** ו**הקצאת קיבולת** ([[#37.2 שרתים מול serverless|37.2]]). את אלה AWS עושה.
+> - **A**, **C** ו־**E:** גם ב־serverless נשארים אצלכם בנייה, פריסה ותחזוקה של האפליקציה ([[#37.2 שרתים מול serverless|37.2]]), וגם ההרשאות והנתונים ([[ו - אבטחת גישה עם IAM/19 - מודל האחריות המשותפת#19.3 מי אחראי על מה|19.3]]).
+>
+> מקור: [מאגר השאלות הפתוח של CloudCertPrep למבחן Cloud Practitioner (CLF-C02)](https://github.com/nastaso/cloudcertprep/blob/main/src/data/clf-c02/domain2.json), שאלה q295 (בניסוח חופשי).

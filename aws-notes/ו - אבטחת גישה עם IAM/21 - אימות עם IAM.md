@@ -220,3 +220,22 @@ ___
 > - **D:** ‏role ל־EC2 מיועד ל־instances בחשבון שלכם, לא לחשבון של ספק אחר.
 >
 > מקור: [שאלות התרגול בבלוג של Jayendra Patil על IAM roles](https://jayendrapatil.com/aws-iam-role/), שאלה 10 (בניסוח חופשי).
+
+___
+
+> [!שאלה|ltr] Question 6
+> A developer is building a Node.js application that will run on a Linux server in the company's on-premises data center. The application uses the AWS SDK to access services such as Amazon S3 and Amazon DynamoDB.
+>
+> What is the MOST suitable way to give the application access?
+>
+> - A. Create an IAM role with the required permissions, and assign it to the on-premises server
+> - B. Create an IAM user with programmatic access, and save its access keys in ~/.aws/credentials on the server
+> - C. Create an IAM role, assign it to the on-premises server, and call STS AssumeRole whenever the application needs AWS
+> - D. Create an IAM user, and save its user name and hashed password in ~/.aws/credentials on the server
+
+> [!תשובה]- תשובה
+> התשובה: **B**. השרת נמצא **מחוץ ל־AWS**, אז צריך פרטי גישה תכנותיים: **access key ID ו־secret access key** של IAM user ([[#21.2 שני סוגי פרטי גישה|21.2]]). ה־SDK קורא אותם מקובץ ה־credentials, ‏`~/.aws/credentials` ב־Linux ([[#21.6 קובץ ה־credentials ו־profiles|21.6]]).
+> - **A** ו־**C:** את ה־role מקבלים אפליקציות שרצות על שירות חישוב **של AWS**, כמו EC2 ([[#21.4 IAM roles ופרטי גישה זמניים|21.4]]). אי אפשר לשייך אותו כך לשרת on-premises.
+> - **D:** שם משתמש וסיסמה הם פרטי הגישה ל־**Console**, לא לגישה תכנותית.
+>
+> מקור: [שאלות הדוגמה של Tutorials Dojo למבחן Developer Associate (DVA-C02)](https://tutorialsdojo.com/aws-certified-developer-associate-dva-c02-sample-exam-questions/), שאלה 1 (בניסוח חופשי).

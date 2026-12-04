@@ -96,3 +96,56 @@ description: מהו web service, מה זה AWS, קטגוריות השירותי�
 שלוש הדרכים בנויות על אותו **API בסגנון REST**, שהוא הבסיס של AWS. בפועל, כל פעולה בכל אחת מהן היא קריאה ל־API.
 
 נעמיק ב־CLI וב־SDK ב[[ד - מבוא לפיתוח על AWS/11 - כלים לפיתוח על AWS|נושא 4]].
+
+## 3.6 שאלות לתרגול
+
+> [!שאלה|ltr] Question 1
+> AWS lets users manage their resources through a web-based user interface. What is this interface called?
+>
+> - A. AWS CLI
+> - B. AWS API
+> - C. AWS SDK
+> - D. AWS Management Console
+
+> [!תשובה]- תשובה
+> התשובה: **D**. ‏AWS Management Console הוא הממשק הגרפי בדפדפן ([[#3.5 שלוש דרכים לעבוד עם AWS|3.5]]).
+> - **A:** ה־CLI עובד בפקודות מהטרמינל.
+> - **C:** ה־SDK עובד מתוך הקוד.
+> - **B:** ה־API הוא הבסיס ששלוש הדרכים קוראות לו, לא ממשק גרפי.
+>
+> מקור: [מאגר השאלות הפתוח של CloudCertPrep למבחן Cloud Practitioner (CLF-C02)](https://github.com/nastaso/cloudcertprep/blob/main/src/data/clf-c02/domain3.json), שאלה q001 (בניסוח חופשי).
+
+___
+
+> [!שאלה|ltr] Question 2
+> Which AWS service handles deployment details such as capacity provisioning, load balancing, Auto Scaling, and application health monitoring?
+>
+> - A. AWS Config
+> - B. AWS Elastic Beanstalk
+> - C. Amazon Route 53
+> - D. Amazon CloudFront
+
+> [!תשובה]- תשובה
+> התשובה: **B**. ‏Elastic Beanstalk הוא השירות ש**פורס, מנהל ומגדיל** את אפליקציית הרשת בשבילכם ([[#3.4 איך בוחרים שירות|3.4]]). אתם מעלים קוד, והוא מטפל בתשתית. זו דוגמה ל־PaaS ([[א - מושגי ענן/01 - מהו מחשוב ענן#1.3 מודלי השירות IaaS, PaaS ו־SaaS|1.3]]).
+> - **C** ו־**D:** ‏Route 53 הוא שירות DNS ו־CloudFront מפיץ תוכן. שניהם לא פורסים אפליקציות.
+> - **A:** ‏Config עוקב אחרי ההגדרות של המשאבים, ולא פורס אפליקציות.
+>
+> מקור: [מאגר השאלות הפתוח של CloudCertPrep למבחן Cloud Practitioner (CLF-C02)](https://github.com/nastaso/cloudcertprep/blob/main/src/data/clf-c02/domain3.json), שאלה q729 (בניסוח חופשי).
+
+___
+
+> [!שאלה|ltr] Question 3
+> Because of data residency requirements, a company must run AWS services on premises.
+>
+> Which AWS service lets the company run AWS infrastructure and services in its own data center?
+>
+> - A. AWS Wavelength
+> - B. AWS Local Zones
+> - C. AWS Outposts
+> - D. AWS Snow Family
+
+> [!תשובה]- תשובה
+> התשובה: **C**. ‏AWS Outposts מריץ תשתית של AWS **בדאטה סנטר המקומי שלכם** ([[#3.4 איך בוחרים שירות|3.4]]).
+> - **A**, **B** ו־**D:** ‏Wavelength ו־Local Zones הם מיקומים של AWS עצמה, קרובים יותר למשתמשים, ו־Snow Family הם מכשירים להעברת נתונים. אף אחד מהם לא מריץ את תשתית AWS אצלכם באופן קבוע.
+>
+> מקור: [מאגר השאלות הפתוח של CloudCertPrep למבחן Cloud Practitioner (CLF-C02)](https://github.com/nastaso/cloudcertprep/blob/main/src/data/clf-c02/domain3.json), שאלה q1013 (בניסוח חופשי).

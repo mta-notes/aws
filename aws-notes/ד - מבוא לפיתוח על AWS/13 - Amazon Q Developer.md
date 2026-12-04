@@ -79,3 +79,41 @@ Amazon Q תומך במפתחים בכל השלבים של **מחזור חיי פ
 > - **no-code:** מתארים בשפה טבעית והוא מייצר. טוב לאפליקציות פשוטות, לאוטומציה ולאבות טיפוס.
 > - **SDLC:** Plan, ‏Create, ‏Test and secure, ‏Operate, ‏Maintain and modernize (עם ה־Agent for code transformation).
 > - **`/dev` ב־IDE:** prompt → תוכנית → Generate code → בדיקת diff → Insert code → validation (‏BUILD SUCCESS).
+
+## 13.4 שאלות לתרגול
+
+> [!שאלה|ltr] Question 1
+> A development team wants an AI assistant in its IDE that can answer questions about the codebase, explain existing code, and help troubleshoot problems.
+>
+> Which AWS service meets this requirement?
+>
+> - A. Amazon Comprehend
+> - B. Amazon Q Developer
+> - C. Amazon Textract
+> - D. Amazon Transcribe
+
+> [!תשובה]- תשובה
+> התשובה: **B**. ‏Amazon Q Developer הוא עוזר קוד מבוסס generative AI, ש**משוחח על קוד** ([[#13.1 מה זה Amazon Q Developer|13.1]]). ב־IDE הוא עוזר להבין את בסיס הקוד, מסביר קוד, ועוזר לפתור שגיאות ([[#13.2 התמיכה לאורך מחזור חיי הפיתוח (SDLC)|13.2]]).
+> - **A**, **C** ו־**D:** שירותים לניתוח טקסט, מסמכים ואודיו. הם לא עובדים על קוד.
+>
+> מקור: [מאגר השאלות הפתוח של CloudCertPrep למבחן AI Practitioner (AIF-C01)](https://github.com/nastaso/cloudcertprep/blob/main/src/data/aif-c01/domain1.json), שאלה aif-q357 (בניסוח חופשי).
+
+___
+
+> [!שאלה|ltr] Question 2
+> A developer wants to create a test case and documentation for some code with the LEAST effort.
+>
+> Which solution meets this requirement?
+>
+> - A. Upload the code to an online coding assistant
+> - B. Use Amazon Q Developer in an IDE
+> - C. Build an application that uses foundation models
+> - D. Research and write the test cases by hand, then add the documentation
+
+> [!תשובה]- תשובה
+> התשובה: **B**. ‏Amazon Q Developer עובד **בתוך ה־IDE** ועוזר לכתוב **בדיקות יחידה** (בשלב Test and secure, [[#13.2 התמיכה לאורך מחזור חיי הפיתוח (SDLC)|13.2]]). אין צורך לצאת מסביבת העבודה.
+> - **C:** לבנות אפליקציה משלכם זה הרבה יותר עבודה.
+> - **D:** עבודה ידנית, ההפך מ"הכי מעט מאמץ".
+> - **A:** מוסיף צעדים ידניים, ושולח את הקוד לשירות חיצוני.
+>
+> מקור: [מאגר השאלות הפתוח של CloudCertPrep למבחן AI Practitioner (AIF-C01)](https://github.com/nastaso/cloudcertprep/blob/main/src/data/aif-c01/domain2.json), שאלה aif-q309 (בניסוח חופשי).

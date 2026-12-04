@@ -135,3 +135,58 @@ description: שירות הארכיון של AWS, archive, vault ו-vault access 
 > - **Lifecycle policies** מעבירות או מוחקות אובייקטים **לפי גיל**, אוטומטית (למשל Standard → Standard-IA → Glacier → מחיקה).
 > - **S3 מול Glacier:** מילי־שניות מול דקות/שעות, 5 TB מול **40 TB**, אחסון יקר מול זול, ושליפה זולה מול יקרה.
 > - **Glacier מצפין כברירת מחדל** (‏AES-256, מנהל את המפתחות), וב־S3 האפליקציה צריכה להפעיל הצפנה. הגישה מנוהלת עם IAM.
+
+## 18.9 שאלות לתרגול
+
+> [!שאלה|ltr] Question 1
+> A company must keep data for 7 years to meet regulatory requirements.
+>
+> Which AWS service meets this requirement at the LOWEST cost?
+>
+> - A. Amazon S3
+> - B. AWS Snowball
+> - C. Amazon Redshift
+> - D. Amazon S3 Glacier
+
+> [!תשובה]- תשובה
+> התשובה: **D**. ‏Glacier נועד ל**ארכיון לטווח ארוך** בעלות נמוכה מאוד, גם בהשוואה ל־S3 ([[#18.1 מה זה S3 Glacier|18.1]]). ארכיון לרגולציה ולציות הוא אחד ממקרי השימוש שלו ([[#18.4 מקרי שימוש|18.4]]).
+> - **A:** אחסון ב־S3 יקר יותר ([[#18.7 השוואה: S3 מול S3 Glacier|18.7]]).
+> - **B** ו־**C:** ‏Snowball מעביר נתונים, ו־Redshift הוא data warehouse. אף אחד מהם לא ארכיון זול.
+>
+> מקור: [מאגר השאלות הפתוח של CloudCertPrep למבחן Cloud Practitioner (CLF-C02)](https://github.com/nastaso/cloudcertprep/blob/main/src/data/clf-c02/domain3.json), שאלה q749 (בניסוח חופשי).
+
+___
+
+> [!שאלה|ltr] Question 2
+> A company plans to move a large amount of archived data to AWS. The data must be kept for 5 years and must be retrievable within 5 hours of a request.
+>
+> What is the most cost-effective storage service?
+>
+> - A. Amazon EFS
+> - B. Amazon S3 Standard
+> - C. Amazon S3 Glacier
+> - D. Amazon EBS
+
+> [!תשובה]- תשובה
+> התשובה: **C**. ארכיון לטווח ארוך הוא בדיוק מה ש־Glacier נועד לו, והוא הכי זול ([[#18.1 מה זה S3 Glacier|18.1]]). שליפה ב־**Standard** לוקחת **3–5 שעות** ([[#18.3 שלוש אפשרויות שליפה|18.3]]), אז היא עומדת בדרישה.
+> - **B:** ‏S3 נותן גישה מיידית, אבל האחסון בו יקר יותר ([[#18.7 השוואה: S3 מול S3 Glacier|18.7]]), ואין כאן צורך בגישה מיידית.
+> - **A** ו־**D:** מערכת קבצים ודיסקים, יקרים יותר ולא מיועדים לארכיון.
+>
+> מקור: [מאגר השאלות הפתוח של CloudCertPrep למבחן Cloud Practitioner (CLF-C02)](https://github.com/nastaso/cloudcertprep/blob/main/src/data/clf-c02/domain3.json), שאלה q299 (בניסוח חופשי).
+
+___
+
+> [!שאלה|ltr] Question 3
+> What should you consider when you store data in Amazon S3 Glacier?
+>
+> - A. S3 Glacier accepts data only in a compressed format
+> - B. S3 Glacier is meant only for frequently accessed data and data archives
+> - C. S3 Glacier does not provide immediate retrieval of data
+> - D. S3 Glacier must be attached to an EC2 instance to store data
+
+> [!תשובה]- תשובה
+> התשובה: **C**. זו הפשרה של Glacier: אחסון זול מאוד, אבל **אי אפשר לקבל את הנתונים מיד**. שליפה לוקחת דקות עד שעות ([[#18.1 מה זה S3 Glacier|18.1]], [[#18.3 שלוש אפשרויות שליפה|18.3]]).
+> - **B:** הוא מיועד לנתונים שניגשים אליהם **לעתים רחוקות**.
+> - **A** ו־**D:** אין דרישות כאלה. עובדים איתו דרך ה־API, ה־SDKs, ה־CLI או lifecycle policies של S3 ([[#18.5 איך עובדים עם Glacier|18.5]]).
+>
+> מקור: [מאגר השאלות הפתוח של CloudCertPrep למבחן Cloud Practitioner (CLF-C02)](https://github.com/nastaso/cloudcertprep/blob/main/src/data/clf-c02/domain3.json), שאלה q512 (בניסוח חופשי).

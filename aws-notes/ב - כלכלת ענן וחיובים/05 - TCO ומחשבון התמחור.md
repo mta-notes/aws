@@ -80,3 +80,42 @@ description: עלות כוללת של בעלות (TCO), השוואה בין on-p
 > - **ארבעה סוגי עלויות** ב־on-premises: שרתים, אחסון, רשת וכוח אדם ב־IT (וכל אחד כולל גם מתקנים: מקום, חשמל, קירור).
 > - **ההבדל העיקרי:** on-premises משלמים על קיבולת גם כשהיא לא בשימוש, ובענן מפעילים ומכבים לפי הצורך.
 > - **AWS Pricing Calculator** מעריך את העלות לפני שבונים. ההערכה מתחלקת ל־first 12 months total, ל־total upfront ול־total monthly.
+
+## 5.5 שאלות לתרגול
+
+> [!שאלה|ltr] Question 1
+> A company is doing a TCO analysis to compare the cost of running an application on AWS with running it on premises.
+>
+> Which costs should be included? (Select TWO.)
+>
+> - A. Labor and IT costs
+> - B. Cooling and power consumption
+> - C. Amazon EBS computing power
+> - D. Software architecture
+> - E. Software compatibility
+
+> [!תשובה]- תשובה
+> התשובה: **A** ו־**B**. ב־TCO סופרים את כל העלויות של ניהול דאטה סנטר: חומרה, תוכנה, מתקנים (מקום, **חשמל וקירור**) ו**כוח אדם ב־IT** ([[#5.2 מה נכנס לחישוב|5.2]]).
+> - **C:** ‏EBS הוא שירות אחסון של AWS, ואין לו "כוח חישוב".
+> - **D** ו־**E:** הארכיטקטורה והתאימות של התוכנה הן לא עלויות של הדאטה סנטר.
+>
+> מקור: [מאגר השאלות הפתוח של CloudCertPrep למבחן Cloud Practitioner (CLF-C02)](https://github.com/nastaso/cloudcertprep/blob/main/src/data/clf-c02/domain1.json), שאלה q372 (בניסוח חופשי).
+
+___
+
+> [!שאלה|ltr] Question 2
+> An architecture includes Amazon EC2, an Elastic Load Balancer, and Amazon RDS.
+>
+> What is the BEST way to estimate its monthly cost?
+>
+> - A. Open an AWS Support case with the proposed architecture and ask for an estimate
+> - B. Collect the published price of each service and calculate the estimate by hand
+> - C. Use the AWS Pricing Calculator
+> - D. Use the AWS Cost and Usage Report
+
+> [!תשובה]- תשובה
+> התשובה: **C**. ‏Pricing Calculator מעריך את החשבון החודשי **לפני שבונים** ([[#5.4 AWS Pricing Calculator|5.4]]). מוסיפים לקבוצה את EC2, ה־load balancer ו־RDS, ומקבלים את ה־total monthly.
+> - **A** ו־**B:** אפשרי, אבל ארוך ומסורבל, ולכן לא הכי טוב.
+> - **D:** הדוח מפרט עלויות של שימוש **שכבר היה** ([[ב - כלכלת ענן וחיובים/07 - ניהול חיובים ועלויות#7.3 ארבעת הכלים|7.3]]). הוא לא מעריך ארכיטקטורה שעוד לא בנויה.
+>
+> מקור: [מאגר השאלות הפתוח של CloudCertPrep למבחן Cloud Practitioner (CLF-C02)](https://github.com/nastaso/cloudcertprep/blob/main/src/data/clf-c02/domain4.json), שאלה q950 (בניסוח חופשי).

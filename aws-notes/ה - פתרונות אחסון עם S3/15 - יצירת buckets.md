@@ -86,3 +86,20 @@ http://DOC-EXAMPLE-BUCKET.s3-website-eu-west-1.amazonaws.com
 > - כל bucket נמצא ב־**Region** (לפי latency, עלות ורגולציה), ואי אפשר לשנות אותו.
 > - ניגשים לאובייקטים עם **virtual-host-style URL**, שבו שם ה־bucket הוא חלק מהדומיין. לאתר סטטי יש URL של `s3-website`, וצריך להפעיל אירוח ולתת הרשאת קריאה ציבורית.
 > - **Prefixes** יוצרים רושם של **מבנה תיקיות**, ושאילתה עם prefix מחזירה רק את האובייקטים שמתחילים בו.
+
+## 15.5 שאלות לתרגול
+
+> [!שאלה|ltr] Question 1
+> Which storage service can be used as a low-cost option for hosting static websites?
+>
+> - A. Amazon S3 Glacier
+> - B. Amazon DynamoDB
+> - C. Amazon EFS
+> - D. Amazon S3
+
+> [!תשובה]- תשובה
+> התשובה: **D**. מגדירים S3 bucket לאירוח אתר סטטי, מעלים אליו את קבצי האתר, וניגשים אליו ב־URL של `s3-website` ([[#15.3 גישה ל־bucket עם URL|15.3]]).
+> - **A:** ‏Glacier הוא ארכיון, והשליפה ממנו לא מיידית.
+> - **B** ו־**C:** מסד נתונים ומערכת קבצים, לא אירוח אתרים.
+>
+> מקור: [מאגר השאלות הפתוח של CloudCertPrep למבחן Cloud Practitioner (CLF-C02)](https://github.com/nastaso/cloudcertprep/blob/main/src/data/clf-c02/domain3.json), שאלה q552 (בניסוח חופשי).

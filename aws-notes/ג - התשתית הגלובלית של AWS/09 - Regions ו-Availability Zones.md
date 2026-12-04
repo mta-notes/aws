@@ -134,3 +134,40 @@ AWS מעדכנת את התשתית שלה כל הזמן. את המצב העדכ�
 > - **D** הוא רשת וירטואלית ([[ג - התשתית הגלובלית של AWS/10 - קטגוריות השירותים#10.7 רשת והפצת תוכן|10.7]]).
 >
 > מקור: המצגת של מודול 1 בקורס (AWS Academy Cloud Foundations), וגם [שאלות הדוגמה הרשמיות של AWS למבחן CLF-C01](https://d1.awsstatic.com/training-and-certification/docs-cloud-practitioner/AWS-Certified-Cloud-Practitioner_Sample-Questions.pdf), שאלה 6.
+
+___
+
+> [!שאלה|ltr] Question 2
+> A company's disaster recovery plan says that if its primary AWS Region becomes completely unavailable, a standby environment in another Region takes over customer traffic within minutes.
+>
+> What does this plan rely on?
+>
+> - A. A single Region with more Availability Zones added for disaster recovery
+> - B. Two separate AWS Regions, each with its own Availability Zones, that host redundant environments
+> - C. One Availability Zone with a duplicate network interface
+> - D. Edge locations that store full backups of the application
+
+> [!תשובה]- תשובה
+> התשובה: **B**. ‏Regions **מבודדים** זה מזה ([[#9.2 AWS Regions|9.2]]), אז תקלה ב־Region אחד לא פוגעת באחר. אבל משאבים **לא משוכפלים** ביניהם אוטומטית, ולכן צריך סביבה נוספת ב־Region אחר.
+> - **A:** כל ה־AZs נמצאות **בתוך** ה־Region ([[#9.4 Availability Zones|9.4]]). אם כל ה־Region נופל, הן נופלות איתו.
+> - **C:** ‏AZ אחת היא נקודת כשל אחת.
+> - **D:** ‏edge locations שומרים cache של תוכן קרוב למשתמשים ([[#9.6 Points of Presence|9.6]]), לא גיבויים של אפליקציה.
+>
+> מקור: [שאלות הדוגמה החינמיות של CertSafari למבחן Cloud Practitioner (CLF-C02)](https://www.certsafari.com/aws/cloud-practitioner-foundational/practice-questions), שאלה 18 (בניסוח חופשי).
+
+___
+
+> [!שאלה|ltr] Question 3
+> Which AWS feature should a customer use to achieve high availability for an application?
+>
+> - A. AWS Direct Connect
+> - B. Availability Zones
+> - C. Data centers
+> - D. Amazon VPC
+
+> [!תשובה]- תשובה
+> התשובה: **B**. כל AZ היא מיקום מבודד עם חשמל, רשת וחיבוריות יתירים, ו־AWS ממליצה לשכפל בין AZs ([[#9.4 Availability Zones|9.4]]). כך האפליקציה ממשיכה לעבוד גם אם AZ אחת נופלת.
+> - **C:** הלקוח לא בוחר דאטה סנטר, לכל היותר AZ ([[#9.5 דאטה סנטרים|9.5]]).
+> - **A** ו־**D:** שירותי רשת, לא מנגנון של זמינות.
+>
+> מקור: [מאגר השאלות הפתוח של CloudCertPrep למבחן Cloud Practitioner (CLF-C02)](https://github.com/nastaso/cloudcertprep/blob/main/src/data/clf-c02/domain1.json), שאלה q572 (בניסוח חופשי).

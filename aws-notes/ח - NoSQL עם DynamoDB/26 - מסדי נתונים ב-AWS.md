@@ -134,3 +134,22 @@ AWS מציעה עוד מסדי נתונים, ואלה רק הדוגמאות הנ
 > - **C** מתאר את **Aurora** ([[#26.5 האפשרויות של AWS: רלציוני|26.5]]).
 >
 > מקור: ה־Knowledge Check של מודול 5 בקורס (AWS Academy Cloud Development).
+
+___
+
+> [!שאלה|ltr] Question 2
+> A web application queries a relational database for the same product catalog data on almost every page load. During peak hours, the database is under heavy read load.
+>
+> The team wants to put an application-level cache in front of the database. Which AWS service is designed for this?
+>
+> - A. AWS Secrets Manager, storing the catalog as a versioned secret
+> - B. Amazon EventBridge, re-running the catalog query on a schedule
+> - C. Amazon ElastiCache, as an in-memory cache that the application checks before the database
+> - D. AWS CloudTrail, replaying earlier query results from the trail
+
+> [!תשובה]- תשובה
+> התשובה: **C**. ‏ElastiCache הוא מאגר נתונים **בזיכרון** שמשפר את הביצועים של מסדי נתונים, ומתאים ל־**caching** ([[#26.6 האפשרויות של AWS: לא רלציוני|26.6]]). האפליקציה בודקת קודם ב־cache, ופונה למסד רק כשהנתון לא שם.
+> - **D:** ‏CloudTrail רושם קריאות API לצורכי ביקורת, ולא שומר תוצאות של שאילתות.
+> - **A** ו־**B:** לא שירותי cache.
+>
+> מקור: [שאלות הדוגמה החינמיות של CertSafari למבחן Developer Associate (DVA-C02)](https://www.certsafari.com/aws/developer-associate/practice-questions), שאלה 35 (בניסוח חופשי).
