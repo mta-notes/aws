@@ -113,7 +113,7 @@ secondary index מכיל:
 
 ## 28.7 שאלות לתרגול
 
-> [!שאלה] Question 1
+> [!שאלה|ltr] Question 1
 > Which statement about partitions in Amazon DynamoDB is true?
 >
 > - A. DynamoDB stores data in partitions and chooses the partition based on the range attribute
@@ -131,7 +131,7 @@ secondary index מכיל:
 
 ___
 
-> [!שאלה] Question 2
+> [!שאלה|ltr] Question 2
 > A developer has a restaurants table that can be queried by name (the partition key), or by name and location (the sort key). The developer also wants to query by type of cuisine and average customer rating.
 >
 > What should the developer do?
@@ -151,7 +151,7 @@ ___
 
 ___
 
-> [!שאלה] Question 3
+> [!שאלה|ltr] Question 3
 > True or false: a global secondary index can have a partition key and a sort key that are different from those of the base table.
 >
 > - A. True

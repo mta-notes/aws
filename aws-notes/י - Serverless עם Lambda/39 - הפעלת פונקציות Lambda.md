@@ -1,11 +1,11 @@
 ---
 publish: true
-url: lambda/40-invoking-lambda
+url: lambda/39-invoking-lambda
 description: מודל push (סינכרוני ואסינכרוני) מול pull (polling), event source mappings, טיפול בשגיאות בכל מודל, ודוגמאות הפעלה מה-CLI.
 ---
-# חלק 40: הפעלת פונקציות Lambda
+# חלק 39: הפעלת פונקציות Lambda
 
-## 40.1 Push מול pull
+## 39.1 Push מול pull
 
 ![[deck7-slide29.png]]
 
@@ -19,7 +19,7 @@ description: מודל push (סינכרוני ואסינכרוני) מול pull (
 
 ל־push יש שני סוגים: **סינכרוני** ו**אסינכרוני**.
 
-## 40.2 Push סינכרוני
+## 39.2 Push סינכרוני
 
 ![[deck7-slide30.png]]
 
@@ -30,7 +30,7 @@ description: מודל push (סינכרוני ואסינכרוני) מול pull (
 
 דוגמאות ל־event sources סינכרוניים: Elastic Load Balancing, ‏Amazon Cognito, ‏Amazon Lex, ‏Amazon Alexa, ‏**Amazon API Gateway**, ‏AWS CloudFormation, ‏Amazon CloudFront, ‏Amazon Kinesis Data Firehose.
 
-## 40.3 Push אסינכרוני
+## 39.3 Push אסינכרוני
 
 ![[deck7-slide31.png]]
 
@@ -44,7 +44,7 @@ description: מודל push (סינכרוני ואסינכרוני) מול pull (
 > [!מלכודת] מי בוחר את סוג ההפעלה?
 > כשאתם מפעילים בעצמכם (פעולת `invoke`), **אתם** בוחרים סינכרוני או אסינכרוני. אבל כששירות AWS הוא ה־trigger, סוג ההפעלה **קבוע מראש** לכל שירות, ו**אין לכם שליטה** עליו.
 
-## 40.4 Pull (polling)
+## 39.4 Pull (polling)
 
 > [!הגדרה] Event source mapping
 > מיפוי בין event source לפונקציה: Lambda **קורא פריטים** מה־event source **ומפעיל את הפונקציה**. כאן **שירות Lambda עצמו** שולף את הנתונים מה־stream או מהתור (פעולת `CreateEventSourceMapping`).
@@ -61,7 +61,7 @@ description: מודל push (סינכרוני ואסינכרוני) מול pull (
 > [!tip] עלות ה־polling
 > **ה־polling עצמו לא עולה כסף.** משלמים רק אם יש פעולות שנובעות מה־poll.
 
-## 40.5 הפעלה מה־CLI
+## 39.5 הפעלה מה־CLI
 
 **סינכרונית:**
 

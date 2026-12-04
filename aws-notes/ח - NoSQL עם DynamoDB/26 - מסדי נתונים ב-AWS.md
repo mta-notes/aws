@@ -119,7 +119,7 @@ AWS מציעה עוד מסדי נתונים, ואלה רק הדוגמאות הנ
 
 ## 26.7 שאלות לתרגול
 
-> [!שאלה] Question 1
+> [!שאלה|ltr] Question 1
 > Which statement best describes Amazon DynamoDB?
 >
 > - A. An in-memory data store that can boost the performance of databases

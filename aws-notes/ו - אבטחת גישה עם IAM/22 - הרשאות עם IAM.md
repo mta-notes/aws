@@ -143,7 +143,7 @@ AWS מעריכה את **כל** ה־policies הרלוונטיות לפי הלוג
 
 ## 22.6 שאלות לתרגול
 
-> [!שאלה] Question 1
+> [!שאלה|ltr] Question 1
 > What is the first step in the IAM policy evaluation logic?
 >
 > - A. Default deny
@@ -158,7 +158,7 @@ AWS מעריכה את **כל** ה־policies הרלוונטיות לפי הלוג
 
 ___
 
-> [!שאלה] Question 2
+> [!שאלה|ltr] Question 2
 > What does the principle of least privilege mean?
 >
 > - A. All users get the same baseline permissions

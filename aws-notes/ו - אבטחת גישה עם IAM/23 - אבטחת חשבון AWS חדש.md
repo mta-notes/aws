@@ -146,7 +146,7 @@ description: root user מול IAM, ארבעת הצעדים לאבטחת חשבו
 
 ## 23.8 שאלות לתרגול
 
-> [!שאלה] Question 1
+> [!שאלה|ltr] Question 1
 > Which service can identify the user who made the API call when an Amazon EC2 instance was terminated?
 >
 > - A. AWS Trusted Advisor
@@ -156,14 +156,14 @@ description: root user מול IAM, ארבעת הצעדים לאבטחת חשבו
 
 > [!תשובה]- תשובה
 > התשובה: **B**. ‏CloudTrail **רושם את כל בקשות ה־API** בחשבון, כולל מי ביצע אותן ([[#23.4 צעד 3: להשתמש ב־AWS CloudTrail|23.4]]).
-> - **C:** ‏X-Ray עוקב אחרי בקשות **בתוך אפליקציה** ([[י - Serverless עם Lambda/44 - ניטור ודיבוג#44.4 AWS X-Ray|44.4]]).
+> - **C:** ‏X-Ray עוקב אחרי בקשות **בתוך אפליקציה** ([[י - Serverless עם Lambda/43 - ניטור ודיבוג#43.4 AWS X-Ray|43.4]]).
 > - **A** נותן המלצות, ו־**D** מנהל זהויות והרשאות, אבל לא רושם מי עשה מה.
 >
 > מקור: [שאלות הדוגמה הרשמיות של AWS למבחן CLF-C01](https://d1.awsstatic.com/training-and-certification/docs-cloud-practitioner/AWS-Certified-Cloud-Practitioner_Sample-Questions.pdf), שאלה 8 (בניסוח חופשי).
 
 ___
 
-> [!שאלה] Question 2
+> [!שאלה|ltr] Question 2
 > Which of the following is NOT a best practice for managing AWS access credentials?
 >
 > - A. Enable MFA for privileged users
@@ -180,7 +180,7 @@ ___
 
 ___
 
-> [!שאלה] Question 3
+> [!שאלה|ltr] Question 3
 > A CTO is worried about the security of the company's AWS account.
 >
 > What is the best way to prevent attackers from taking over the account?

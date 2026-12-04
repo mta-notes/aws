@@ -1,11 +1,11 @@
 ---
 publish: true
-url: rest-apis/33-introducing-api-gateway
+url: rest-apis/32-introducing-api-gateway
 description: API gateway כ-proxy, מה זה Amazon API Gateway, RESTful מול WebSocket, REST API מול HTTP API, וכלי הפיתוח והפריסה.
 ---
-# חלק 33: מבוא ל־Amazon API Gateway
+# חלק 32: מבוא ל־Amazon API Gateway
 
-## 33.1 API gateway הוא proxy
+## 32.1 API gateway הוא proxy
 
 > [!הגדרה] API gateway
 > **proxy** שיושב **בין ה־client לשרת** (או לשרתים שמאחורי load balancer). התפקיד שלו: לטפל ברוב **הבעיות הנפוצות** שמפתחים נתקלים בהן כשהם מנהלים אפליקציות דינמיות מבוססות שרת.
@@ -22,7 +22,7 @@ description: API gateway כ-proxy, מה זה Amazon API Gateway, RESTful מול 
 - **מוציא פונקציונליות משותפת** מהשרת.
 - **מקטין את מספר הבקשות** שמגיעות לשרת.
 
-## 33.2 מה זה Amazon API Gateway
+## 32.2 מה זה Amazon API Gateway
 
 > [!הגדרה] Amazon API Gateway
 > שירות **מנוהל לגמרי ו־serverless**, שבו מפתחים **יוצרים, מפרסמים, מתחזקים, מנטרים ומאבטחים** APIs בכל קנה מידה. הוא **"הדלת הקדמית"** (front door) שדרכה אפליקציות ניגשות לנתונים, ללוגיקה העסקית או לפונקציונליות של שירותי ה־backend.
@@ -36,7 +36,7 @@ description: API gateway כ-proxy, מה זה Amazon API Gateway, RESTful מול 
 
 בתרשים: clients (אפליקציות web ומובייל, משתמשים מחוברים ודשבורדים, מכשירי IoT, ואפליקציות פרטיות ב־VPC וב־on-premises) פונים ל־API Gateway, שיש לו **cache**, והוא שולח מדדים ל־**Amazon CloudWatch**. מאחוריו: פונקציות Lambda, ‏endpoints ציבוריים על EC2, כל שירות AWS אחר, endpoints ציבוריים, endpoints ב־VPC ו־on-premises.
 
-## 33.3 RESTful מול WebSocket
+## 32.3 RESTful מול WebSocket
 
 ![[deck6-slide18.png]]
 
@@ -51,7 +51,7 @@ description: API gateway כ-proxy, מה זה Amazon API Gateway, RESTful מול 
 > [!לא-קריטי]- הערה על המונח RESTful
 > לא כל בקשת HTTP שאפליקציה שולחת היא באמת RESTful. אבל לשם הפשטות, בנושא הזה משתמשים במונח RESTful כדי להבדיל בין HTTP ל־WebSockets.
 
-## 33.4 שני סוגי RESTful APIs
+## 32.4 שני סוגי RESTful APIs
 
 ב־API Gateway יש שני סוגים של RESTful APIs:
 
@@ -64,7 +64,7 @@ description: API gateway כ-proxy, מה זה Amazon API Gateway, RESTful מול 
 
 ובעברית פשוטה: צריכים את כל היכולות? REST API. צריכים רק proxy פשוט, זול ומהיר? HTTP API.
 
-## 33.5 ניהול API Gateway
+## 32.5 ניהול API Gateway
 
 ![[deck6-slide21.png]]
 
@@ -80,9 +80,9 @@ description: API gateway כ-proxy, מה זה Amazon API Gateway, RESTful מול 
 > - **RESTful** = בקשה/תשובה, קצר, stateless. **WebSocket** = דו־כיווני, ארוך, stateful.
 > - **REST API** = שליטה מלאה ויותר יכולות. **HTTP API** = proxy פשוט, הכי זול והכי מהיר.
 
-## 33.6 שאלות לתרגול
+## 32.6 שאלות לתרגול
 
-> [!שאלה] Question 1
+> [!שאלה|ltr] Question 1
 > A serverless application needs request validation, response caching, and API key management.
 >
 > Which API Gateway API type should be used?
@@ -93,7 +93,7 @@ description: API gateway כ-proxy, מה זה Amazon API Gateway, RESTful מול 
 > - D. WebSocket API
 
 > [!תשובה]- תשובה
-> התשובה: **A**. ‏REST API נותן שליטה מלאה ותומך ביכולות ש**עוד לא קיימות** ב־HTTP API. ‏HTTP API מיועד ל־proxy פשוט, זול ומהיר ([[#33.4 שני סוגי RESTful APIs|33.4]]). את היכולות עצמן ראינו בהמשך: validation של הבקשה ([[ט - REST APIs עם API Gateway/35 - אינטגרציות עם API Gateway#35.4 זרימת אינטגרציה|35.4]]), ‏caching ([[ט - REST APIs עם API Gateway/37 - ניטור ואופטימיזציה של API#37.4 Caching|37.4]]), ו־usage plans לכל client ([[ט - REST APIs עם API Gateway/36 - פריסה ובקרת גישה#36.8 Throttling (הגבלת קצב)|36.8]]).
-> - **D:** ‏WebSocket API מיועד לתקשורת דו־כיוונית מתמשכת ([[#33.3 RESTful מול WebSocket|33.3]]), לא ל־REST.
+> התשובה: **A**. ‏REST API נותן שליטה מלאה ותומך ביכולות ש**עוד לא קיימות** ב־HTTP API. ‏HTTP API מיועד ל־proxy פשוט, זול ומהיר ([[#32.4 שני סוגי RESTful APIs|32.4]]). את היכולות עצמן ראינו בהמשך: validation של הבקשה ([[ט - REST APIs עם API Gateway/34 - אינטגרציות עם API Gateway#34.4 זרימת אינטגרציה|34.4]]), ‏caching ([[ט - REST APIs עם API Gateway/36 - ניטור ואופטימיזציה של API#36.4 Caching|36.4]]), ו־usage plans לכל client ([[ט - REST APIs עם API Gateway/35 - פריסה ובקרת גישה#35.8 Throttling (הגבלת קצב)|35.8]]).
+> - **D:** ‏WebSocket API מיועד לתקשורת דו־כיוונית מתמשכת ([[#32.3 RESTful מול WebSocket|32.3]]), לא ל־REST.
 >
 > מקור: [שאלות התרגול בבלוג של Jayendra Patil על API Gateway](https://jayendrapatil.com/aws-api-gateway/), שאלה 2 (בניסוח חופשי).

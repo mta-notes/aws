@@ -1,11 +1,11 @@
 ---
 publish: true
-url: rest-apis/34-creating-a-rest-api
+url: rest-apis/33-creating-a-rest-api
 description: איך יוצרים REST או HTTP API, מבנה ה-URI, דוגמה עם Lambda, methods ו-routes, ה-path variable {proxy+} וייבוא API עם OpenAPI.
 ---
-# חלק 34: יצירת REST API
+# חלק 33: יצירת REST API
 
-## 34.1 איך יוצרים API
+## 33.1 איך יוצרים API
 
 ![[deck6-slide24.png]]
 
@@ -13,7 +13,7 @@ description: איך יוצרים REST או HTTP API, מבנה ה-URI, דוגמה
 
 - ה־**AWS CLI**.
 - ה־**API Gateway console**.
-- **ייבוא הגדרת OpenAPI** (בהמשך, ב־34.5).
+- **ייבוא הגדרת OpenAPI** (בהמשך, ב־33.5).
 
 כשיוצרים ופורסים REST API (או HTTP API, הפשוט והזול יותר), API Gateway יוצר **URI** (Uniform Resource Identifier) במבנה הזה:
 
@@ -25,9 +25,9 @@ https://{restapi_id}.execute-api.{region}.amazonaws.com/{stage_name}/
 | --- | --- |
 | `{restapi_id}` | **המזהה** של ה־API |
 | `{region}` | ה־**Region** של AWS |
-| `{stage_name}` | **שם ה־stage** של הפריסה (נרחיב [[36 - פריסה ובקרת גישה#36.1 Stages|בחלק 36]]) |
+| `{stage_name}` | **שם ה־stage** של הפריסה (נרחיב [[35 - פריסה ובקרת גישה#35.1 Stages|בחלק 35]]) |
 
-## 34.2 דוגמה: HTTP API שמחובר ל־Lambda
+## 33.2 דוגמה: HTTP API שמחובר ל־Lambda
 
 ![[deck6-slide25.png]]
 
@@ -59,7 +59,7 @@ aws apigatewayv2 create-api \
 > [!מלכודת] REST API דורש יותר עבודה
 > השלבים ליצירת REST API בסיסי דומים, אבל צריך עוד הגדרות. למשל, **חייבים ליצור לפחות stage אחד ולפרוס אליו** את ה־API.
 
-## 34.3 Methods ו־routes
+## 33.3 Methods ו־routes
 
 > [!מוטיבציה] הבעיה
 > סביר שה־API שלכם **עושה יותר מדבר אחד**, אז endpoint ברירת מחדל אחד לא ייתן לכם את כל מה שצריך.
@@ -105,7 +105,7 @@ aws apigatewayv2 create-route \
 > [!tip] שיטת העבודה המומלצת
 > משתמשים ב**נתיבים שונים** כדי לבצע **פעולות שונות**, ומחברים אותם ל**אינטגרציות backend שונות**.
 
-## 34.4 ה־greedy path variable ‏`{proxy+}`
+## 33.4 ה־greedy path variable ‏`{proxy+}`
 
 ![[deck6-slide31.png]]
 
@@ -121,7 +121,7 @@ aws apigatewayv2 create-route \
 
 למשל, `GET /products/34/stuff/more/evenmore/stuff` יגיע ל־`readFn`.
 
-## 34.5 ייבוא API
+## 33.5 ייבוא API
 
 ![[deck6-slide32.png]]
 

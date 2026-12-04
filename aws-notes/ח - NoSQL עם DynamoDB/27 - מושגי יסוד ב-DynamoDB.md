@@ -80,7 +80,7 @@ description: הרכיבים של DynamoDB (טבלה, פריט, attribute ו-prim
 
 ## 27.4 שאלות לתרגול
 
-> [!שאלה] Question 1
+> [!שאלה|ltr] Question 1
 > Which component is part of an Amazon DynamoDB table?
 >
 > - A. A predefined schema
@@ -98,7 +98,7 @@ description: הרכיבים של DynamoDB (טבלה, פריט, attribute ו-prim
 
 ___
 
-> [!שאלה] Question 2
+> [!שאלה|ltr] Question 2
 > A DynamoDB table named SensorReadings stores sensor readings. A sensor ID attribute is the partition key, and a timestamp attribute is the sort key.
 >
 > Which statement is true?
@@ -118,7 +118,7 @@ ___
 
 ___
 
-> [!שאלה] Question 3
+> [!שאלה|ltr] Question 3
 > What is the DynamoDB data model?
 >
 > - A. Items have keys and attributes, and an attribute has a name and a value

@@ -1,14 +1,14 @@
 ---
 publish: true
-url: lambda/38-serverless-computing
+url: lambda/37-serverless-computing
 description: שרתים מול serverless, רמות ההפשטה מ-on-premises ועד serverless, עקרונות של אפליקציות serverless מודרניות, ומונוליט מול microservices.
 ---
-# חלק 38: מחשוב serverless
+# חלק 37: מחשוב serverless
 
-## 38.1 התרחיש: מ־mock לאתר דינמי
+## 37.1 התרחיש: מ־mock לאתר דינמי
 
 > [!מוטיבציה] הבעיה
-> סופיה סיימה לבדוק את ה־API עם ה־**mock endpoints** ([[ט - REST APIs עם API Gateway/37 - ניטור ואופטימיזציה של API#37.6 המעבדות|מנושא 9]]), ועכשיו היא רוצה להשיק את **הגרסה הדינמית** של האתר. היא צריכה לעדכן את האינטגרציה של ה־API כך שתתחבר למסד הנתונים ב־backend.
+> סופיה סיימה לבדוק את ה־API עם ה־**mock endpoints** ([[ט - REST APIs עם API Gateway/36 - ניטור ואופטימיזציה של API#36.6 המעבדות|מנושא 9]]), ועכשיו היא רוצה להשיק את **הגרסה הדינמית** של האתר. היא צריכה לעדכן את האינטגרציה של ה־API כך שתתחבר למסד הנתונים ב־backend.
 
 סופיה תחליף את ה־mock endpoints ב־endpoints אמיתיים, ותשתמש ב**פונקציית Lambda** כדי **לגשר** בין ה־APIs לנתונים ב־DynamoDB.
 
@@ -16,7 +16,7 @@ description: שרתים מול serverless, רמות ההפשטה מ-on-premises 
 
 בתרשים: קריאות ל־endpoints של `products` ב־API Gateway מפעילות **פונקציית Lambda**, שמבצעת שאילתה ב־DynamoDB ומחזירה את הנתונים.
 
-## 38.2 שרתים מול serverless
+## 37.2 שרתים מול serverless
 
 > [!הגדרה] Serverless computing
 > מחשוב ש**מבטל משימות ניהול תשתית**, כמו הקצאת שרתים או clusters, תיקוני אבטחה (patching), תחזוקת מערכת הפעלה והקצאת קיבולת. **לא צריך לנהל instances, מערכות הפעלה או שרתים**: כל מה שצריך כדי להריץ ולהגדיל את האפליקציה בזמינות גבוהה **מטופל בשבילכם**.
@@ -42,7 +42,7 @@ description: שרתים מול serverless, רמות ההפשטה מ-on-premises 
 - **הקוד רץ רק כשצריך** אותו.
 - פחות תקורה = אפשר **להתנסות ולחדש מהר יותר**.
 
-## 38.3 רמות ההפשטה
+## 37.3 רמות ההפשטה
 
 ![[deck7-slide8.png]]
 
@@ -55,7 +55,7 @@ description: שרתים מול serverless, רמות ההפשטה מ-on-premises 
 | **Containers** | אי־תלות בפלטפורמה, ניצול משאבים גבוה יותר, פריסות קלות ומהירות יותר, בידוד (sandboxing) |
 | **Serverless** | **אין instances של מערכת הפעלה לנהל**, גדילה גמישה, **תשלום לפי שימוש**, עמידות בתקלות מובנית, **אפס תחזוקה** |
 
-## 38.4 אפליקציות serverless מודרניות
+## 37.4 אפליקציות serverless מודרניות
 
 ![[deck7-slide9.png]]
 
@@ -68,7 +68,7 @@ description: שרתים מול serverless, רמות ההפשטה מ-on-premises 
 | **שירותים ייעודיים לאינטגרציה** | מהירות מסירה גבוהה ופחות מאמץ באינטגרציה בין שירותים | **שירותים מנוהלים** (API proxy, הודעות ו־orchestration) עם אינטגרציות מובנות ל־Lambda, ותבניות **אסינכרוניות מבוססות אירועים** ל־decoupling |
 | **אוטומציה עם קוד** (infrastructure as code) | קל לשכפל סביבות ולפרוס לעתים קרובות, עם מעט תקורה ויותר ביטחון | **frameworks לפריסה** serverless, שמאטמטים את ה־deployment pipeline |
 
-## 38.5 מונוליט מול microservices
+## 37.5 מונוליט מול microservices
 
 ![[deck7-slide10.png]]
 

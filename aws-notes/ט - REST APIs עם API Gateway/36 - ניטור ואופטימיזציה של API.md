@@ -1,11 +1,11 @@
 ---
 publish: true
-url: rest-apis/37-monitoring-and-optimizing
+url: rest-apis/36-monitoring-and-optimizing
 description: מדדי ברירת המחדל ו-access logs ב-CloudWatch, כלי ניטור נוספים (X-Ray, Config, CloudTrail), caching ודחיסת payload, ומעבדות 6 ו-6.1.
 ---
-# חלק 37: ניטור ואופטימיזציה של API
+# חלק 36: ניטור ואופטימיזציה של API
 
-## 37.1 מדדים ולוגים
+## 36.1 מדדים ולוגים
 
 ![[deck6-slide75.png]]
 
@@ -20,7 +20,7 @@ description: מדדי ברירת המחדל ו-access logs ב-CloudWatch, כלי
 
 ב־CloudWatch יש גם **מדדים מפורטים**, **לוגים של שגיאות** ו־**access logs**.
 
-## 37.2 יצירת access logs
+## 36.2 יצירת access logs
 
 ![[deck6-slide76.png]]
 
@@ -41,7 +41,7 @@ description: מדדי ברירת המחדל ו-access logs ב-CloudWatch, כלי
 
 ה־`Format` קובע מה נכתב בכל שורה: כתובת ה־IP של המקור, הזמן, השיטה, ה־route, הסטטוס, אורך התשובה ומזהה הבקשה.
 
-## 37.3 כלי ניטור נוספים
+## 36.3 כלי ניטור נוספים
 
 ![[deck6-slide77.png]]
 
@@ -51,7 +51,7 @@ description: מדדי ברירת המחדל ו-access logs ב-CloudWatch, כלי
 | **AWS Config** | **מעריך, בודק ומבקר** עדכוני הגדרות |
 | **AWS CloudTrail** | **שומר תיעוד של פעולות** שמשתמש, תפקיד או שירות AWS ביצעו ב־API Gateway |
 
-## 37.4 Caching
+## 36.4 Caching
 
 ![[deck6-slide79.png]]
 
@@ -62,7 +62,7 @@ description: מדדי ברירת המחדל ו-access logs ב-CloudWatch, כלי
 - אפשר להגדיר **לכל stage או לכל method**.
 - המדדים ב־CloudWatch: **CacheHitCount** (בקשות שנענו מה־cache) ו־**CacheMissCount** (בקשות שנענו מה־backend).
 
-## 37.5 דחיסת payload
+## 36.5 דחיסת payload
 
 > [!מוטיבציה] למה?
 > **דחיסה** מקטינה את כמות הנתונים שנשלחת מ־API Gateway ל־clients, וזה יכול **להוריד עלויות** ו**לשפר ביצועים**.
@@ -90,7 +90,7 @@ aws apigateway update-rest-api \
 
 בדוגמה, payload לא דחוס (`{"type": "dog", "price": 249.99}`) הופך אחרי דחיסה ב־gzip לרצף בינארי קצר.
 
-## 37.6 המעבדות
+## 36.6 המעבדות
 
 > [!מעבדה]- מעבדה 6: First Class Integration REST API עם API Gateway
 > מעבדה של כ־45 דקות: פיתוח REST API עם first-class integration ב־Amazon API Gateway.

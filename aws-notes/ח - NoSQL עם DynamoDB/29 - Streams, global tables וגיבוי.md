@@ -105,7 +105,7 @@ DynamoDB עושה **מאמץ מיטבי** (best effort) לזהות את הכות
 
 ## 29.6 שאלות לתרגול
 
-> [!שאלה] Question 1
+> [!שאלה|ltr] Question 1
 > Which scenarios are example use cases for Amazon DynamoDB Streams? (Choose TWO.)
 >
 > - A. An application that needs the fastest possible read response time, to support real-time bidding
@@ -122,7 +122,7 @@ DynamoDB עושה **מאמץ מיטבי** (best effort) לזהות את הכות
 
 ___
 
-> [!שאלה] Question 2
+> [!שאלה|ltr] Question 2
 > Which statement about DynamoDB global tables is true?
 >
 > - A. Global tables are a managed solution for replicating tables within a single AWS Region
@@ -140,7 +140,7 @@ ___
 
 ___
 
-> [!שאלה] Question 3
+> [!שאלה|ltr] Question 3
 > How far back can an Amazon DynamoDB table be restored with point-in-time recovery?
 >
 > - A. The last week
@@ -156,7 +156,7 @@ ___
 
 ___
 
-> [!שאלה] Question 4
+> [!שאלה|ltr] Question 4
 > An application has customers in three AWS Regions. Its DynamoDB table must be available in all three Regions for low-latency access, and changes made in one Region must propagate seamlessly to the others.
 >
 > Which configuration has the LEAST operational overhead?

@@ -1,11 +1,11 @@
 ---
 publish: true
-url: rest-apis/35-integrations
+url: rest-apis/34-integrations
 description: סוגי endpoints, client-side SDKs, אינטגרציות backend, זרימת אינטגרציה, Lambda proxy מול non-proxy, mapping templates ב-VTL, first-class integrations והמרת בקשות.
 ---
-# חלק 35: אינטגרציות עם API Gateway
+# חלק 34: אינטגרציות עם API Gateway
 
-## 35.1 סוגי endpoints
+## 34.1 סוגי endpoints
 
 API Gateway מטפל בכל המשימות של קבלת ועיבוד קריאות API משלושה סוגי endpoints:
 
@@ -17,7 +17,7 @@ API Gateway מטפל בכל המשימות של קבלת ועיבוד קריאו
 | **Regional** | **מומלץ למקרים כלליים**. ל־clients **באותו Region** | **כל הסוגים** (REST, ‏HTTP, ‏WebSocket) |
 | **Private** | נגיש **רק מתוך ה־Amazon VPC** שלכם. ל־APIs פנימיים או ל־microservices פרטיים | **רק REST APIs** |
 
-## 35.2 Client-side SDKs
+## 34.2 Client-side SDKs
 
 ![[deck6-slide36.png]]
 
@@ -37,7 +37,7 @@ API Gateway מטפל בכל המשימות של קבלת ועיבוד קריאו
 >
 > לכן הגישה המומלצת היא **בקשות HTTPS ל־endpoint של API Gateway**: פשוט יותר לכתוב, ומאובטח יותר. כדאי רק להכיר את האפשרות של SDK למקרים שבהם הגיוני להתחבר לשירות ישירות.
 
-## 35.3 אינטגרציות backend
+## 34.3 אינטגרציות backend
 
 > [!מוטיבציה] למה צריך?
 > הרבה שירותי AWS **לא נגישים ישירות** דרך HTTP URIs, אז אי אפשר לכתוב אליהם קריאות HTTP רגילות. במקום זה, API Gateway משמש **proxy** לבקשות לשירותי AWS ב־backend.
@@ -55,7 +55,7 @@ API Gateway יכול:
 > [!הגדרה] Mock endpoint
 > אפשרות ב־**REST APIs**: endpoint שמחזיר **נתוני ברירת מחדל**. שימושי ל**אבות טיפוס של front end**: ה־front end קורא ל־endpoint אמין כדי לוודא שכל התשתית במקום, ואחר כך מחליפים את ה־mock ב־backend אמיתי.
 
-## 35.4 זרימת אינטגרציה
+## 34.4 זרימת אינטגרציה
 
 ![[deck6-slide40.png]]
 
@@ -66,7 +66,7 @@ API Gateway יכול:
 3. **Integration response:** המרה ושגיאות מותאמות (custom errors) של התשובה מה־backend.
 4. **Method response:** מידול ואימות headers של התשובה ל־client.
 
-## 35.5 Lambda: non-proxy מול proxy
+## 34.5 Lambda: non-proxy מול proxy
 
 ![[deck6-slide41.png]]
 
@@ -86,7 +86,7 @@ API Gateway **עוטף** את בקשות ה־client במטא־דאטה ש־Lambd
 > [!דוגמה] proxy: תשובת שגיאה מותאמת
 > לפעמים, גם כשהקריאה הצליחה, רוצים להחזיר ל־client **מידע על שגיאה** ולא 200 OK. כאן ה־Lambda מחזירה **403** עם ההודעה שיש בעיית הרשאות. הקריאה ל־API עצמה הצליחה, אז API Gateway **היה מתייחס אליה כ־200 OK**. אבל מה שחשוב ל־client הוא שיש **בעיית הרשאות**. ב־proxy integration, ה־Lambda מחזירה בעצמה **תשובה מותאמת** עם `statusCode: 403`, ‏`headers`, ‏`cookies` ו־`body`.
 
-## 35.6 שינוי בקשות ותשובות ב־non-proxy
+## 34.6 שינוי בקשות ותשובות ב־non-proxy
 
 ![[deck6-slide44.png]]
 
@@ -124,7 +124,7 @@ API Gateway **עוטף** את בקשות ה־client במטא־דאטה ש־Lambd
 >
 > ה־Lambda מחזירה JSON פשוט, `"message": "Hello from Lambda"`, וה־mapping template ממיר אותו לתשובה שדפדפן יכול להשתמש בה (עם `statusCode`, ‏`headers` ו־`body`).
 
-## 35.7 First-class integrations
+## 34.7 First-class integrations
 
 > [!הגדרה] First-class integration
 > מחברת **route של HTTP API** ישירות ל־**API של שירות AWS**, בדומה לאינטגרציה של API Gateway עם Lambda. כשבקשה מגיעה ל־API Gateway, **הוא מפעיל בשבילכם** את ה־API של השירות.
@@ -151,7 +151,7 @@ aws apigatewayv2 create-integration \
 
 ה־`--request-parameters` הוא ה־mapping: כתובת התור מגיעה מ־header, וגוף ההודעה מה־body.
 
-## 35.8 המרת בקשות ותשובות
+## 34.8 המרת בקשות ותשובות
 
 ![[deck6-slide51.png]]
 

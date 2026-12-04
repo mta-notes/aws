@@ -120,7 +120,7 @@ AWS מעדכנת את התשתית שלה כל הזמן. את המצב העדכ�
 
 ## 9.8 שאלות לתרגול
 
-> [!שאלה] Question 1
+> [!שאלה|ltr] Question 1
 > Which component of the AWS global infrastructure does Amazon CloudFront use to deliver content with low latency?
 >
 > - A. AWS Regions

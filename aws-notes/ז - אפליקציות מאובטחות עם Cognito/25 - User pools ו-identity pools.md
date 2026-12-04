@@ -102,7 +102,7 @@ description: יכולות האבטחה של user pools, זרימת האימות,
 
 ## 25.7 שאלות לתרגול
 
-> [!שאלה] Question 1
+> [!שאלה|ltr] Question 1
 > Users of an application sign in either through a SAML identity provider or with Facebook. After sign-in, the application must access a DynamoDB table directly.
 >
 > Which solution requires the least coding?

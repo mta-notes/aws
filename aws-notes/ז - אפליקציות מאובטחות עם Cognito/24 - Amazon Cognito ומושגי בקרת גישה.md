@@ -75,7 +75,7 @@ description: המושגים authentication, authorization ו-IdP, התקנים S
 
 ## 24.5 שאלות לתרגול
 
-> [!שאלה] Question 1
+> [!שאלה|ltr] Question 1
 > A company is building a social app for mobile and web. Users must be able to sign in on every platform, and the app must keep each user's preferences.
 >
 > Which service is the best fit?

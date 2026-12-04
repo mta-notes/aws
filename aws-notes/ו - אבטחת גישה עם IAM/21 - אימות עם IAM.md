@@ -130,7 +130,7 @@ session = boto3.Session(profile_name='prod')
 
 ## 21.7 שאלות לתרגול
 
-> [!שאלה] Question 1
+> [!שאלה|ltr] Question 1
 > How can a system administrator add an extra layer of sign-in security to a user's AWS Management Console?
 >
 > - A. Use Amazon Cloud Directory
@@ -147,7 +147,7 @@ session = boto3.Session(profile_name='prod')
 
 ___
 
-> [!שאלה] Question 2
+> [!שאלה|ltr] Question 2
 > Software running on an EC2 instance needs access to several AWS services.
 >
 > How should access be set up so that no access key pair can be compromised?
@@ -166,7 +166,7 @@ ___
 
 ___
 
-> [!שאלה] Question 3
+> [!שאלה|ltr] Question 3
 > An application on EC2 uses the AWS SDK to call Amazon DynamoDB.
 >
 > Which approach follows security best practices?
@@ -185,7 +185,7 @@ ___
 
 ___
 
-> [!שאלה] Question 4
+> [!שאלה|ltr] Question 4
 > An application must use an IAM role to access Amazon S3.
 >
 > Which API call does the application make to use the role?
@@ -196,7 +196,7 @@ ___
 > - D. STS:AssumeRole
 
 > [!תשובה]- תשובה
-> התשובה: **D**. מי שמקבל תפקיד מקבל ממנו **פרטי גישה זמניים** ([[#21.4 IAM roles ופרטי גישה זמניים|21.4]]), ואת אלה מנפיק **AWS STS** ([[#21.3 Multi-factor authentication (MFA)|21.3]]). הפעולה היא `sts:AssumeRole`, אותה פעולה שה־trust policy של execution role מתירה ל־Lambda ([[י - Serverless עם Lambda/41 - הרשאות ל-Lambda#41.4 דוגמה ל־execution role|41.4]]).
+> התשובה: **D**. מי שמקבל תפקיד מקבל ממנו **פרטי גישה זמניים** ([[#21.4 IAM roles ופרטי גישה זמניים|21.4]]), ואת אלה מנפיק **AWS STS** ([[#21.3 Multi-factor authentication (MFA)|21.3]]). הפעולה היא `sts:AssumeRole`, אותה פעולה שה־trust policy של execution role מתירה ל־Lambda ([[י - Serverless עם Lambda/40 - הרשאות ל-Lambda#40.4 דוגמה ל־execution role|40.4]]).
 > - **A** ו־**C** לא קיימות.
 > - **B** נותנת פרטי גישה זמניים **למשתמש עצמו**, לא לתפקיד.
 >
@@ -204,7 +204,7 @@ ___
 
 ___
 
-> [!שאלה] Question 5
+> [!שאלה|ltr] Question 5
 > A third-party SaaS product needs to call EC2 APIs in a company's AWS account. Company policy requires least privilege, and the access must not be usable by any other third party.
 >
 > What should the company do?

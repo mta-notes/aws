@@ -1,11 +1,11 @@
 ---
 publish: true
-url: lambda/43-deploying-lambda
+url: lambda/42-deploying-lambda
 description: deployment packages (.zip או container image) והמגבלות שלהם, versions ו-aliases, custom runtimes, Lambda layers ופריסה מה-CLI.
 ---
-# חלק 43: פריסת פונקציות Lambda
+# חלק 42: פריסת פונקציות Lambda
 
-## 43.1 Deployment packages
+## 42.1 Deployment packages
 
 > [!הגדרה] Deployment package
 > החבילה שצריך ליצור כדי לפרוס פונקציה דרך ה־Lambda API, כלי שורת הפקודה או ה־SDKs. צריך אותה גם אם הפונקציה כתובה **בשפה מקומפלת**, או כדי **להוסיף תלויות**.
@@ -20,7 +20,7 @@ description: deployment packages (.zip או container image) והמגבלות ש
 | **איך** | דוחסים את קוד האפליקציה והתלויות, ומעלים ל־Lambda. כשכותבים ב־console, Lambda יוצר את ה־.zip **אוטומטית** | אורזים את הקוד והתלויות כ־container image, ומעלים ל־container registry ב־**Amazon ECR** (Elastic Container Registry) |
 | **היתרון** | | אפשר להשתמש בכלים, ב־workflows ובתלויות **המוכרים של containers** |
 
-## 43.2 העלאת .zip
+## 42.2 העלאת .zip
 
 ![[deck7-slide60.png]]
 
@@ -38,7 +38,7 @@ description: deployment packages (.zip או container image) והמגבלות ש
 > | בעורך ה־console | **3 MB** |
 > | קובץ בודד | **512 KB** |
 
-## 43.3 פריסה כ־container image
+## 42.3 פריסה כ־container image
 
 ![[deck7-slide61.png]]
 
@@ -46,7 +46,7 @@ description: deployment packages (.zip או container image) והמגבלות ש
 2. **CreateFunction** (סטטוס **PENDING**): שירות Lambda **מושך** את ה־image מ־ECR, **מבצע לו אופטימיזציה**, ו**פורס** אותו ל־Lambda.
 3. **Invoke** (סטטוס **ACTIVE**): אחרי שהתהליך וההגדרות הסתיימו, הפונקציה **מוכנה להפעלה**.
 
-## 43.4 Versions
+## 42.4 Versions
 
 > [!הגדרה] Version
 > **עותק בלתי ניתן לשינוי** (immutable) של הקוד ושל ההגדרות של פונקציית Lambda.
@@ -61,7 +61,7 @@ description: deployment packages (.zip או container image) והמגבלות ש
 
 עם versions עובדים עם וריאציות שונות של הפונקציה בתהליך הפיתוח, כמו development, ‏beta ו־production.
 
-## 43.5 Aliases
+## 42.5 Aliases
 
 > [!הגדרה] Alias
 > **מצביע שאפשר לשנות** (mutable) ל**גרסה מסוימת** של פונקציה. **לכל alias יש ARN משלו**.
@@ -82,9 +82,9 @@ description: deployment packages (.zip או container image) והמגבלות ש
 > - **Version** = snapshot **קבוע** (immutable), עם ARN עם מספר.
 > - **Alias** = **מצביע שאפשר להזיז** (mutable) לגרסה, עם ARN עם שם.
 
-ראינו שימוש דומה ב־aliases [[ט - REST APIs עם API Gateway/36 - פריסה ובקרת גישה#36.2 Stage variables|עם stage variables ב־API Gateway]].
+ראינו שימוש דומה ב־aliases [[ט - REST APIs עם API Gateway/35 - פריסה ובקרת גישה#35.2 Stage variables|עם stage variables ב־API Gateway]].
 
-## 43.6 Custom runtimes
+## 42.6 Custom runtimes
 
 ![[deck7-slide65.png]]
 
@@ -93,7 +93,7 @@ description: deployment packages (.zip או container image) והמגבלות ש
 - קובץ ה־**`bootstrap`** הוא **נקודת הכניסה** של ה־runtime.
 - אפשר לפרוס custom runtime **ליד קוד הפונקציה**, או **ב־layer**.
 
-## 43.7 Lambda layers
+## 42.7 Lambda layers
 
 > [!מוטיבציה] הבעיה
 > כשבונים אפליקציות serverless, נפוץ שיש **קוד משותף** לכמה פונקציות: קוד מותאם שכמה פונקציות משתמשות בו, או ספרייה סטנדרטית. פעם היה צריך **לארוז ולפרוס את הקוד המשותף יחד עם כל פונקציה** שמשתמשת בו.
@@ -115,7 +115,7 @@ description: deployment packages (.zip או container image) והמגבלות ש
 > [!לא-קריטי]- layer ציבורי לדוגמה
 > AWS פרסמה layer ציבורי עם **NumPy ו־SciPy**, ספריות מדעיות ל־Python, שעוזר לאפליקציות של עיבוד נתונים ו־machine learning.
 
-## 43.8 פריסה מה־CLI
+## 42.8 פריסה מה־CLI
 
 **יצירת פונקציה:**
 
@@ -150,9 +150,9 @@ aws lambda update-function-code \
 > - **Custom runtimes** = שפות אחרות, עם קובץ **bootstrap**.
 > - **Layers** = קוד משותף ב־.zip, עד **5** לפונקציה, ועד **250 MB** ביחד.
 
-## 43.9 שאלות לתרגול
+## 42.9 שאלות לתרגול
 
-> [!שאלה] Question 1
+> [!שאלה|ltr] Question 1
 > A developer deployed an application to a Lambda function. To stay under the deployment package size quota, the developer did not include the dependencies, and now the function fails because they are missing.
 >
 > Which solution fixes this?
@@ -163,7 +163,7 @@ aws lambda update-function-code \
 > - D. Create a layer that contains the missing dependencies and attach it to the function
 
 > [!תשובה]- תשובה
-> התשובה: **D**. ‏**Lambda layer** הוא ארכיון נפרד עם ספריות ותלויות, שמצמידים לפונקציה. כך ה־deployment package עצמו נשאר קטן ([[#43.7 Lambda layers|43.7]]).
+> התשובה: **D**. ‏**Lambda layer** הוא ארכיון נפרד עם ספריות ותלויות, שמצמידים לפונקציה. כך ה־deployment package עצמו נשאר קטן ([[#42.7 Lambda layers|42.7]]).
 > - **A** ו־**B** מכניסים את התלויות בחזרה לחבילה, ושוב חורגים מהמכסה.
 > - **C:** משתני סביבה מכילים ערכים, לא קוד.
 >
