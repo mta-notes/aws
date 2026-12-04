@@ -1,0 +1,10 @@
+// שאלה באנגלית: בכספת כותבים [!שאלה|ltr] במקום [!שאלה]. ה-ltr אחרי הקו לא מוצג
+// באתר, ונהיה data-callout-metadata="ltr". כל התיבה (כותרת, טקסט ותשובות) נכתבת
+// משמאל לימין ומיושרת לשמאל. p[dir="ltr"] גובר על "כל הטקסט מיושר לימין" של הבסיס.
+.callout[data-callout-metadata="ltr"] {
+  &,
+  & p[dir="ltr"] {
+    direction: ltr;
+    text-align: left;
+  }
+}
