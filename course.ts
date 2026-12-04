@@ -17,7 +17,7 @@ const site = await createSite({
     eyebrow: "סיכום המצגות, סמסטר א' 2027",
     title: "ענן ו-Serverless,",
     titleAccent: "עם AWS.",
-    lead: "ממושגי הענן, התמחור והתשתית הגלובלית, דרך S3, IAM ו-Cognito, ועד DynamoDB, API Gateway ו-Lambda. כל החומר מהמצגות, מסודר לפי נושאים, עם צילומי מסך מהשקפים.",
+    lead: "ממושגי הענן, התמחור והתשתית הגלובלית, דרך S3, IAM ו-Cognito, ועד DynamoDB, API Gateway ו-Lambda. כל החומר מהמצגות, מסודר לפי פרקים, עם צילומי מסך מהשקפים.",
     primary: { text: "להתחיל לקרוא" },
     secondary: { text: "הקוד ב-GitHub", href: `https://github.com/${repository}`, icon: "github" },
   },

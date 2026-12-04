@@ -23,7 +23,7 @@ description: המושגים authentication, authorization ו-IdP, התקנים S
 > [!הגדרה] Authorization
 > **אימות ההרשאות** של המשתמש: מה מותר לו לעשות.
 
-את ההבדל ביניהם ראינו [[ו - אבטחת גישה עם IAM/20 - מבוא ל-IAM#20.2 אימות מול הרשאה|בנושא 6]].
+את ההבדל ביניהם ראינו [[ו - אבטחת גישה עם IAM/20 - מבוא ל-IAM#20.2 אימות מול הרשאה|בפרק 20.2]].
 
 > [!הגדרה] Identity provider (IdP)
 > **ספק זהות**: מנהל את מידע הזהות ונותן **שירותי אימות**.
@@ -65,7 +65,7 @@ description: המושגים authentication, authorization ו-IdP, התקנים S
 - **User pool = מי אתה** (התחברות, ספריית משתמשים).
 - **Identity pool = לאיזה משאבי AWS מותר לך לגשת** (פרטי גישה זמניים ל־AWS).
 
-נפרט על כל אחד בחלק הבא: [[25 - User pools ו-identity pools|User pools ו־identity pools]].
+נפרט על כל אחד בפרק הבא: [[25 - User pools ו-identity pools|User pools ו־identity pools]].
 
 > [!אמלק] אמל"ק
 > - **Authentication** = אימות זהות, **Authorization** = אימות הרשאות, **IdP** = מנהל זהויות ונותן אימות.

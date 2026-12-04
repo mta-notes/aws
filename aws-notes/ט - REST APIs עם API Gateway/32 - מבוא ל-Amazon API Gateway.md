@@ -50,7 +50,7 @@ description: API gateway כ-proxy, מה זה Amazon API Gateway, RESTful מול 
 | **Stateless** | **Stateful** |
 
 > [!לא-קריטי]- הערה על המונח RESTful
-> לא כל בקשת HTTP שאפליקציה שולחת היא באמת RESTful. אבל לשם הפשטות, בנושא הזה משתמשים במונח RESTful כדי להבדיל בין HTTP ל־WebSockets.
+> לא כל בקשת HTTP שאפליקציה שולחת היא באמת RESTful. אבל לשם הפשטות, בפרקים האלה משתמשים במונח RESTful כדי להבדיל בין HTTP ל־WebSockets.
 
 ## 32.4 שני סוגי RESTful APIs
 

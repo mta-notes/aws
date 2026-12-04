@@ -27,7 +27,7 @@ description: הכללים לשמות של buckets, בחירת Region ל-bucket, 
 
 ![[deck3-slide13.png]]
 
-כשיוצרים bucket **חייבים לציין Region**. בבחירה שוקלים את מה שיכול להשפיע על הנתונים ב־bucket ([[ג - התשתית הגלובלית של AWS/09 - Regions ו-Availability Zones#9.3 איך בוחרים Region|כמו שראינו בנושא 3]]):
+כשיוצרים bucket **חייבים לציין Region**. בבחירה שוקלים את מה שיכול להשפיע על הנתונים ב־bucket ([[ג - התשתית הגלובלית של AWS/09 - Regions ו-Availability Zones#9.3 איך בוחרים Region|כמו שראינו בפרק 9.3]]):
 
 - **Latency**
 - **עלות**

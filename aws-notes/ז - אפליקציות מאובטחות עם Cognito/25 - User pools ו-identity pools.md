@@ -8,7 +8,7 @@ description: יכולות האבטחה של user pools, זרימת האימות,
 ## 25.1 User pools: יכולות אבטחה
 
 > [!הגדרה] User pool
-> **ספרייה של משתמשים** ב־Amazon Cognito, שנותנת להם **התחברות** ([[24 - Amazon Cognito ומושגי בקרת גישה#24.4 User pools מול identity pools|ראינו בחלק 24]]).
+> **ספרייה של משתמשים** ב־Amazon Cognito, שנותנת להם **התחברות** ([[ז - אפליקציות מאובטחות עם Cognito/24 - Amazon Cognito ומושגי בקרת גישה#24.4 User pools מול identity pools|ראינו בפרק 24.4]]).
 
 ![[deck4b-slide11.png]]
 
