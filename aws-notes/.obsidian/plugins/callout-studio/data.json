@@ -877,8 +877,12 @@
       "[\"settings\",\"iconLibraries\",\"hidden\"]": [
         3,
         "6c5f2989-e6fe-4254-ac2d-8e322e1500c3"
+      ],
+      "[\"settings\",\"themeCalloutStyles\",\"enabled\"]": [
+        7,
+        "a6684027-daec-4e03-a881-094ec9f63b23"
       ]
     },
-    "fingerprint": "4e942f3331dad128"
+    "fingerprint": "6876c0b85e1b2eeb"
   }
 }
