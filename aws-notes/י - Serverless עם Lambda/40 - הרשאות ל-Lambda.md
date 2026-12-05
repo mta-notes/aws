@@ -7,8 +7,6 @@ description: שני סוגי ההרשאות של Lambda - resource policy להפ
 
 ## 40.1 שני סוגי הרשאות
 
-![[deck7-slide39.png]]
-
 > [!חשוב] Lambda צריך שני סוגי הרשאות
 > 1. **הרשאה להפעיל את הפונקציה:** ה־**event source** צריך הרשאה להפעיל את פונקציית ה־Lambda.
 > 2. **הרשאה לגשת לשירותים אחרים:** ה־**פונקציה** צריכה הרשאה לעבוד עם שירותים ומשאבים אחרים של AWS.
@@ -17,14 +15,10 @@ description: שני סוגי ההרשאות של Lambda - resource policy להפ
 
 ## 40.2 הרשאות הפעלה: resource policy
 
-![[deck7-slide40.png]]
-
 > [!הגדרה] Resource policy (function policy)
 > **IAM resource policy** שאומרת לשירות Lambda **אילו push event sources** מורשים להפעיל את הפונקציה. היא משויכת ל־event source סינכרוני או אסינכרוני, ומתירה לו את הפעולה **`lambda:InvokeFunction`**.
 
 resource policies גם מקלות לתת גישה לפונקציה **בין חשבונות AWS**. למשל, אם S3 bucket בחשבון A צריך להפעיל פונקציה בחשבון B, יוצרים resource policy שמאפשרת לחשבון A להפעיל את הפונקציה בחשבון B.
-
-![[deck7-slide41.png]]
 
 > [!דוגמה] לדוגמה: S3 מפעיל את myFirstFunction
 > ```json
@@ -52,8 +46,6 @@ resource policies גם מקלות לתת גישה לפונקציה **בין חש
 > [!הגדרה] Lambda execution role
 > תפקיד IAM ש**קובע מה מותר לפונקציה לעשות**: הוא נותן לה הרשאות לגשת לשירותים ולמשאבים של AWS. בוחרים או יוצרים אותו **כשיוצרים את הפונקציה**.
 
-![[deck7-slide42.png]]
-
 **פונקציה + execution role = פעולה מותרת.** למשל, להעלות קובץ ל־S3, לקרוא מטבלה ב־DynamoDB, לבדוק תור ב־SQS, או לכתוב לוגים ל־CloudWatch.
 
 ל־execution role מוצמדות **שתי policies**:
@@ -70,8 +62,6 @@ resource policies גם מקלות לתת גישה לפונקציה **בין חש
 > event sources של **polling** (streams ותורים) צריכים את ה־execution role כדי לתת לפונקציה הרשאה **לקרוא מהתור או מה־stream**. (ה־resource policy מ־40.2 היא ל־**push** event sources.)
 
 ## 40.4 דוגמה ל־execution role
-
-![[deck7-slide43.png]]
 
 policies **לא מוצמדות ישירות לפונקציה**. הן משויכות ל**תפקיד** שישות אחרת (כמו Lambda) יכולה לקבל.
 
@@ -109,8 +99,6 @@ policies **לא מוצמדות ישירות לפונקציה**. הן משויכ�
 
 ## 40.5 הוספת הרשאות מה־CLI
 
-![[deck7-slide44.png]]
-
 לתת ל־**Amazon SNS** הרשאה להפעיל פונקציה:
 
 ```bash
@@ -119,6 +107,22 @@ aws lambda add-permission \
     --action lambda:InvokeFunction \
     --statement-id sns \
     --principal sns.amazonaws.com
+```
+
+הפלט:
+
+```json
+{
+    "Statement": {
+        "Sid": "sns",
+        "Effect": "Allow",
+        "Principal": {
+            "Service": "sns.amazonaws.com"
+        },
+        "Action": "lambda:InvokeFunction",
+        "Resource": "arn:aws:lambda:us-east-2:123456789012:function:my-function"
+    }
+}
 ```
 
 התוצאה היא statement ב־policy עם `"Principal": {"Service": "sns.amazonaws.com"}` ו־`"Action": "lambda:InvokeFunction"` על הפונקציה `my-function`.

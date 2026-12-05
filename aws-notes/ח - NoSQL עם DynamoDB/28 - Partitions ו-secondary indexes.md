@@ -10,8 +10,6 @@ description: איך DynamoDB מחלק נתונים ל-partitions לפי ה-hash 
 > [!הגדרה] Partition
 > **הקצאה של אחסון** לטבלה. היא מגובה בכונני **SSD** (solid state drives), ומשוכפלת **אוטומטית על פני כמה Availability Zones** ב־Region. את ניהול ה־partitions DynamoDB עושה **לגמרי בעצמו**.
 
-![[deck5-slide24.png]]
-
 > [!חשוב] ה־partition key קובע את ה־partition
 > נתוני הטבלה נשמרים ב־partitions **לפי ה־partition key**.
 > - **Simple primary key:** DynamoDB שומר ומחזיר כל פריט לפי **ערך ה־partition key** שלו.
@@ -24,8 +22,6 @@ description: איך DynamoDB מחלק נתונים ל-partitions לפי ה-hash 
 
 ## 28.2 דוגמה: simple primary key
 
-![[deck5-slide25.png]]
-
 לטבלה `Pets` יש **simple primary key** (‏`AnimalType`), והיא מתפרסת על כמה partitions.
 
 > [!הגדרה] Hash function
@@ -34,8 +30,6 @@ description: איך DynamoDB מחלק נתונים ל-partitions לפי ה-hash 
 כשמוסיפים פריט, DynamoDB מחשב את ה־**hash** של ה־partition key (כאן, של המחרוזת `Dog`) כדי לקבוע באיזה partition לשים אותו. שימו לב: **הפריטים לא נשמרים בסדר ממוין**.
 
 ## 28.3 דוגמה: composite primary key
-
-![[deck5-slide26.png]]
 
 עכשיו ל־`Pets` יש **composite primary key**: ‏`AnimalType` (‏partition key) ו־`Name` (‏sort key).
 
@@ -58,8 +52,6 @@ description: איך DynamoDB מחלק נתונים ל-partitions לפי ה-hash 
 > [!הגדרה] Secondary index
 > אינדקס שמגדיר **key חלופי** (alternate key), כדי להריץ שאילתות לפי attributes **שאינם חלק מה־primary key** של הטבלה, בנוסף לשאילתות לפי ה־primary key.
 
-![[deck5-slide29.png]]
-
 secondary index מכיל:
 
 - את ה־attributes של ה־**key החלופי**.
@@ -67,8 +59,6 @@ secondary index מכיל:
 - **תת־קבוצה אופציונלית** של attributes אחרים מטבלת הבסיס (**projected attributes**). כשיוצרים אינדקס, קובעים אילו attributes **יועתקו** (projected) אליו. לכל הפחות, DynamoDB מעתיק את attributes ה־key.
 
 ## 28.5 Local מול global
-
-![[deck5-slide30.png]]
 
 > [!הגדרה] Local secondary index (LSI)
 > אינדקס עם **אותו partition key** כמו טבלת הבסיס, אבל **sort key שונה**. הוא **local** כי כל partition שלו מוגבל ל־partition של טבלת הבסיס עם אותו ערך partition key.
@@ -91,12 +81,32 @@ secondary index מכיל:
 לטבלה `Music` יש partition key ‏`Artist` ו־sort key ‏`SongTitle`. אפשר לשאול לפי `Artist`, או לפי `Artist` ו־`SongTitle`.
 
 > [!דוגמה] לדוגמה: LSI: לפי אמן ואלבום
-> ![[deck5-slide31.png]]
+> טבלת `Music`:
+>
+> | Artist (partition key) | SongTitle (sort key) | AlbumTitle | Genre | Price | CriticRating | Year |
+> | --- | --- | --- | --- | --- | --- | --- |
+> | No One You Know | My Dog Spot | Hey Now | Country | 1.98 | 8.4 | |
+> | No One You Know | Somewhere Down the Road | Somewhat Famous | Country | | 8.4 | 1984 |
+> | The Acme Band | Look Out, World | The Buck Starts Here | Rock | 0.99 | | |
+>
+> האינדקס `ArtistAlbumTitle`:
+>
+> | Artist (partition key) | AlbumTitle (sort key) | SongTitle | Genre |
+> | --- | --- | --- | --- |
+> | No One You Know | Hey Now | My Dog Spot | Country |
+> | No One You Know | Somewhat Famous | Somewhere Down the Road | Country |
+> | The Acme Band | The Buck Starts Here | Look Out, World | Rock |
 >
 > רוצים לשאול לפי `Artist` **ו־`AlbumTitle`**. יוצרים **local secondary index** בשם `ArtistAlbumTitle` מטבלת `Music`: **אותו partition key** (‏`Artist`), אבל **sort key אחר** (‏`AlbumTitle`).
 
 > [!דוגמה] לדוגמה: GSI: לפי ז'אנר ואלבום
-> ![[deck5-slide32.png]]
+> האינדקס `GenreAlbumTitle`:
+>
+> | Genre (partition key) | AlbumTitle (sort key) | Artist | SongTitle |
+> | --- | --- | --- | --- |
+> | Country | Hey Now | No One You Know | My Dog Spot |
+> | Country | Somewhat Famous | No One You Know | Somewhere Down the Road |
+> | Rock | The Buck Starts Here | The Acme Band | Look Out, World |
 >
 > רוצים לשאול לפי `Genre` ו־`AlbumTitle`. **אי אפשר** לעשות את זה על טבלת `Music`. לכן יוצרים **global secondary index** בשם `GenreAlbumTitle`, שבו `Genre` הוא ה־partition key ו־`AlbumTitle` הוא ה־sort key, ושואלים את האינדקס כמעט כמו שואלים את הטבלה.
 >

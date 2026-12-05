@@ -9,13 +9,9 @@ description: המושגים authentication, authorization ו-IdP, התקנים S
 
 סופיה רוצה לשנות את האתר של בית הקפה כך שתהיה בו **התחברות לעובדי בית הקפה**, שתיתן להם גישה ליכולות **שלא זמינות למשתמשים חיצוניים**.
 
-![[deck4b-slide5.png]]
-
-בתרשים האפליקציה, **Amazon Cognito** מספק **token** לבקשות של עובדי בית הקפה לדוחות (report requests).
+באפליקציה, **Amazon Cognito** מספק **token** לבקשות של עובדי בית הקפה לדוחות (report requests).
 
 ## 24.2 מושגי מפתח בבקרת גישה
-
-![[deck4b-slide7.png]]
 
 > [!הגדרה] Authentication
 > **אימות הזהות** של המשתמש.
@@ -43,16 +39,12 @@ description: המושגים authentication, authorization ו-IdP, התקנים S
 > [!הגדרה] Amazon Cognito
 > שירות שנותן **אימות, הרשאה וניהול משתמשים** לאפליקציות web ומובייל.
 
-![[deck4b-slide8.png]]
-
 - **מאמת זהויות** של משתמשים דרך IdPs חיצוניים שתומכים ב־**SAML או OIDC**, דרך **IdPs חברתיים** (social), ודרך **IdPs מותאמים** (custom).
 - נותן **פרטי גישה זמניים** כדי לגשת למשאבים ולשירותים של AWS.
 
 ## 24.4 User pools מול identity pools
 
 ל־Cognito יש שני רכיבים עיקריים:
-
-![[deck4b-slide9.png]]
 
 | | **User pools** | **Identity pools** (federated identities) |
 | --- | --- | --- |

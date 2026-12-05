@@ -10,9 +10,7 @@ description: API gateway כ-proxy, מה זה Amazon API Gateway, RESTful מול 
 > [!הגדרה] API gateway
 > **proxy** שיושב **בין ה־client לשרת** (או לשרתים שמאחורי load balancer). התפקיד שלו: לטפל ברוב **הבעיות הנפוצות** שמפתחים נתקלים בהן כשהם מנהלים אפליקציות דינמיות מבוססות שרת.
 
-![[deck6-slide15.png]]
-
-מה API gateway עושה בדרך, לפי התרשים:
+מה API gateway עושה בדרך:
 
 - **מגביל את קצב הבקשות.**
 - **מאשר או חוסם בקשות** לפי המקור.
@@ -38,8 +36,6 @@ description: API gateway כ-proxy, מה זה Amazon API Gateway, RESTful מול 
 
 ## 32.3 RESTful מול WebSocket
 
-![[deck6-slide18.png]]
-
 ההבדלים בין שני הפרוטוקולים:
 
 | **RESTful** | **WebSockets** |
@@ -56,8 +52,6 @@ description: API gateway כ-proxy, מה זה Amazon API Gateway, RESTful מול 
 
 ב־API Gateway יש שני סוגים של RESTful APIs:
 
-![[deck6-slide20.png]]
-
 | **REST API** (Advanced Mode) | **HTTP API** |
 | --- | --- |
 | נותן למפתח **שליטה מלאה** על הבקשות והתשובות | **מפשט** פיתוח של APIs שצריכים **רק פונקציונליות של API proxy** |
@@ -66,8 +60,6 @@ description: API gateway כ-proxy, מה זה Amazon API Gateway, RESTful מול 
 ובעברית פשוטה: צריכים את כל היכולות? REST API. צריכים רק proxy פשוט, זול ומהיר? HTTP API.
 
 ## 32.5 ניהול API Gateway
-
-![[deck6-slide21.png]]
 
 | שלב | כלים |
 | --- | --- |

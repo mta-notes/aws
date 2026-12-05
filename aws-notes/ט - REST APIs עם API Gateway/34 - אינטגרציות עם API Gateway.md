@@ -9,8 +9,6 @@ description: סוגי endpoints, client-side SDKs, אינטגרציות backend,
 
 API Gateway מטפל בכל המשימות של קבלת ועיבוד קריאות API משלושה סוגי endpoints:
 
-![[deck6-slide35.png]]
-
 | סוג | למי | זמין ב־ |
 | --- | --- | --- |
 | **Edge-optimized** | **clients מפוזרים גלובלית**. API Gateway משתמש ב־**CloudFront distribution** משלו כדי לקצר את זמן ההלוך־חזור של בקשות ותשובות | **רק REST APIs** (לא HTTP ולא WebSocket) |
@@ -19,14 +17,10 @@ API Gateway מטפל בכל המשימות של קבלת ועיבוד קריאו
 
 ## 34.2 Client-side SDKs
 
-![[deck6-slide36.png]]
-
 בדרך כלל כותבים קריאות API כ**בקשות HTTPS** ל־endpoint של API Gateway. לחלופין, אפשר **לייצא SDK** ל־API שהגדרתם, ולהשתמש בו בקוד ה־client.
 
 - API Gateway מייצר SDKs מותאמים ל**מובייל** (Android, ‏iOS ב־Swift וב־Objective-C), ל־**web** (JavaScript), וגם ל־Ruby ול־Java.
 - מייצרים ומורידים את ה־SDK מה־Console או דרך ה־APIs של API Gateway. **client SDKs נוצרים רק ל־REST APIs.**
-
-![[deck6-slide37.png]]
 
 בדוגמה, ה־client הוא אתר שמשתמש ב־JavaScript. עם ה־SDK שנוצר, שולחים **payload חתום ומאובטח** ל־endpoint של API Gateway. AWS פותחת את ה־payload ומעבירה לשירות את מה שהוא צריך, מחכה לתשובה, אורזת אותה ושולחת payload מאובטח בחזרה ל־SDK, שממיר אותו לתשובה ש־JavaScript יכול לעבוד איתה.
 
@@ -56,8 +50,6 @@ API Gateway יכול:
 
 ## 34.4 זרימת אינטגרציה
 
-![[deck6-slide40.png]]
-
 לבקשה ולתשובה יש ארבעה שלבים:
 
 1. **Method request:** מידול (modeling), אימות (validation) והמרה (transformation) של הבקשה מה־client.
@@ -67,27 +59,48 @@ API Gateway יכול:
 
 ## 34.5 Lambda: non-proxy מול proxy
 
-![[deck6-slide41.png]]
-
 API Gateway **עוטף** את בקשות ה־client במטא־דאטה ש־Lambda צריכה, ומעביר את הבקשה העטופה לפונקציה. **התשובה** מטופלת אחרת, לפי סוג האינטגרציה:
 
 | | **Non-proxy (custom)** | **Proxy** |
 | --- | --- | --- |
 | **התשובה** | API Gateway **עוטף** את התשובה | התשובה **עוברת כמו שהיא** (passed through) |
 
-![[deck6-slide42.png]]
-
 > [!דוגמה] לדוגמה: non-proxy: תשובה רגילה
 > ה־Lambda מחזירה `{ "message": "Hello from Lambda!" }`. API Gateway **עוטף** את התשובה כדי שתהיה תשובה תקינה לדפדפן או ל־HTTP client: מוסיף `isBase64Encoded`, ‏`headers` (‏content-type של JSON), ואת התשובה ב־`body`. אם הוא קיבל תשובה מהפונקציה בהצלחה, הוא מוסיף **`statusCode: 200`**.
-
-![[deck6-slide43.png]]
+>
+> ```json
+> // התשובה מה־Lambda
+> { "message": "Hello from Lambda!" }
+>
+> // התשובה מ־API Gateway
+> {
+>     "isBase64Encoded": false,
+>     "statusCode": 200,
+>     "body": "{ \"message\": \"Hello from Lambda!\" }",
+>     "headers": {
+>         "content-type": "application/json"
+>     }
+> }
+> ```
 
 > [!דוגמה] לדוגמה: proxy: תשובת שגיאה מותאמת
 > לפעמים, גם כשהקריאה הצליחה, רוצים להחזיר ל־client **מידע על שגיאה** ולא 200 OK. כאן ה־Lambda מחזירה **403** עם ההודעה שיש בעיית הרשאות. הקריאה ל־API עצמה הצליחה, אז API Gateway **היה מתייחס אליה כ־200 OK**. אבל מה שחשוב ל־client הוא שיש **בעיית הרשאות**. ב־proxy integration, ה־Lambda מחזירה בעצמה **תשובה מותאמת** עם `statusCode: 403`, ‏`headers`, ‏`cookies` ו־`body`.
+>
+> ```json
+> // ההודעה
+> { "message": "You are not allowed to see this content" }
+>
+> // התשובה המותאמת שה־Lambda מחזירה
+> {
+>     "cookies": ["cookie1", "cookie2"],
+>     "isBase64Encoded": true,
+>     "statusCode": 403,
+>     "headers": { "headername": "headervalue", ... },
+>     "body": "You are not allowed to see this content"
+> }
+> ```
 
 ## 34.6 שינוי בקשות ותשובות ב־non-proxy
-
-![[deck6-slide44.png]]
 
 ב־non-proxy integration, API Gateway יכול **לשנות או להעשיר** את הבקשה או התשובה, ולא רק לעטוף אותן.
 
@@ -95,7 +108,28 @@ API Gateway **עוטף** את בקשות ה־client במטא־דאטה ש־Lambd
 > תבנית של API Gateway, שנכתבת ב־**VTL** (Apache Velocity Template Language), ש**ממירה בקשות** (ותשובות). למשל, למחוק, להוסיף או לערוך פרמטרים.
 
 > [!דוגמה] לדוגמה: המרת בקשה עם VTL
-> ![[deck6-slide45.png]]
+> ```json
+> // לפני
+> {
+>     "firstname": "John",
+>     "lastname": "Stiles",
+>     "phone": "555-555-5555",
+>     "city": "Miami",
+>     "state": "Florida",
+>     "favoritePizza": "pineapple"
+> }
+>
+> // אחרי
+> {
+>     "name": "John Stiles",
+>     "phone": "555-555-5555",
+>     "address": {
+>         "city": "Miami",
+>         "state": "Florida"
+>     },
+>     "favoritePizza": "Hawaiian"
+> }
+> ```
 >
 > **לפני:** `firstname` ו־`lastname` בנפרד, `city` ו־`state` בשורש, ו־`favoritePizza: "pineapple"`.
 > **אחרי:** `name` אחד ("John Stiles"), `address` עם `city` ו־`state` בפנים, ו־`favoritePizza: "Hawaiian"`.
@@ -119,7 +153,19 @@ API Gateway **עוטף** את בקשות ה־client במטא־דאטה ש־Lambd
 > ```
 
 > [!דוגמה] לדוגמה: המרת תשובה
-> ![[deck6-slide47.png]]
+> ```json
+> // לפני
+> { "message": "Hello from Lambda" }
+>
+> // אחרי
+> {
+>     "cookies": [...],
+>     "isBase64Encoded": false,
+>     "statusCode": 200,
+>     "headers": [...],
+>     "body": "Hello from Lambda"
+> }
+> ```
 >
 > ה־Lambda מחזירה JSON פשוט, `"message": "Hello from Lambda"`, וה־mapping template ממיר אותו לתשובה שדפדפן יכול להשתמש בה (עם `statusCode`, ‏`headers` ו־`body`).
 
@@ -128,15 +174,11 @@ API Gateway **עוטף** את בקשות ה־client במטא־דאטה ש־Lambd
 > [!הגדרה] First-class integration
 > מחברת **route של HTTP API** ישירות ל־**API של שירות AWS**, בדומה לאינטגרציה של API Gateway עם Lambda. כשבקשה מגיעה ל־API Gateway, **הוא מפעיל בשבילכם** את ה־API של השירות.
 
-![[deck6-slide48.png]]
-
 > [!חשוב] לכל שירות mapping אחר
 > - לכל שירות יש **פרמטרים חובה שונים**.
 > - API Gateway צריך **למפות** את הפרמטרים מה־BODY, ה־QUERYSTRING או ה־HEADER של הבקשה לאובייקט שהשירות צריך. **אתם מספקים** את ה־mapping.
 
-בתרשים: אתר פונה ל־API Gateway, שמפעיל ישירות `SQS-SendMessage` (‏Amazon SQS) או `StepFunctions-StartExecution` (‏AWS Step Functions).
-
-![[deck6-slide49.png]]
+לדוגמה: אתר פונה ל־API Gateway, שמפעיל ישירות `SQS-SendMessage` (‏Amazon SQS) או `StepFunctions-StartExecution` (‏AWS Step Functions).
 
 ```bash
 aws apigatewayv2 create-integration \
@@ -152,11 +194,7 @@ aws apigatewayv2 create-integration \
 
 ## 34.8 המרת בקשות ותשובות
 
-![[deck6-slide51.png]]
-
 API Gateway יושב בין ה־client ל־endpoint, ויכול **להמיר את הבקשה** בדרך ל־endpoint, ו**להמיר את התשובה** בדרך חזרה ל־client.
-
-![[deck6-slide52.png]]
 
 > [!דוגמה] לדוגמה: HTTP_PROXY עם header חדש
 > ```bash

@@ -7,8 +7,6 @@ description: מודל push (סינכרוני ואסינכרוני) מול pull (
 
 ## 39.1 Push מול pull
 
-![[deck7-slide29.png]]
-
 כל event source מפעיל פונקציית Lambda באחד משני מודלים:
 
 > [!הגדרה] Push model
@@ -21,8 +19,6 @@ description: מודל push (סינכרוני ואסינכרוני) מול pull (
 
 ## 39.2 Push סינכרוני
 
-![[deck7-slide30.png]]
-
 בהפעלה **סינכרונית**, השירות **מחכה לתשובה** מהפונקציה. למשל, כש־**API Gateway** הוא ה־event source: client ששולח בקשה ל־API מצפה לתשובה **מיד**. סוג ההפעלה ב־API הוא **`RequestResponse`**.
 
 > [!מלכודת] אין retry מובנה
@@ -31,8 +27,6 @@ description: מודל push (סינכרוני ואסינכרוני) מול pull (
 דוגמאות ל־event sources סינכרוניים: Elastic Load Balancing, ‏Amazon Cognito, ‏Amazon Lex, ‏Amazon Alexa, ‏**Amazon API Gateway**, ‏AWS CloudFormation, ‏Amazon CloudFront, ‏Amazon Kinesis Data Firehose.
 
 ## 39.3 Push אסינכרוני
-
-![[deck7-slide31.png]]
 
 בהפעלה **אסינכרונית**, Lambda **מכניס את האירוע לתור** לפני שהוא מעביר אותו לפונקציה. השירות שהפעיל מקבל **תשובת הצלחה ברגע שהאירוע נכנס לתור**, ולא יודע מה קורה אחר כך: הוא "**שולח ושוכח**" (sends it then forgets it). סוג ההפעלה ב־API הוא **`Event`**.
 
@@ -49,8 +43,6 @@ description: מודל push (סינכרוני ואסינכרוני) מול pull (
 > [!הגדרה] Event source mapping
 > מיפוי בין event source לפונקציה: Lambda **קורא פריטים** מה־event source **ומפעיל את הפונקציה**. כאן **שירות Lambda עצמו** שולף את הנתונים מה־stream או מהתור (פעולת `CreateEventSourceMapping`).
 
-![[deck7-slide33.png]]
-
 | | **Stream** | **תור (queue)** |
 | --- | --- | --- |
 | **מקורות** | **DynamoDB Streams**, ‏**Kinesis Data Streams** | **Amazon SQS** |
@@ -65,8 +57,6 @@ description: מודל push (סינכרוני ואסינכרוני) מול pull (
 
 **סינכרונית:**
 
-![[deck7-slide35.png]]
-
 ```bash
 aws lambda invoke \
     --function-name my-function \
@@ -77,8 +67,6 @@ aws lambda invoke \
 התשובה: `{"ExecutedVersion": "$LATEST", "StatusCode": 200}`.
 
 **אסינכרונית** (שימו לב ל־`--invocation-type Event`):
-
-![[deck7-slide36.png]]
 
 ```bash
 aws lambda invoke \

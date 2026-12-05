@@ -12,8 +12,6 @@ description: DynamoDB Streams (stream records ו-shards), global tables (replica
 > [!הגדרה] DynamoDB Streams
 > יכולת **אופציונלית** שלוכדת **רצף מסודר לפי זמן** של שינויים ברמת הפריט בטבלת DynamoDB (הרצף נקרא **stream**), ושומרת את המידע הזה **עד 24 שעות**.
 
-![[deck5-slide36.png]]
-
 אפליקציות יכולות לראות את הפריטים **כמו שהיו לפני ואחרי** השינוי, **כמעט בזמן אמת**.
 
 > [!הגדרה] Stream record
@@ -25,7 +23,7 @@ description: DynamoDB Streams (stream records ו-shards), global tables (replica
 > קבוצה של stream records: **מכל** לכמה stream records, עם המידע שצריך כדי לגשת אליהם ולעבור עליהם. ה־records ב־shard **נמחקים אוטומטית אחרי 24 שעות**.
 
 > [!דוגמה] לדוגמה: ההעדפה של ג'יין
-> בתרשים: `UpdateItem` משנה את `FavoriteExercise` של ג'יין מ־Walking ל־Cycling. העדכון נכתב **באופן אסינכרוני** ל־stream, ונוצר record עם שני המצבים: `Walking` לפני, `Cycling` אחרי.
+> `UpdateItem` משנה את `FavoriteExercise` של ג'יין מ־Walking ל־Cycling. העדכון נכתב **באופן אסינכרוני** ל־stream, ונוצר record עם שני המצבים: `Walking` לפני, `Cycling` אחרי.
 
 שירותי AWS אחרים, כמו **AWS Lambda**, יכולים לצרוך streams. מקרי שימוש טובים: **לשלוח התראות** כשמשהו נוסף לטבלה, או **לבצע פעולה אוטומטית** כשערך מגיע לסף מסוים.
 
@@ -35,8 +33,6 @@ DynamoDB מפזר אוטומטית את הנתונים והתעבורה של ה�
 
 > [!הגדרה] Global tables
 > פתרון **מנוהל לגמרי** לפריסת מסד נתונים **multi-Region** ו־**multi-active**, שמסנכרן טבלאות DynamoDB **בין Regions**, **בלי** לבנות ולתחזק פתרון שכפול משלכם.
-
-![[deck5-slide37.png]]
 
 כשיוצרים global table, **מציינים את ה־Regions** שבהם הטבלה תהיה זמינה. DynamoDB עושה את כל העבודה כדי ליצור **טבלאות זהות** ב־Regions האלה, ולהעביר אליהן את כל השינויים בנתונים.
 
@@ -50,8 +46,6 @@ DynamoDB מפזר אוטומטית את הנתונים והתעבורה של ה�
 > [!הגדרה] Replica table
 > טבלת DynamoDB אחת שמתפקדת **כחלק מ־global table**. global table הוא אוסף של replicas.
 
-![[deck5-slide39.png]]
-
 - כל replica שומרת **את אותו סט של פריטים**, עם **אותו שם טבלה** ואותה **סכמת primary key**.
 - לכל global table יכולה להיות **replica אחת בלבד לכל Region**.
 - global tables משתמשים ב־**DynamoDB Streams** כדי להעביר שינויים: (1) שינוי ב־replica אחת (2) נרשם ב־stream (3) ומועבר לכל ה־replicas האחרות. פריט חדש מגיע בדרך כלל לכל ה־replicas **תוך שניות**.
@@ -60,8 +54,6 @@ DynamoDB מפזר אוטומטית את הנתונים והתעבורה של ה�
 > DynamoDB **לא תומך בשכפול חלקי** של רק חלק מהפריטים. כל replica מכילה את **כל** הפריטים.
 
 ## 29.4 עדכונים מקבילים
-
-![[deck5-slide40.png]]
 
 > [!הגדרה] Last writer wins
 > מנגנון יישוב ההתנגשויות של global tables: כשאפליקציות מעדכנות **אותו פריט בכמה Regions בערך באותו זמן**, **העדכון האחרון גובר**.
@@ -72,8 +64,6 @@ DynamoDB עושה **מאמץ מיטבי** (best effort) לזהות את הכות
 > ב־Replica 1 נכתב `Color = "Red"` ב־11:21:03, וב־Replica 2 נכתב `Color = "Green"` ב־11:21:04. אחרי ההתכנסות, בכל ה־replicas הערך הוא **`Green`**, כי הוא נכתב אחרון.
 
 ## 29.5 גיבוי ושחזור
-
-![[deck5-slide43.png]]
 
 אפשר לגבות ולשחזר מה־**Console**, מה־**CLI** או מה־**API** של DynamoDB.
 

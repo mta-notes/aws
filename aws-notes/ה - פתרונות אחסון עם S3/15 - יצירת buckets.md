@@ -7,8 +7,6 @@ description: הכללים לשמות של buckets, בחירת Region ל-bucket, 
 
 ## 15.1 שמות של buckets
 
-![[deck3-slide12.png]]
-
 כשיוצרים S3 bucket נותנים לו שם, ויש כללים:
 
 > [!חשוב] שם ייחודי גלובלית
@@ -25,8 +23,6 @@ description: הכללים לשמות של buckets, בחירת Region ל-bucket, 
 
 ## 15.2 בחירת Region ל־bucket
 
-![[deck3-slide13.png]]
-
 כשיוצרים bucket **חייבים לציין Region**. בבחירה שוקלים את מה שיכול להשפיע על הנתונים ב־bucket ([[ג - התשתית הגלובלית של AWS/09 - Regions ו-Availability Zones#9.3 איך בוחרים Region|כמו שראינו בפרק 9.3]]):
 
 - **Latency**
@@ -41,8 +37,6 @@ description: הכללים לשמות של buckets, בחירת Region ל-bucket, 
 ## 15.3 גישה ל־bucket עם URL
 
 ניגשים ל־bucket דרך ה־**S3 console** או באופן תכנותי. לאובייקטים ניגשים עם **virtual-host-style URL**.
-
-![[deck3-slide14.png]]
 
 > [!הגדרה] Virtual-host-style URL
 > URL שבו **שם ה־bucket הוא חלק משם הדומיין**.
@@ -66,8 +60,6 @@ http://DOC-EXAMPLE-BUCKET.s3-website-eu-west-1.amazonaws.com
 
 > [!הגדרה] Prefix
 > **מחרוזת משותפת** שבה מתחילים השמות של כמה אובייקטים. S3 משתמש ב־prefixes כדי **ליצור רושם של מבנה תיקיות**.
-
-![[deck3-slide15.png]]
 
 ב־S3 המשאבים העיקריים הם **buckets ואובייקטים**, והאובייקטים נמצאים ב־buckets. כדי לארגן אותם בצורה פשוטה, S3 תומך במושג של **תיקייה** (folder) לקיבוץ אובייקטים, אבל זה בעצם prefix משותף:
 

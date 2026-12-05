@@ -12,8 +12,6 @@ description: עוזר הקוד מבוסס ה-AI של AWS, איך הוא תומך
 > [!הגדרה] Amazon Q Developer
 > **עוזר קוד מבוסס בינה מלאכותית יוצרת** (generative AI-powered coding assistant) למפתחים ולאנשי IT. הוא מייצר קוד ועוזר להבין, לבנות, להרחיב ולתפעל אפליקציות AWS.
 
-![[deck2-slide36.png]]
-
 מה חשוב לדעת עליו:
 
 - גם מי שאין לו **ניסיון רב** יכול להשתמש בו.
@@ -35,8 +33,6 @@ description: עוזר הקוד מבוסס ה-AI של AWS, איך הוא תומך
 
 Amazon Q תומך במפתחים בכל השלבים של **מחזור חיי פיתוח התוכנה** (Software Development Lifecycle, SDLC):
 
-![[deck2-slide37.png]]
-
 | שלב | איך Amazon Q עוזר |
 | --- | --- |
 | **Plan** | ב־**Console**: שואלים שאלות, מקבלים שיטות עבודה מומלצות והמלצות, עושים אופטימיזציה ל־EC2 instances ולומדים על ה־Well-Architected Framework. ב־**IDE**: עוזר להבין את בסיס הקוד ולהיכנס מהר לפרויקט. מסביר קוד בשיחה |
@@ -51,23 +47,39 @@ Amazon Q תומך במפתחים בכל השלבים של **מחזור חיי פ
 
 **1–2. שולחים prompt.** בוחרים את האייקון של Amazon Q, ושולחים prompt שמתחיל ב־`/dev`:
 
-![[deck2-slide39.png]]
+```text
+/dev Create a RESTful API endpoint to expose the functionality through a web service
+```
 
 **3–4. מקבלים תוכנית.** Amazon Q **מנתח את כל הפרויקט** (זה יכול לקחת כמה דקות, לפי גודל הפרויקט) ומציג תוכנית צעד אחר צעד של השינויים בקוד. עוברים עליה, ובסוף בוחרים **Generate code**. זה עוד לא הצעד האחרון: תהיה הזדמנות לבדוק את השינויים לפני שהם נכנסים לקוד.
 
-![[deck2-slide40.png]]
-
 **5. בודקים את השינויים.** Amazon Q מציע שינויים: עורך קבצים קיימים או יוצר חדשים. הקוד מוצג כעץ, וקבצים שהשתנו או נוספו מופיעים בסוף הנתיב של התיקייה שלהם. ב־**diff view** קוד שנמחק מסומן **באדום** וקוד שנוסף **בירוק**. קובץ חדש (כמו `GreetingResource.java`) מושווה לקובץ ריק, ולכן כל הקוד שלו מוצג כתוספת.
 
-![[deck2-slide41.png]]
+```java
+import javax.ws.rs.GET;
+import javax.ws.rs.Path;
+import javax.ws.rs.Produces;
+import javax.ws.rs.core.Application;
+import javax.ws.rs.core.Context;
+import javax.ws.rs.core.MediaType;
+import javax.servlet.http.HttpServletRequest;
+
+@ApplicationPath("/api")
+public class GreetingResource extends Application {
+
+    @GET
+    @Path("/greeting")
+    @Produces(MediaType.TEXT_PLAIN)
+    public String getGreeting(@Context HttpServletRequest request) {
+        // Inject the Greeting instance and call getText()
+        return "Hello World!";
+    }
+}
+```
 
 **6. מכניסים את הקוד.** בוחרים **Insert code**. אם ההצעה לא טובה, אפשר לבקש ממנו **לייצר מחדש**. אחרי העדכון סוגרים את הסשן.
 
-![[deck2-slide42.png]]
-
 **7. מריצים בדיקה.** מריצים validation כדי לוודא שהשינויים **לא שברו את ה־build**. בסוף התקנה נקייה הטרמינל מציג **BUILD SUCCESS**, והקוד מוכן ל־commit ולפריסה לסביבת בדיקות.
-
-![[deck2-slide43.png]]
 
 ובקיצור, זה התהליך: prompt עם `/dev` → תוכנית → Generate code → בדיקת ה־diff → Insert code → בדיקת build.
 

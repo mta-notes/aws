@@ -7,8 +7,6 @@ description: מדדי ברירת המחדל ו-access logs ב-CloudWatch, כלי
 
 ## 36.1 מדדים ולוגים
 
-![[deck6-slide75.png]]
-
 ב־REST APIs, ‏API Gateway שולח ל־**Amazon CloudWatch** מדדים ולוגים כברירת מחדל:
 
 | מדד | מה הוא מודד |
@@ -21,8 +19,6 @@ description: מדדי ברירת המחדל ו-access logs ב-CloudWatch, כלי
 ב־CloudWatch יש גם **מדדים מפורטים**, **לוגים של שגיאות** ו־**access logs**.
 
 ## 36.2 יצירת access logs
-
-![[deck6-slide76.png]]
 
 1. **יוצרים log group:**
 
@@ -43,8 +39,6 @@ description: מדדי ברירת המחדל ו-access logs ב-CloudWatch, כלי
 
 ## 36.3 כלי ניטור נוספים
 
-![[deck6-slide77.png]]
-
 | כלי | מה הוא עושה |
 | --- | --- |
 | **AWS X-Ray** | **עוקב ומנתח בקשות** מקצה לקצה |
@@ -52,8 +46,6 @@ description: מדדי ברירת המחדל ו-access logs ב-CloudWatch, כלי
 | **AWS CloudTrail** | **שומר תיעוד של פעולות** שמשתמש, תפקיד או שירות AWS ביצעו ב־API Gateway |
 
 ## 36.4 Caching
-
-![[deck6-slide79.png]]
 
 ל־API Gateway יש **cache**. בקשות מ־clients (מובייל, אתרים, שירותים) עוברות דרכו, ואם התשובה ב־cache, היא חוזרת משם ולא מה־backend.
 
@@ -65,8 +57,6 @@ description: מדדי ברירת המחדל ו-access logs ב-CloudWatch, כלי
 ## 36.5 דחיסת payload
 
 **דחיסה** מקטינה את כמות הנתונים שנשלחת מ־API Gateway ל־clients, וזה יכול **להוריד עלויות** ו**לשפר ביצועים**.
-
-![[deck6-slide80.png]]
 
 איך עובדים עם זה:
 
@@ -83,8 +73,6 @@ aws apigateway update-rest-api \
 ```
 
 ערך של **0** ב־`minimumCompressionSize` אומר **לדחוס את כל ה־payloads**.
-
-![[deck6-slide81.png]]
 
 בדוגמה, payload לא דחוס (`{"type": "dog", "price": 249.99}`) הופך אחרי דחיסה ב־gzip לרצף בינארי קצר.
 

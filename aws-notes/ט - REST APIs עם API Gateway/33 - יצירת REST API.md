@@ -7,8 +7,6 @@ description: איך יוצרים REST או HTTP API, מבנה ה-URI, דוגמה
 
 ## 33.1 איך יוצרים API
 
-![[deck6-slide24.png]]
-
 יוצרים API ב־API Gateway דרך:
 
 - ה־**AWS CLI**.
@@ -29,8 +27,6 @@ https://{restapi_id}.execute-api.{region}.amazonaws.com/{stage_name}/
 
 ## 33.2 דוגמה: HTTP API שמחובר ל־Lambda
 
-![[deck6-slide25.png]]
-
 **עם ה־AWS CLI:**
 
 ```bash
@@ -49,8 +45,6 @@ aws apigatewayv2 create-api \
 > 4. נותנים שם ל־API.
 > 5. בוחרים Review and Create, ואז Create.
 
-![[deck6-slide26.png]]
-
 התוצאה בשתי הדרכים:
 
 - **HTTP API** שמשולב עם פונקציית Lambda דרך **route ברירת מחדל שתופס הכל** (catch-all).
@@ -63,8 +57,6 @@ aws apigatewayv2 create-api \
 
 סביר שה־API שלכם **עושה יותר מדבר אחד**, אז endpoint ברירת מחדל אחד לא ייתן לכם את כל מה שצריך.
 
-![[deck6-slide28.png]]
-
 > [!דוגמה] לדוגמה: אתר דינמי של מוצרים
 > התוכן הסטטי (`index.html`, ‏CSS, ‏JavaScript) יושב ב־S3 bucket, והאתר פונה לנתיבים שונים ב־API Gateway כדי לבצע פעולות שונות:
 >
@@ -75,6 +67,18 @@ aws apigatewayv2 create-api \
 > | `PUT /products/34` (עם body) | **מחליף** מוצר מסוים | `updateFn` |
 >
 > שתי הפונקציות עובדות מול **DynamoDB**.
+>
+> ```bash
+> # To get all products
+> [GET] https://api-id.execute-api.us-east-2.amazonaws.com/products
+>
+> # To get a specific product by ID (34)
+> [GET] https://api-id.execute-api.us-east-2.amazonaws.com/products/34
+>
+> # To update (replace) a specific product by ID (34)
+> [PUT] https://api-id.execute-api.us-east-2.amazonaws.com/products/34
+> BODY #some keys and values
+> ```
 
 יוצרים את ה־routes עם ה־CLI:
 
@@ -105,8 +109,6 @@ aws apigatewayv2 create-route \
 
 ## 33.4 ה־greedy path variable ‏`{proxy+}`
 
-![[deck6-slide31.png]]
-
 ```bash
 aws apigatewayv2 create-route \
     --api-id 03z50l670a \
@@ -120,8 +122,6 @@ aws apigatewayv2 create-route \
 למשל, `GET /products/34/stuff/more/evenmore/stuff` יגיע ל־`readFn`.
 
 ## 33.5 ייבוא API
-
-![[deck6-slide32.png]]
 
 > [!הגדרה] OpenAPI Specification
 > **תקן פורמלי** לתיאור HTTP APIs. בעזרתו אנשים מבינים איך API עובד ואיך כמה APIs עובדים יחד, מייצרים קוד client, יוצרים בדיקות, מחילים סטנדרטים של עיצוב, ועוד.

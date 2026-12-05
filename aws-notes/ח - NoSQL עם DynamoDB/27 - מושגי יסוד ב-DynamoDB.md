@@ -7,8 +7,6 @@ description: הרכיבים של DynamoDB (טבלה, פריט, attribute ו-prim
 
 ## 27.1 הרכיבים הבסיסיים
 
-![[deck5-slide16.png]]
-
 > [!הגדרה] Table (טבלה)
 > DynamoDB שומר נתונים **בטבלאות**. טבלה מכילה **פריטים** עם **attributes**.
 
@@ -25,9 +23,22 @@ description: הרכיבים של DynamoDB (טבלה, פריט, attribute ו-prim
 
 ה־primary key מורכב מ־**partition key** (חובה) ומ־**sort key** (אופציונלי).
 
-## 27.2 שני סוגי primary key
+לדוגמה, שתי טבלאות של נתוני חיישנים. `SensorLocation`:
 
-![[deck5-slide17.png]]
+| SensorId (partition key) | Latitude | Longitude |
+| --- | --- | --- |
+| SensorA | 40.712784 | -74.005941 |
+| SensorB | 35.689488 | 139.691706 |
+
+`SensorReadings`:
+
+| SensorId (partition key) | Time (sort key) | Value |
+| --- | --- | --- |
+| SensorA | 2021-01-03T10:15:30 | 30 |
+| SensorA | 2021-01-04T10:19:30 | 35 |
+| SensorB | 2021-03-04T11:21:20 | 28 |
+
+## 27.2 שני סוגי primary key
 
 > [!הגדרה] Simple primary key
 > מורכב מ**attribute אחד**, שנקרא **partition key**. DynamoDB בונה **אינדקס לא ממוין** על ה־attribute הזה. כל פריט מזוהה באופן ייחודי לפי **ערך ה־partition key** שלו.
@@ -48,8 +59,6 @@ description: הרכיבים של DynamoDB (טבלה, פריט, attribute ו-prim
 
 ## 27.3 פריטים וסוגי attributes
 
-![[deck5-slide20.png]]
-
 > [!חשוב] בלי סכמה מוגדרת מראש
 > בניגוד למסד רלציוני, DynamoDB **לא מוגבל בסכמה מוגדרת מראש**. לפריט יכול להיות **כל מספר של attributes**, עם סוגי ערכים שונים. פריטים שונים **באותה טבלה** יכולים להיות עם **מספר שונה של attributes**.
 
@@ -61,7 +70,29 @@ description: הרכיבים של DynamoDB (טבלה, פריט, attribute ו-prim
 | **Set** (כמה ערכים) | String set, ‏Number set, ‏Binary set |
 | **Document** | **List** ו־**Map** |
 
-בתרשים יש שני סוגי פריטים: **key-value item** (שורה עם attributes כמו `Title` כ־String, ‏`Price` כ־Number ו־`InCirculation` כ־Boolean), ו־**document item** ב־JSON, עם **Map** (‏`next_anniversary` שמכיל year, ‏month ו־day) ו־**List** (‏`children`).
+בדוגמה יש שני סוגי פריטים: **key-value item** (שורה עם attributes כמו `Title` כ־String, ‏`Price` כ־Number ו־`InCirculation` כ־Boolean), ו־**document item** ב־JSON, עם **Map** (‏`next_anniversary` שמכיל year, ‏month ו־day) ו־**List** (‏`children`).
+
+**Key-value item:**
+
+| ItemNumber | Title | LeadActor | Price | InCirculation |
+| --- | --- | --- | --- | --- |
+| 12 | My Favorite Video | Mateo Jackson | 5.00 | true |
+
+**Document item:**
+
+```json
+{
+    "person_id": 123,
+    "last_name": "Doe",
+    "first_name": "John",
+    "next_anniversary": {
+        "year": 2021,
+        "month": 5,
+        "day": 30
+    },
+    "children": ["Paulo", "Richard", "Jane", "Mary"]
+}
+```
 
 **הגודל של פריט** הוא סכום האורכים של **השמות והערכים** של ה־attributes שלו. פריט יכול להיות **עד 400 KB**.
 

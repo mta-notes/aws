@@ -10,8 +10,6 @@ description: מה זה AWS SDK, איך בקשה עוברת מהאפליקציה 
 > [!הגדרה] AWS SDK
 > חבילות (software development kits) שמאפשרות **לקרוא לשירותי AWS מתוך הקוד** של האפליקציה, במגוון שפות תכנות ופלטפורמות.
 
-![[deck2-slide21.png]]
-
 יש שלוש משפחות:
 
 - **AWS SDK** לשפות כלליות: C++‎, Go, Java, JavaScript (בדפדפן וב־Node.js), ‎.NET ו־Xamarin, PHP, ‏**Python (Boto3)** ו־Ruby.
@@ -22,8 +20,6 @@ description: מה זה AWS SDK, איך בקשה עוברת מהאפליקציה 
 > האפליקציה צריכה להעלות את קבצי המוזיקה של המשתמשים ל־S3 bucket. היא משתמשת ב־AWS SDK כדי להעלות את הקבצים **מתוך הקוד**.
 
 ## 12.2 איך בקשה עוברת דרך ה־SDK
-
-![[deck2-slide22.png]]
 
 עם ה־SDK, האפליקציה שולחת קריאות API לשירותי AWS ומקבלת מהם תשובות. בחמישה שלבים:
 
@@ -41,8 +37,6 @@ description: מה זה AWS SDK, איך בקשה עוברת מהאפליקציה 
 ## 12.3 Service client API
 
 ה־SDKs נותנים **שתי רמות** של API לקריאה לשירותים: service client API ו־resource API. נתחיל ברמה הנמוכה.
-
-![[deck2-slide23.png]]
 
 > [!הגדרה] Service client API
 > סט של **מחלקות client**, שכל אחת מהן היא **מיפוי ישיר** של ה־API של שירות. יש בה **מתודה אחת לכל פעולה** של השירות, ואובייקטים שמייצגים את פרמטרי הבקשה ואת נתוני התשובה.
@@ -64,8 +58,6 @@ def listClient():
 שימו לב: `list_objects_v2` היא **פעולה** של S3, והתשובה היא **dict** שצריך לפרק לבד (`response['Contents']`).
 
 ## 12.4 Resource API
-
-![[deck2-slide24.png]]
 
 > [!הגדרה] Resource API
 > API ברמה גבוהה יותר, שקיים בחלק מה־SDKs (למשל Boto3). במקום client אחד שחושף את כל ה־API של השירות, יש **מחלקה לכל משאב רעיוני** (conceptual resource) שעובדים איתו.
@@ -100,8 +92,6 @@ def listResource():
 
 השירותים יושבים פיזית ב־[[ג - התשתית הגלובלית של AWS/09 - Regions ו-Availability Zones#9.2 AWS Regions|Region]] מסוים, ולכן בקוד צריך לציין עם איזה Region עובדים. איך עושים את זה **תלוי ב־SDK**.
 
-![[deck2-slide25.png]]
-
 - **מציינים Region כשיוצרים את ה־client.** ב־Boto3:
 
   ```python
@@ -123,7 +113,15 @@ def listResource():
 
 כשקוראים לשירות AWS, התשובה כוללת **קוד סטטוס HTTP**. בקשה שהצליחה מחזירה **200**. בקשה שנכשלה מחזירה **תשובת שגיאה**.
 
-![[deck2-slide26.png]]
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<Error>
+    <Code>NoSuchKey</Code>
+    <Message>The resource you requested does not exist</Message>
+    <Resource>/DOC-EXAMPLE-BUCKET/myfoto.jpg</Resource>
+    <RequestId>4442587FB7D0A2F9</RequestId>
+</Error>
+```
 
 מה יש בתשובת שגיאה:
 
@@ -146,8 +144,6 @@ def listResource():
 כל AWS SDK מממש **ניסיונות חוזרים אוטומטיים**, ואפשר להגדיר את המספר המקסימלי של ניסיונות. בנוסף לניסיונות פשוטים, כל SDK מממש **exponential backoff** לניסיונות חוזרים אחרי חיבור שנכשל.
 
 ## 12.7 Exceptions בכל SDK
-
-![[deck2-slide28.png]]
 
 כל SDK מדווח על שגיאות בדרך משלו:
 

@@ -10,8 +10,6 @@ description: יכולות האבטחה של user pools, זרימת האימות,
 > [!הגדרה] User pool
 > **ספרייה של משתמשים** ב־Amazon Cognito, שנותנת להם **התחברות** ([[ז - אפליקציות מאובטחות עם Cognito/24 - Amazon Cognito ומושגי בקרת גישה#24.4 User pools מול identity pools|ראינו בפרק 24.4]]).
 
-![[deck4b-slide11.png]]
-
 מה user pool נותן:
 
 - **שירותי הרשמה והתחברות** (sign-up, sign-in).
@@ -36,8 +34,6 @@ description: יכולות האבטחה של user pools, זרימת האימות,
 > [!חשוב] שלושה JWTs
 > כשמתחברים דרך user pool, **לא משנה איפה הזהות נמצאת** (ב־pool עצמו, או אצל IdP חיצוני מאוחד), Cognito נותן **שלושה JWTs** (JSON Web Tokens).
 
-![[deck4b-slide13.png]]
-
 | Token | מה הוא עושה | אבטחה |
 | --- | --- | --- |
 | **Identity token** (ID token) | **מאשר קריאות API**. מכיל **claims על הזהות** של המשתמש (למשל שם ומייל) | **חתום** (signed) |
@@ -47,8 +43,6 @@ description: יכולות האבטחה של user pools, זרימת האימות,
 התפקיד של המפתח הוא לקחת את ה־**ID token** וה־**access token**, ולהעביר אותם הלאה כדי **לאשר גישה** למשאבי האפליקציה.
 
 ## 25.4 דוגמה: user pool עם API Gateway
-
-![[deck4b-slide14.png]]
 
 > [!דוגמה] לדוגמה: אפליקציית מובייל → API Gateway → Lambda → DynamoDB
 > 1. האפליקציה **מתאמתת** מול ה־user pool של Cognito.
@@ -62,8 +56,6 @@ description: יכולות האבטחה של user pools, זרימת האימות,
 
 > [!הגדרה] Identity pool
 > רכיב של Cognito (נקרא גם **federated identities**) שנותן למשתמשים **פרטי גישה זמניים** כדי לגשת לשירותי AWS.
-
-![[deck4b-slide16.png]]
 
 המשתמש יכול להתחבר עם פרטי גישה של הרבה סוגי IdPs: **Amazon Cognito user pools**, ‏**Facebook**, ‏**Google**, ‏**Amazon**, ‏**SAML**, ‏**OIDC**, וגם **זהויות שאומתו על ידי המפתח** (developer-authenticated identities). הזרימה:
 

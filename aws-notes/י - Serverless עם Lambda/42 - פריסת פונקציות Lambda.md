@@ -10,8 +10,6 @@ description: deployment packages (.zip או container image) והמגבלות ש
 > [!הגדרה] Deployment package
 > החבילה שצריך ליצור כדי לפרוס פונקציה דרך ה־Lambda API, כלי שורת הפקודה או ה־SDKs. צריך אותה גם אם הפונקציה כתובה **בשפה מקומפלת**, או כדי **להוסיף תלויות**.
 
-![[deck7-slide59.png]]
-
 יש שני סוגים:
 
 | | **.zip archive** | **Container image** |
@@ -21,8 +19,6 @@ description: deployment packages (.zip או container image) והמגבלות ש
 | **היתרון** | | אפשר להשתמש בכלים, ב־workflows ובתלויות **המוכרים של containers** |
 
 ## 42.2 העלאת .zip
-
-![[deck7-slide60.png]]
 
 יש שלוש דרכים לתת ל־Lambda חבילת .zip:
 
@@ -40,8 +36,6 @@ description: deployment packages (.zip או container image) והמגבלות ש
 
 ## 42.3 פריסה כ־container image
 
-![[deck7-slide61.png]]
-
 1. **`docker push`:** מעלים את ה־image ל־**Amazon ECR**.
 2. **CreateFunction** (סטטוס **PENDING**): שירות Lambda **מושך** את ה־image מ־ECR, **מבצע לו אופטימיזציה**, ו**פורס** אותו ל־Lambda.
 3. **Invoke** (סטטוס **ACTIVE**): אחרי שהתהליך וההגדרות הסתיימו, הפונקציה **מוכנה להפעלה**.
@@ -50,8 +44,6 @@ description: deployment packages (.zip או container image) והמגבלות ש
 
 > [!הגדרה] Version
 > **עותק בלתי ניתן לשינוי** (immutable) של הקוד ושל ההגדרות של פונקציית Lambda.
-
-![[deck7-slide62.png]]
 
 - כשיוצרים פונקציה, יש **גרסה אחת בלבד**: **`$LATEST`**.
   `arn:aws:lambda:aws-region:acct-id:function:helloworld:$LATEST`
@@ -66,12 +58,8 @@ description: deployment packages (.zip או container image) והמגבלות ש
 > [!הגדרה] Alias
 > **מצביע שאפשר לשנות** (mutable) ל**גרסה מסוימת** של פונקציה. **לכל alias יש ARN משלו**.
 
-![[deck7-slide63.png]]
-
 משתמשים ב־alias ב־ARN כדי להפנות לגרסה שמשויכת אליו כרגע. כך קל **לקדם (promote) או להחזיר אחורה (roll back)** גרסאות **בלי לשנות קוד**, ולא צריך לדעת לאיזו גרסה מפנים. בדוגמה, ה־alias ‏`test` מצביע על **גרסה 2**:
 `arn:aws:lambda:aws-region:acct-id:function:helloworld:test`
-
-![[deck7-slide64.png]]
 
 > [!דוגמה] לדוגמה: S3 מפעיל את הפונקציה
 > S3 מפעיל את הפונקציה כשנוצרים אובייקטים חדשים ב־bucket. את המיפוי שומרים בהגדרות ה־**bucket notifications**, עם ה־ARN של הפונקציה.
@@ -87,8 +75,6 @@ description: deployment packages (.zip או container image) והמגבלות ש
 
 ## 42.6 Custom runtimes
 
-![[deck7-slide65.png]]
-
 - עם **custom runtimes** אפשר להשתמש **בשפות אחרות** ב־Lambda.
 - Lambda נותן **runtime interface** לקבלת אירועים ולשליחת תשובות.
 - קובץ ה־**`bootstrap`** הוא **נקודת הכניסה** של ה־runtime.
@@ -100,8 +86,6 @@ description: deployment packages (.zip או container image) והמגבלות ש
 
 > [!הגדרה] Layer
 > **ארכיון .zip** שמכיל ספריות, custom runtime או תלויות אחרות. עם layers משתמשים בספריות בפונקציה **בלי לכלול אותן ב־deployment package**.
-
-![[deck7-slide66.png]]
 
 היתרונות: **ניהול מרכזי** של קוד ונתונים משותפים, **חבילות קטנות יותר**, ופריסות **מהירות יותר**. גם נמנעים משגיאות שקורות כשמתקינים ואורזים תלויות עם הקוד.
 
@@ -119,8 +103,6 @@ description: deployment packages (.zip או container image) והמגבלות ש
 
 **יצירת פונקציה:**
 
-![[deck7-slide67.png]]
-
 ```bash
 aws lambda create-function \
     --function-name my-function \
@@ -130,16 +112,58 @@ aws lambda create-function \
     --role arn:aws:iam::123456789012:role/service-role/MyTestFunction-role-tges6bf4
 ```
 
+הפלט:
+
+```json
+{
+    "TracingConfig": {
+        "Mode": "PassThrough"
+    },
+    "CodeSha256": "PFn4S+er27qk+UuZSTKEQfNKG/XNn7QJs90mJgq6oH8=",
+    "FunctionName": "my-function",
+    "CodeSize": 308,
+    "RevisionId": "873282ed-4cd3-4dc8-a069-d0c647e470c6",
+    "MemorySize": 128,
+    "FunctionArn": "arn:aws:lambda:us-west-2:123456789012:function:my-function",
+    "Version": "$LATEST",
+    "Role": "arn:aws:iam::123456789012:role/service-role/MyTestFunction-role-zgur6bf4",
+    "Timeout": 3,
+    "LastModified": "2019-08-14T22:26:11.234+0000",
+    "Handler": "my-function.handler",
+    "Runtime": "nodejs10.x"
+}
+```
+
 הפלט כולל, בין השאר, את `FunctionArn`, ‏`"Version": "$LATEST"`, ‏`"MemorySize": 128`, ‏`"Timeout": 3`, ה־`Handler` וה־`Runtime`.
 
 **עדכון קוד של פונקציה קיימת:**
-
-![[deck7-slide68.png]]
 
 ```bash
 aws lambda update-function-code \
     --function-name my-function \
     --zip-file fileb://my-function.zip
+```
+
+הפלט:
+
+```json
+{
+    "FunctionName": "my-function",
+    "LastModified": "2019-09-26T20:28:40.438+0000",
+    "RevisionId": "e52502d4-9320-4688-9cd6-152a6ab7490d",
+    "MemorySize": 256,
+    "Version": "$LATEST",
+    "Role": "arn:aws:iam::123456789012:role/service-role/my-function-role-uy3l9qyq",
+    "Timeout": 3,
+    "Runtime": "nodejs10.x",
+    "TracingConfig": {
+        "Mode": "PassThrough"
+    },
+    "CodeSha256": "5tT2qgzYUHaqwR716pZ2dpkn/0J1FrzJmlKidWoaCgk=",
+    "CodeSize": 304,
+    "FunctionArn": "arn:aws:lambda:us-west-2:123456789012:function:my-function",
+    "Handler": "index.handler"
+}
 ```
 
 > [!אמלק] אמל"ק

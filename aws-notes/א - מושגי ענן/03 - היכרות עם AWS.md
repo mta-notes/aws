@@ -21,8 +21,6 @@ description: מהו web service, מה זה AWS, קטגוריות השירותי�
 > [!הגדרה] Web service
 > כל פיסת תוכנה שזמינה דרך האינטרנט (או ברשת פרטית, intranet), ומשתמשת **בפורמט סטנדרטי**, כמו XML או JSON, לבקשה ולתשובה של אינטראקציה עם **API** (application programming interface).
 
-![[deck1-slide24.png]]
-
 ובעברית פשוטה: זו תוכנה שתוכנות אחרות פונות אליה דרך הרשת. צד אחד שולח בקשה (request), והצד השני מחזיר תשובה (response). שניהם כותבים את ההודעות באותו מבנה קבוע (XML או JSON), כדי שיבינו זה את זה. **API** הוא רשימת הבקשות שמותר לשלוח לתוכנה, ואיך כותבים אותן.
 
 למשל, אפליקציית מזג אוויר שולחת בקשה "מה מזג האוויר בתל אביב?", ומקבלת תשובה בפורמט JSON.
@@ -49,7 +47,9 @@ description: מהו web service, מה זה AWS, קטגוריות השירותי�
 
 ל־AWS יש הרבה מאוד שירותים, ולכן הם מחולקים ל**קטגוריות** לפי מה שהם עושים (מחשוב, אחסון, מסדי נתונים וכו'). בכל קטגוריה יש שירות אחד או יותר. כדי לבנות מערכת בוחרים שירותים מכמה קטגוריות.
 
-![[deck1-slide26.png]]
+אלה 23 הקטגוריות:
+
+Analytics · Application Integration · AR and VR · Blockchain · Business Applications · **Compute** · Cost Management · Customer Engagement · **Database** · Developer Tools · End User Computing · Game Tech · Internet of Things · Machine Learning · Management and Governance · Media Services · Migration and Transfer · Mobile · Networking and Content Delivery · Robotics · Satellite · Security, Identity, and Compliance · **Storage**
 
 > [!דוגמה] לדוגמה: אפליקציית מסד נתונים
 > ![[deck1-slide27.png]]
@@ -67,9 +67,7 @@ description: מהו web service, מה זה AWS, קטגוריות השירותי�
 
 הכלל הוא שהשירות שבוחרים **תלוי ביעדים העסקיים ובדרישות הטכנולוגיות**.
 
-בדוגמה הקודמת השתמשנו ב־Amazon EC2, אבל יש עוד הרבה שירותי מחשוב. ההבדל ביניהם הוא בעיקר כמה אתם רוצים לנהל בעצמכם, ואיך הקוד שלכם רץ:
-
-![[deck1-slide28.png]]
+בדוגמה הקודמת השתמשנו ב־Amazon EC2, אבל יש עוד הרבה שירותי מחשוב. ההבדל ביניהם הוא בעיקר כמה אתם רוצים לנהל בעצמכם, ואיך הקוד שלכם רץ.
 
 לדוגמה:
 
@@ -91,8 +89,6 @@ description: מהו web service, מה זה AWS, קטגוריות השירותי�
 ## 3.5 שלוש דרכים לעבוד עם AWS
 
 איך ניגשים לכל השירותים האלה? יש שלוש דרכים ליצור ולנהל משאבים בענן של AWS:
-
-![[deck1-slide30.png]]
 
 > [!הגדרה] AWS Management Console
 > ממשק גרפי עשיר וקל לשימוש לרוב היכולות של AWS.

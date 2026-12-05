@@ -7,8 +7,6 @@ description: IAM policies, מדיניות מבוססת זהות מול מבוס�
 
 ## 22.1 Policies והרשאות
 
-![[deck4-slide28.png]]
-
 בדוגמה: משתמשי ה־IAM group יכולים **לקרוא, לכתוב ולמחוק** אובייקטים ב־bucket 1, אבל רק **לקרוא** אובייקטים ב־bucket 2. איך זה עובד:
 
 1. **כברירת מחדל**, IAM user, ‏group או role מאומתים **לא יכולים לגשת לשום דבר** בחשבון, עד שנותנים להם הרשאות.
@@ -25,8 +23,6 @@ description: IAM policies, מדיניות מבוססת זהות מול מבוס�
 
 שני סוגי IAM policies יכולים לתת הרשאות. ההבדל ביניהם הוא **למה מצמידים אותם**.
 
-![[deck4-slide29.png]]
-
 | | **Identity-based policy** | **Resource-based policy** |
 | --- | --- | --- |
 | **מוצמדת ל־** | IAM user, ‏group או role | **משאב** |
@@ -36,7 +32,20 @@ description: IAM policies, מדיניות מבוססת זהות מול מבוס�
 ראינו את שני הסוגים גם [[ה - פתרונות אחסון עם S3/17 - הגנה על נתונים וניהול גישה#17.2 שני סוגי מדיניות גישה|ב־S3]].
 
 > [!דוגמה] לדוגמה: identity-based policy למשתמש
-> ![[deck4-slide30.png]]
+> ```json
+> {
+>     "Version": "2012-10-17",
+>     "Statement": {
+>         "Effect": "Allow",
+>         "Action": [
+>             "iam:*LoginProfile",
+>             "iam:*AccessKey*",
+>             "iam:*SSHPublicKey*"
+>         ],
+>         "Resource": "arn:aws:iam::account-id-without-hyphens:user/${aws:username}"
+>     }
+> }
+> ```
 >
 > אחרי שמצמידים identity-based policy ל־user, ‏group או role, היא מתירה או אוסרת על הישות לבצע את הפעולות שצוינו. אם הישות היא משתמש, ה־policy בדוגמה מתירה לו:
 > - ליצור, למחוק, לקבל או לעדכן את **הסיסמה שלו**, עם פעולות IAM ‏`LoginProfile`.
@@ -46,15 +55,29 @@ description: IAM policies, מדיניות מבוססת זהות מול מבוס�
 > הפעולות כוללות **wildcards** (`*`), דרך נוחה לכלול **סט של פעולות קשורות**. שימו לב שה־policy מקבלת את שם המשתמש **באופן דינמי** במפתח `Resource` (‏`${aws:username}`), כך שכל משתמש מנהל רק את הפרטים **של עצמו**.
 
 > [!דוגמה] לדוגמה: resource-based policy בין חשבונות
-> ![[deck4-slide31.png]]
+> ```json
+> {
+>     "Version": "2012-10-17",
+>     "Statement": {
+>         "Sid": "AccountBAccess1",
+>         "Principal": {
+>             "AWS": "111122223333"
+>         },
+>         "Effect": "Allow",
+>         "Action": "s3:*",
+>         "Resource": [
+>             "arn:aws:s3:::DOC-EXAMPLE-BUCKET",
+>             "arn:aws:s3:::DOC-EXAMPLE-BUCKET/*"
+>         ]
+>     }
+> }
+> ```
 >
 > חשבון A יצר resource-based policy שנותנת **לחשבון B** (מספר חשבון `111122223333`, ב־`Principal`) גישה לבצע **כל** פעולת API של S3 (`s3:*`) על ה־bucket ‏`DOC-EXAMPLE-BUCKET` של חשבון A ועל האובייקטים שבו.
 >
 > ה־bucket policy הזו **לא מציינת** IAM users, ‏groups או roles, אלא את **חשבון B** כולו. כדי שמשתמש בחשבון B יוכל לגשת ל־bucket, **חשבון B צריך ליצור IAM user policy** שמתירה לו.
 
 ## 22.3 הלוגיקה של הערכת policies
-
-![[deck4-slide32.png]]
 
 AWS מעריכה את **כל** ה־policies הרלוונטיות לפי הלוגיקה הזו:
 
@@ -63,13 +86,43 @@ AWS מעריכה את **כל** ה־policies הרלוונטיות לפי הלוג
 > 2. **Allow מפורש גובר על ה־deny של ברירת המחדל.**
 > 3. **Deny מפורש גובר על כל allow מפורש.**
 
-לפי התרשים: אם יש **explicit deny** → נדחה. אחרת, אם יש **allow** → מאושר. אחרת → נדחה.
+בקצרה: אם יש **explicit deny** → נדחה. אחרת, אם יש **allow** → מאושר. אחרת → נדחה.
 
 - **סדר ההערכה לא משנה** את התוצאה. כל ה־policies מוערכות, והתוצאה היא **תמיד** אישור או דחייה.
 - **כשיש התנגשות** (policy אחת מתירה פעולה ואחרת אוסרת אותה), חלה **ה־policy המגבילה יותר**, כלומר זו שאוסרת.
 
 > [!דוגמה] לדוגמה: Allow ואז Deny עם NotResource
-> ![[deck4-slide34.png]]
+> ```json
+> {
+>     "Version": "2012-10-17",
+>     "Statement": [
+>         {
+>             "Effect": "Allow",
+>             "Action": [
+>                 "dynamodb:*",
+>                 "s3:*"
+>             ],
+>             "Resource": [
+>                 "arn:aws:dynamodb:region:account-number-without-hyphens:table/pollynotes",
+>                 "arn:aws:s3:::polly-notes-web",
+>                 "arn:aws:s3:::polly-notes-mp3/*"
+>             ]
+>         },
+>         {
+>             "Effect": "Deny",
+>             "Action": [
+>                 "dynamodb:*",
+>                 "s3:*"
+>             ],
+>             "NotResource": [
+>                 "arn:aws:dynamodb:region:account-number-without-hyphens:table/pollynotes",
+>                 "arn:aws:s3:::polly-notes-web",
+>                 "arn:aws:s3:::polly-notes-mp3/*"
+>             ]
+>         }
+>     ]
+> }
+> ```
 >
 > **החלק העליון (Allow):** נותן גישה (`dynamodb:*` ו־`s3:*`) **רק** למשאבים:
 > - טבלת DynamoDB ‏`pollynotes`.
@@ -81,8 +134,6 @@ AWS מעריכה את **כל** ה־policies הרלוונטיות לפי הלוג
 > **בסך הכל:** ה־policy מתירה גישה למשאבי DynamoDB ו־S3 מסוימים, ו**אוסרת במפורש** גישה לכל משאב DynamoDB או S3 אחר בחשבון.
 
 ## 22.4 עקרון ההרשאה המינימלית
-
-![[deck4-slide36.png]]
 
 > [!הגדרה] Principle of least privilege
 > נותנים **רק את ההרשאות שצריך** כדי לבצע משימה.
@@ -102,14 +153,10 @@ AWS מעריכה את **כל** ה־policies הרלוונטיות לפי הלוג
 
 **1. ה־root user.** סופיה יצרה את החשבון, אז יש לה את פרטי הגישה של ה־**account root user**: היא מתחברת עם כתובת המייל שבה נוצר החשבון.
 
-![[deck4-slide37.png]]
-
 > [!חשוב] ה־root user
 > ל־account root user יש **גישה מלאה לכל המשאבים** בחשבון: מידע החיוב, הנתונים האישיים בפרופיל, וכל המשאבים בכל השירותים. **אי אפשר לשלוט בהרשאות** של ה־root user.
 
 **2. משתמש IAM לעצמה.** AWS ממליצה **לא להשתמש ב־root user למשימות יומיומיות**. במקום זה, משתמשים ב־root user כדי ליצור IAM users, ושומרים את פרטי הגישה שלו במקום מאובטח. סופיה יוצרת לעצמה IAM user בתור משתמש ההתחברות הראשי, נותנת לו **גישה מלאה לכל השירותים**, מתנתקת מה־root user ומתחברת כ־IAM user.
-
-![[deck4-slide38.png]]
 
 **3. קבוצת Admins ומטאו.** סופיה יוצרת IAM group בשם **Admins**, מצמידה לו policies שנותנות **גישת ניהול** לשירותים שונים, ומוסיפה אליו את המשתמש שלה, שיורש את ההרשאות. אחר כך היא יוצרת משתמש ל**מטאו**, יועץ AWS שיעזור לנהל את החשבון. היא רוצה שהוא יעזור בניהול, אבל **לשמור לעצמה** את הניהול של ה־policies של הקבוצות. לכן:
 
@@ -117,11 +164,7 @@ AWS מעריכה את **כל** ה־policies הרלוונטיות לפי הלוג
 - היא מוסיפה אותו לקבוצת **Admins**, וכך הוא מקבל את כל הרשאות הניהול שלה.
 - אבל בגלל ה־**deny המפורש** ב־policy שלו, החלק הזה של ה־policy של הקבוצה **נדרס** אצלו.
 
-![[deck4-slide39.png]]
-
 **4. קבוצת DBAdmins.** לפי עקרון ההרשאה המינימלית, ההרשאות של **DBAdmins** **מגבילות יותר** מאלה של Admins, כי מנהלי מסדי נתונים לא צריכים הרשאות ניהול בכל השירותים. למשל, הם מקבלים גישה מלאה ל־**DynamoDB**, אבל **לא** ל־EC2. מטאו יוצר את המשתמשים (אוליביה, ויי ואנה) ומוסיף אותם לקבוצה. אמנם מטאו לא יכול ליצור קבוצות או לנהל את ה־policies שלהן, אבל **יש לו הרשאה** להוסיף ולהסיר משתמשים מ־DBAdmins (מה־policy של Admins).
-
-![[deck4-slide40.png]]
 
 **5. קבוצת Developers.** חוזרים על התהליך: יוצרים קבוצת **Developers**, יוצרים משתמשים למפתחים ומוסיפים אותם. אם ה־policies של הקבוצה **מתירות יותר מדי** למשתמש מסוים, מצמידים **policy ישירות למשתמש** שאוסרת עליו פעולות מסוימות.
 
