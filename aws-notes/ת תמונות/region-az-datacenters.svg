@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 476" width="900" height="476" role="img" aria-labelledby="t d" font-family="Heebo, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">Region, Availability Zones and data centers</title>
+  <desc id="d">A Region named eu-west-1 contains three Availability Zones (eu-west-1a, eu-west-1b, eu-west-1c). Each Availability Zone contains one or more data centers, and the number can differ: eu-west-1a has three, eu-west-1b has four, eu-west-1c has two.</desc>
+
+  <!-- Icons: Lucide (ISC license) -->
+  <defs>
+    <!-- Data center: a rounded square with the Lucide "server" icon, centered on (0,0) -->
+    <g id="dc">
+      <rect x="-32" y="-32" width="64" height="64" rx="12" fill="#ffffff" stroke="#232F3E" stroke-width="2.5"/>
+      <g transform="translate(-21 -21) scale(1.75)" fill="none" stroke="#232F3E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <rect width="20" height="8" x="2" y="2" rx="2" ry="2"/>
+        <rect width="20" height="8" x="2" y="14" rx="2" ry="2"/>
+        <line x1="6" x2="6.01" y1="6" y2="6"/>
+        <line x1="6" x2="6.01" y1="18" y2="18"/>
+      </g>
+    </g>
+    <!-- The data centers inside one Availability Zone (3, 4 or 2), centered on (0,0) -->
+    <g id="az-dcs-3">
+      <use href="#dc" x="-40" y="-40"/>
+      <use href="#dc" x="40" y="-40"/>
+      <use href="#dc" x="0" y="40"/>
+    </g>
+    <g id="az-dcs-4">
+      <use href="#dc" x="-40" y="-40"/>
+      <use href="#dc" x="40" y="-40"/>
+      <use href="#dc" x="-40" y="40"/>
+      <use href="#dc" x="40" y="40"/>
+    </g>
+    <g id="az-dcs-2">
+      <use href="#dc" x="-40" y="0"/>
+      <use href="#dc" x="40" y="0"/>
+    </g>
+  </defs>
+
+  <!-- Region -->
+  <rect x="2" y="2" width="896" height="472" rx="24" fill="#effafa" stroke="#00A4A6" stroke-width="3"/>
+
+  <!-- Region header: Lucide "globe" + name -->
+  <g transform="translate(34 32) scale(1.5)" fill="none" stroke="#0b7c7e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="10"/>
+    <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
+    <path d="M2 12h20"/>
+  </g>
+  <text x="82" y="58" font-size="26" font-weight="700" fill="#0b7c7e">Region <tspan font-weight="500" fill="#1f2937">eu-west-1</tspan></text>
+
+  <!-- Legend: data center -->
+  <use href="#dc" transform="translate(716 50) scale(0.5)"/>
+  <text x="740" y="56" font-size="17" fill="#475569">Data center</text>
+
+  <!-- Availability Zones -->
+  <g fill="#e6f2fa" stroke="#147EB8" stroke-width="2.5" stroke-dasharray="9 7">
+    <circle cx="165" cy="252" r="122"/>
+    <circle cx="450" cy="252" r="122"/>
+    <circle cx="735" cy="252" r="122"/>
+  </g>
+
+  <!-- Data centers inside each Availability Zone -->
+  <use href="#az-dcs-3" x="165" y="252"/>
+  <use href="#az-dcs-4" x="450" y="252"/>
+  <use href="#az-dcs-2" x="735" y="252"/>
+
+  <!-- Availability Zone names -->
+  <g text-anchor="middle">
+    <text x="165" y="414" font-size="22" font-weight="700" fill="#1f2937">eu-west-1a</text>
+    <text x="450" y="414" font-size="22" font-weight="700" fill="#1f2937">eu-west-1b</text>
+    <text x="735" y="414" font-size="22" font-weight="700" fill="#1f2937">eu-west-1c</text>
+    <g font-size="17" fill="#0f6a9b">
+      <text x="165" y="440">Availability Zone</text>
+      <text x="450" y="440">Availability Zone</text>
+      <text x="735" y="440">Availability Zone</text>
+    </g>
+  </g>
+</svg>
