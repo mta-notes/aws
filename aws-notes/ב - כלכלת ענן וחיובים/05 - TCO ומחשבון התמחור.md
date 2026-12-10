@@ -41,10 +41,7 @@ description: עלות כוללת של בעלות (TCO), השוואה בין on-p
 > [!לא-קריטי]- לא קריטי: הטבלה לא כוללת הכול
 > זו טבלה רעיונית, והיא לא כוללת כל פריט עלות. למשל, עלויות תוכנה יכולות לכלול גם מסד נתונים, ניהול ו־middleware. עלויות מתקנים יכולות לכלול שדרוגים, תחזוקה, אבטחת המבנה, מיסים וכו'. עלויות כוח אדם יכולות לכלול גם ניהול אבטחה וניהול אפליקציות.
 
-**למה קשה להשוות?** בענן קל לחשב: הספק מפרסם מחירון ברור, לפי כמה זיכרון (RAM), אחסון ורוחב פס משתמשים, ולרוב המחיר קבוע לכל שעה או חודש. ב־on-premises צריך לאסוף לבד את **כל** העלויות, ואת חלקן קשה לדעת:
-
-- **עלויות ישירות** של הרצת שרת: חשמל, שטח רצפה, אחסון, ותפעול ה־IT שמנהל אותם.
-- **עלויות עקיפות** של הרצת שרת: תשתית הרשת והאחסון.
+בענן המחיר ברור: הספק מפרסם מחירון, ומשלמים לפי מה שמשתמשים (זיכרון, אחסון, רוחב פס), בדרך כלל לפי שעה או חודש. ב־on-premises אין מחירון. צריך לאסוף לבד את כל העלויות מהטבלה שלמעלה, וחלקן קל לפספס, כמו חשמל, שטח רצפה, ציוד רשת ועבודת צוות ה־IT. אם סופרים רק את מחיר השרת, ההשוואה לענן לא הוגנת.
 
 > [!דוגמה] לדוגמה: on-premises מול ענן
 > בדוגמה משווים שתי סביבות עם אותו כוח מחשוב, במשך שלוש שנים. אחת אצלכם ואחת ב־AWS:
@@ -57,14 +54,12 @@ description: עלות כוללת של בעלות (TCO), השוואה בין on-p
 > | רשת                   | 7,660 דולר                                                              | לא מופיעה עלות                                                                                          |
 > | **סך הכל לשלוש שנים** | **167,422 דולר**                                                        | **7,509 דולר**                                                                                          |
 >
-> החיסכון: **96 אחוז**, כלומר 159,913 דולר בשלוש שנים. (המחיר של AWS כולל גם תמיכה ברמת Business. בצד של on-premises לא ספרו עוד עלויות ישירות ועקיפות.)
->
-> את המספרים עצמם לא צריך לזכור. המסקנה היא שכשסופרים את כל העלויות, הענן יכול להיות זול בהרבה.
+> החיסכון: **96%**! כלומר 159,913 דולר בשלוש שנים. כמובן שאת המספרים עצמם לא צריך לזכור. מה שכן צריך לזכור זה שבדרך כלל הענן זול בהרבה.
 
 ## 5.3 AWS Pricing Calculator
 
 > [!הגדרה] AWS Pricing Calculator
-> כלי שעוזר **להעריך את החשבון החודשי** ב־AWS: בונים הערכת עלות למקרי השימוש שלכם, עוד לפני שבונים אותם.
+> כלי שעוזר **להעריך את החשבון החודשי** ב־AWS: בונים הערכת עלות למקרי השימוש שלכם, עוד לפני שמשתמשים בהם.
 
 עם המחשבון אפשר:
 
@@ -76,7 +71,7 @@ description: עלות כוללת של בעלות (TCO), השוואה בין on-p
 
 נותנים להערכה שם, ויוצרים בה **קבוצות** (groups). קבוצה היא כמו תיקייה שמוסיפים לתוכה שירותים, כדי שיהיה סדר. אפשר לחלק לקבוצות איך שנוח: לפי מחלקה, לפי תקציב (מרכז עלות), לפי חלקי המוצר וכו'.
 
-**איך קוראים הערכה?** מקבלים שלושה מספרים. בקצרה: כמה משלמים בהתחלה, כמה כל חודש, וכמה יוצא בשנה הראשונה.
+בסוף מקבלים שלושה מספרים: כמה משלמים בהתחלה, כמה כל חודש, וכמה יוצא בשנה הראשונה.
 
 | מספר | מה הוא אומר |
 | --- | --- |
@@ -94,7 +89,27 @@ description: עלות כוללת של בעלות (TCO), השוואה בין on-p
 
 ## 5.4 שאלות לתרגול
 
+
 > [!שאלה|ltr] Question 1
+> An architecture includes Amazon EC2, an Elastic Load Balancer, and Amazon RDS.
+>
+> What is the BEST way to estimate its monthly cost?
+>
+> - A. Open an AWS Support case with the proposed architecture and ask for an estimate
+> - B. Collect the published price of each service and calculate the estimate by hand
+> - C. Use the AWS Pricing Calculator
+> - D. Use the AWS Cost and Usage Report
+
+> [!תשובה]- תשובה
+> התשובה: **C**. ‏Pricing Calculator מעריך את החשבון החודשי **לפני שבונים** (ראה [[#5.3 AWS Pricing Calculator|5.3]]). מוסיפים לקבוצה את EC2, ה־load balancer ו־RDS, ומקבלים את ה־total monthly.
+> - **A** ו־**B:** אפשרי, אבל ארוך ומסורבל, ולכן לא הכי טוב.
+> - **D:** הדוח מפרט עלויות של שימוש **שכבר היה** (ראה [[ב - כלכלת ענן וחיובים/07 - ניהול חיובים ועלויות#7.3 ארבעת הכלים|7.3]]). הוא לא מעריך ארכיטקטורה שעוד לא בנויה.
+>
+> מקור: [מאגר השאלות הפתוח של CloudCertPrep למבחן Cloud Practitioner (CLF-C02)](https://github.com/nastaso/cloudcertprep/blob/main/src/data/clf-c02/domain4.json), שאלה q950 (בניסוח חופשי).
+
+___
+
+> [!שאלה|ltr] Question 2
 > A company is doing a TCO analysis to compare the cost of running an application on AWS with running it on premises.
 >
 > Which costs should be included? (Select TWO.)
@@ -113,20 +128,3 @@ description: עלות כוללת של בעלות (TCO), השוואה בין on-p
 > מקור: [מאגר השאלות הפתוח של CloudCertPrep למבחן Cloud Practitioner (CLF-C02)](https://github.com/nastaso/cloudcertprep/blob/main/src/data/clf-c02/domain1.json), שאלה q372 (בניסוח חופשי).
 
 ___
-
-> [!שאלה|ltr] Question 2
-> An architecture includes Amazon EC2, an Elastic Load Balancer, and Amazon RDS.
->
-> What is the BEST way to estimate its monthly cost?
->
-> - A. Open an AWS Support case with the proposed architecture and ask for an estimate
-> - B. Collect the published price of each service and calculate the estimate by hand
-> - C. Use the AWS Pricing Calculator
-> - D. Use the AWS Cost and Usage Report
-
-> [!תשובה]- תשובה
-> התשובה: **C**. ‏Pricing Calculator מעריך את החשבון החודשי **לפני שבונים** (ראה [[#5.3 AWS Pricing Calculator|5.3]]). מוסיפים לקבוצה את EC2, ה־load balancer ו־RDS, ומקבלים את ה־total monthly.
-> - **A** ו־**B:** אפשרי, אבל ארוך ומסורבל, ולכן לא הכי טוב.
-> - **D:** הדוח מפרט עלויות של שימוש **שכבר היה** (ראה [[ב - כלכלת ענן וחיובים/07 - ניהול חיובים ועלויות#7.3 ארבעת הכלים|7.3]]). הוא לא מעריך ארכיטקטורה שעוד לא בנויה.
->
-> מקור: [מאגר השאלות הפתוח של CloudCertPrep למבחן Cloud Practitioner (CLF-C02)](https://github.com/nastaso/cloudcertprep/blob/main/src/data/clf-c02/domain4.json), שאלה q950 (בניסוח חופשי).
