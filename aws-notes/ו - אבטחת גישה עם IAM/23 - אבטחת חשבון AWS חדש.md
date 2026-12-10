@@ -77,7 +77,7 @@ description: root user מול IAM, ארבעת הצעדים לאבטחת חשבו
 
 יש גם **קישור התחברות** ייחודי (sign-in link) לחשבון, שאפשר לשלוח למשתמשים אחרי שיוצרים אותם. עם **Customize** אפשר לשנות את השם בקישור, כדי שלא יציג את מספר החשבון.
 
-> [!לא-קריטי]- המעבר המלא במסך, צעד אחר צעד
+> [!לא-קריטי]- לא קריטי: המעבר המלא במסך, צעד אחר צעד
 > **הפעלת MFA ל־root user** (לפני שיוצרים IAM users):
 > 1. בוחרים Activate MFA on your root account, ואז Manage MFA.
 > 2. בוחרים Assign MFA device. יש שלוש אפשרויות: Virtual MFA device, ‏U2F security key, ‏Other hardware MFA device. כאן בוחרים **Virtual MFA device**.

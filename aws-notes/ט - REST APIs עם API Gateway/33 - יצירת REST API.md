@@ -38,7 +38,7 @@ aws apigatewayv2 create-api \
 
 ה־`--target` הוא **ARN** (‏Amazon Resource Name) של פונקציית Lambda. התוצאה: **כל שיטות ה־HTTP, בכל הנתיבים → Lambda אחת**.
 
-> [!לא-קריטי]- אותו דבר עם ה־Console
+> [!לא-קריטי]- לא קריטי: אותו דבר עם ה־Console
 > 1. פותחים את ה־API Gateway console.
 > 2. בוחרים **Build** בפאנל של HTTP API. (אם כבר יש APIs, בוחרים Create API ואז Build בפאנל של HTTP API.)
 > 3. בוחרים **Add integration**, ובוחרים פונקציית Lambda **באותו Region** של ה־API.

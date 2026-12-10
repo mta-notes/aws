@@ -154,7 +154,7 @@ def listResource():
 | **‎.NET ו־Xamarin** | `Amazon.Runtime.AmazonServiceException` ו־`Amazon.Runtime.AmazonClientException`, בדומה ל־Java |
 | **JavaScript** | **callback אסינכרוני**: מתודה ששולחת בקשה יכולה לקבל callback כפרמטר האחרון, בחתימה `function(error, data) { ... }`. הוא נקרא כשהתשובה או השגיאה זמינות |
 
-> [!לא-קריטי]- ה־exceptions של Java בפירוט
+> [!לא-קריטי]- לא קריטי: ה־exceptions של Java בפירוט
 > ה־SDK for Java זורק exceptions מסוג unchecked (runtime):
 > - **`AmazonServiceException`** (ותתי־מחלקות): הבקשה **הגיעה לשירות**, אבל השירות לא הצליח לעבד אותה והחזיר תשובת שגיאה. יש בו: קוד סטטוס HTTP (כמו 404 Not Found), קוד השגיאה של AWS (כמו NoSuchBucket), הודעת שגיאה מפורטת (כמו The specified bucket does not exist), ומזהה הבקשה.
 > - **`AmazonClientException`**: בעיה **בתוך קוד ה־client** של Java, בזמן שליחת הבקשה או פענוח התשובה. למשל, כשאין חיבור לרשת.

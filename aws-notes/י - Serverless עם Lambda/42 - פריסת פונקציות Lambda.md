@@ -96,7 +96,7 @@ description: deployment packages (.zip או container image) והמגבלות ש
 - עד **5 layers** לפונקציה.
 - הגודל הכולל אחרי פריסה של הפונקציה **וכל ה־layers** לא יכול לעבור **250 MB**.
 
-> [!לא-קריטי]- layer ציבורי לדוגמה
+> [!לא-קריטי]- לא קריטי: layer ציבורי לדוגמה
 > AWS פרסמה layer ציבורי עם **NumPy ו־SciPy**, ספריות מדעיות ל־Python, שעוזר לאפליקציות של עיבוד נתונים ו־machine learning.
 
 ## 42.8 פריסה מה־CLI
