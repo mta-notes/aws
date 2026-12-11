@@ -232,7 +232,7 @@ API Gateway יושב בין ה־client ל־endpoint, ויכול **להמיר א�
 > - D. The integration timed out
 
 > [!תשובה]- תשובה
-> התשובה: **B**. ב־**proxy integration** התשובה **עוברת כמו שהיא**, ולכן הפונקציה צריכה לבנות אותה בעצמה במבנה ש־API Gateway מצפה לו: ‏JSON עם `statusCode`, ‏`headers` ו־`body` (ראה [[#34.5 Lambda: non-proxy מול proxy|34.5]]). ‏XML גולמי לא עומד במבנה הזה, ו־API Gateway מחזיר **502**, שגיאת **50x** בצד השרת (ראה [[ט - REST APIs עם API Gateway/31 - מבוא ל-APIs ול-REST#31.5 קודי תשובה|31.5]]). את ה־XML צריך להכניס כמחרוזת לתוך `body`.
+> התשובה: **B**. ב־**proxy integration** התשובה **עוברת כמו שהיא**, ולכן הפונקציה צריכה לבנות אותה בעצמה במבנה ש־API Gateway מצפה לו: ‏JSON עם `statusCode`, ‏`headers` ו־`body` (ראה [[#34.5 Lambda: non-proxy מול proxy|34.5]]). ‏XML גולמי לא עומד במבנה הזה, ו־API Gateway מחזיר **502**, שגיאת **50x** בצד השרת (ראה [[ט - REST APIs עם API Gateway/31 - מבוא ל-APIs ול-REST#31.4 קודי תשובה|31.4]]). את ה־XML צריך להכניס כמחרוזת לתוך `body`.
 > - **A:** ‏mapping templates משמשים להמרות ב־**non-proxy** (ראה [[#34.6 שינוי בקשות ותשובות ב־non-proxy|34.6]]), לא ב־proxy.
 > - **C:** בלי הרשאה, ההפעלה עצמה הייתה נכשלת. הרמז בשאלה הוא **פורמט התשובה**.
 > - **D:** ‏timeout של האינטגרציה מחזיר **504** (Gateway Timeout), לא 502.

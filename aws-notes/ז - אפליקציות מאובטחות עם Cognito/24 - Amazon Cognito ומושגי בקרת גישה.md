@@ -5,13 +5,7 @@ description: המושגים authentication, authorization ו-IdP, התקנים S
 ---
 # חלק 24: Amazon Cognito ומושגי בקרת גישה
 
-## 24.1 התרחיש: התחברות לעובדים
-
-סופיה רוצה לשנות את האתר של בית הקפה כך שתהיה בו **התחברות לעובדי בית הקפה**, שתיתן להם גישה ליכולות **שלא זמינות למשתמשים חיצוניים**.
-
-באפליקציה, **Amazon Cognito** מספק **token** לבקשות של עובדי בית הקפה לדוחות (report requests).
-
-## 24.2 מושגי מפתח בבקרת גישה
+## 24.1 מושגי מפתח בבקרת גישה
 
 > [!הגדרה] Authentication
 > **אימות הזהות** של המשתמש.
@@ -34,7 +28,7 @@ description: המושגים authentication, authorization ו-IdP, התקנים S
 
 ובעברית פשוטה: עם OIDC האתר שלכם נותן ל־IdP חיצוני לאמת את המשתמשים, ולא צריך לשמור משתמשים בעצמו.
 
-## 24.3 מה זה Amazon Cognito
+## 24.2 מה זה Amazon Cognito
 
 > [!הגדרה] Amazon Cognito
 > שירות שנותן **אימות, הרשאה וניהול משתמשים** לאפליקציות web ומובייל.
@@ -42,7 +36,12 @@ description: המושגים authentication, authorization ו-IdP, התקנים S
 - **מאמת זהויות** של משתמשים דרך IdPs חיצוניים שתומכים ב־**SAML או OIDC**, דרך **IdPs חברתיים** (social), ודרך **IdPs מותאמים** (custom).
 - נותן **פרטי גישה זמניים** כדי לגשת למשאבים ולשירותים של AWS.
 
-## 24.4 User pools מול identity pools
+> [!דוגמה] לדוגמה: התחברות לעובדי בית הקפה
+> סופיה רוצה לשנות את האתר של בית הקפה כך שתהיה בו **התחברות לעובדי בית הקפה**, שתיתן להם גישה ליכולות **שלא זמינות למשתמשים חיצוניים**.
+>
+> באפליקציה, **Amazon Cognito** מספק **token** לבקשות של עובדי בית הקפה לדוחות (report requests).
+
+## 24.3 User pools מול identity pools
 
 ל־Cognito יש שני רכיבים עיקריים:
 
@@ -65,7 +64,7 @@ description: המושגים authentication, authorization ו-IdP, התקנים S
 > - **Amazon Cognito** = אימות, הרשאה וניהול משתמשים לאפליקציות web ומובייל, עם IdPs חיצוניים, ופרטי גישה זמניים ל־AWS.
 > - **User pools** = ספריית משתמשים והתחברות. **Identity pools** = פרטי גישה זמניים ל־AWS.
 
-## 24.5 שאלות לתרגול
+## 24.4 שאלות לתרגול
 
 > [!שאלה|ltr] Question 1
 > A company is building a social app for mobile and web. Users must be able to sign in on every platform, and the app must keep each user's preferences.
@@ -78,7 +77,7 @@ description: המושגים authentication, authorization ו-IdP, התקנים S
 > - D. AWS IAM
 
 > [!תשובה]- תשובה
-> התשובה: **A**. ‏Cognito נותן **אימות, הרשאה וניהול משתמשים** לאפליקציות web ומובייל, ותומך בהתחברות דרך IdPs חברתיים (ראה [[#24.3 מה זה Amazon Cognito|24.3]]).
+> התשובה: **A**. ‏Cognito נותן **אימות, הרשאה וניהול משתמשים** לאפליקציות web ומובייל, ותומך בהתחברות דרך IdPs חברתיים (ראה [[#24.2 מה זה Amazon Cognito|24.2]]).
 > - **D:** ‏IAM מנהל זהויות של **AWS** (עובדים ואפליקציות), לא את משתמשי הקצה של האפליקציה.
 > - **C** הוא מנגנון שצריך לבנות בעצמכם, ו־Cognito כבר עושה אותו.
 > - **B** הוא שירות ETL, לא קשור להתחברות.
