@@ -1,11 +1,11 @@
 ---
 publish: true
-url: rest-apis/32-creating-a-rest-api
+url: rest-apis/31-creating-a-rest-api
 description: איך יוצרים REST או HTTP API, מבנה ה-URI, דוגמה עם Lambda, methods ו-routes, ה-path variable {proxy+} וייבוא API עם OpenAPI.
 ---
-# חלק 32: יצירת REST API
+# חלק 31: יצירת REST API
 
-## 32.1 איך יוצרים API
+## 31.1 איך יוצרים API
 
 יוצרים API ב־API Gateway דרך:
 
@@ -23,9 +23,9 @@ https://{restapi_id}.execute-api.{region}.amazonaws.com/{stage_name}/
 | --- | --- |
 | `{restapi_id}` | **המזהה** של ה־API |
 | `{region}` | ה־**Region** של AWS |
-| `{stage_name}` | **שם ה־stage** של הפריסה (נרחיב [[ט - REST APIs עם API Gateway/34 - פריסה ובקרת גישה#34.1 Stages\|בפרק 34.1]]) |
+| `{stage_name}` | **שם ה־stage** של הפריסה (נרחיב [[ט - REST APIs עם API Gateway/33 - פריסה ובקרת גישה#33.1 Stages\|בפרק 33.1]]) |
 
-## 32.2 דוגמה: HTTP API שמחובר ל־Lambda
+## 31.2 דוגמה: HTTP API שמחובר ל־Lambda
 
 **עם ה־AWS CLI:**
 
@@ -53,7 +53,7 @@ aws apigatewayv2 create-api \
 > [!מלכודת] REST API דורש יותר עבודה
 > השלבים ליצירת REST API בסיסי דומים, אבל צריך עוד הגדרות. למשל, **חייבים ליצור לפחות stage אחד ולפרוס אליו** את ה־API.
 
-## 32.3 Methods ו־routes
+## 31.3 Methods ו־routes
 
 סביר שה־API שלכם **עושה יותר מדבר אחד**, אז endpoint ברירת מחדל אחד לא ייתן לכם את כל מה שצריך.
 
@@ -107,7 +107,7 @@ aws apigatewayv2 create-route \
 
 שיטת העבודה המומלצת היא להשתמש ב**נתיבים שונים** כדי לבצע **פעולות שונות**, ולחבר אותם ל**אינטגרציות backend שונות**.
 
-## 32.4 ה־greedy path variable ‏`{proxy+}`
+## 31.4 ה־greedy path variable ‏`{proxy+}`
 
 ```bash
 aws apigatewayv2 create-route \
@@ -121,7 +121,7 @@ aws apigatewayv2 create-route \
 
 למשל, `GET /products/34/stuff/more/evenmore/stuff` יגיע ל־`readFn`.
 
-## 32.5 ייבוא API
+## 31.5 ייבוא API
 
 > [!הגדרה] OpenAPI Specification
 > **תקן פורמלי** לתיאור HTTP APIs. בעזרתו אנשים מבינים איך API עובד ואיך כמה APIs עובדים יחד, מייצרים קוד client, יוצרים בדיקות, מחילים סטנדרטים של עיצוב, ועוד.

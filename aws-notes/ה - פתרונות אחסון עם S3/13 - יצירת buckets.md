@@ -1,11 +1,11 @@
 ---
 publish: true
-url: s3-storage/14-creating-buckets
+url: s3-storage/13-creating-buckets
 description: הכללים לשמות של buckets, בחירת Region ל-bucket, גישה ל-bucket עם virtual-host-style URL, ומבנה תיקיות עם prefixes.
 ---
-# חלק 14: יצירת buckets
+# חלק 13: יצירת buckets
 
-## 14.1 שמות של buckets
+## 13.1 שמות של buckets
 
 כשיוצרים S3 bucket נותנים לו שם, ויש כללים:
 
@@ -21,7 +21,7 @@ description: הכללים לשמות של buckets, בחירת Region ל-bucket, 
 > [!מלכודת] אי אפשר לשנות שם
 > אחרי שיוצרים bucket **אי אפשר לשנות את השם שלו**, אז בוחרים בזהירות.
 
-## 14.2 בחירת Region ל־bucket
+## 13.2 בחירת Region ל־bucket
 
 כשיוצרים bucket **חייבים לציין Region**. בבחירה שוקלים את מה שיכול להשפיע על הנתונים ב־bucket ([[ג - התשתית הגלובלית של AWS/09 - Regions ו-Availability Zones#9.3 איך בוחרים Region|כמו שראינו בפרק 9.3]]):
 
@@ -34,7 +34,7 @@ description: הכללים לשמות של buckets, בחירת Region ל-bucket, 
 
 כשמתחברים לשירות AWS באופן תכנותי, מתחברים ל־URL שהוא ה־**endpoint** של השירות. ל־S3 יש endpoints לכל Region.
 
-## 14.3 גישה ל־bucket עם URL
+## 13.3 גישה ל־bucket עם URL
 
 ניגשים ל־bucket דרך ה־**S3 console** או באופן תכנותי. לאובייקטים ניגשים עם **virtual-host-style URL**.
 
@@ -56,7 +56,7 @@ http://DOC-EXAMPLE-BUCKET.s3-website-eu-west-1.amazonaws.com
 > [!מלכודת] אירוח אתר צריך הפעלה
 > אירוח אתר סטטי צריך **להפעיל במפורש** (must be enabled), ול־bucket חייבת להיות **הרשאת קריאה ציבורית** (public read access).
 
-## 14.4 מבנה תיקיות עם prefixes
+## 13.4 מבנה תיקיות עם prefixes
 
 > [!הגדרה] Prefix
 > **מחרוזת משותפת** שבה מתחילים השמות של כמה אובייקטים. S3 משתמש ב־prefixes כדי **ליצור רושם של מבנה תיקיות**.
@@ -79,7 +79,7 @@ http://DOC-EXAMPLE-BUCKET.s3-website-eu-west-1.amazonaws.com
 > - ניגשים לאובייקטים עם **virtual-host-style URL**, שבו שם ה־bucket הוא חלק מהדומיין. לאתר סטטי יש URL של `s3-website`, וצריך להפעיל אירוח ולתת הרשאת קריאה ציבורית.
 > - **Prefixes** יוצרים רושם של **מבנה תיקיות**, ושאילתה עם prefix מחזירה רק את האובייקטים שמתחילים בו.
 
-## 14.5 שאלות לתרגול
+## 13.5 שאלות לתרגול
 
 > [!שאלה|ltr] Question 1
 > Which storage service can be used as a low-cost option for hosting static websites?
@@ -90,7 +90,7 @@ http://DOC-EXAMPLE-BUCKET.s3-website-eu-west-1.amazonaws.com
 > - D. Amazon S3
 
 > [!תשובה]- תשובה
-> התשובה: **D**. מגדירים S3 bucket לאירוח אתר סטטי, מעלים אליו את קבצי האתר, וניגשים אליו ב־URL של `s3-website` (ראה [[#14.3 גישה ל־bucket עם URL|14.3]]).
+> התשובה: **D**. מגדירים S3 bucket לאירוח אתר סטטי, מעלים אליו את קבצי האתר, וניגשים אליו ב־URL של `s3-website` (ראה [[#13.3 גישה ל־bucket עם URL|13.3]]).
 > - **A:** ‏Glacier הוא ארכיון, והשליפה ממנו לא מיידית.
 > - **B** ו־**C:** מסד נתונים ומערכת קבצים, לא אירוח אתרים.
 >

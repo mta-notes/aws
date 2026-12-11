@@ -1,11 +1,11 @@
 ---
 publish: true
-url: iam/20-authenticating-with-iam
+url: iam/19-authenticating-with-iam
 description: תרחישי אימות, שני סוגי פרטי הגישה, MFA, IAM roles ופרטי גישה זמניים, וקובץ ה-credentials עם profiles.
 ---
-# חלק 20: אימות עם IAM
+# חלק 19: אימות עם IAM
 
-## 20.1 תרחישי אימות
+## 19.1 תרחישי אימות
 
 כשמפתחים אפליקציות, יש **כמה רגעים שונים** שבהם אנשים או אפליקציות צריכים לעבור אימות.
 
@@ -16,7 +16,7 @@ description: תרחישי אימות, שני סוגי פרטי הגישה, MFA, 
 > 3. **Resource authentication:** כשהמשתמש מעלה תמונה, **האפליקציה** צריכה להתאמת מול חשבון ה־AWS, לפני שהחשבון מאפשר לה לגשת לשירות (כמו S3) שבו נשמרות התמונות.
 > 4. **Database authentication:** התמונה שהועלתה ל־S3 יכולה להפעיל **משימת backend** שמעדכנת מסד נתונים ב־Amazon RDS עם רשומה על התמונה. המשימה הזו צריכה להתאמת מול מסד הנתונים.
 
-## 20.2 שני סוגי פרטי גישה
+## 19.2 שני סוגי פרטי גישה
 
 כדי לעבוד עם שירותים מה־Console, מה־CLI או מה־SDKs צריך **להתאמת** עם **AWS credentials**. איזה סוג משתמשים בו תלוי ב**איך ניגשים** ל־AWS:
 
@@ -27,7 +27,7 @@ description: תרחישי אימות, שני סוגי פרטי הגישה, MFA, 
 
 לפעמים צריך גם מידע אבטחה נוסף. למשל, AWS ממליצה להשתמש ב־**MFA** כדי לשפר את אבטחת החשבון.
 
-## 20.3 Multi-factor authentication (MFA)
+## 19.3 Multi-factor authentication (MFA)
 
 > [!הגדרה] Multi-factor authentication (MFA)
 > שכבת הגנה נוספת **מעל שם המשתמש והסיסמה**. האימות דורש **שני גורמים או יותר**: משהו **שאתם יודעים** (סיסמה), משהו **שיש לכם** (token קריפטוגרפי), או משהו **שאתם** (טביעת אצבע).
@@ -38,7 +38,7 @@ description: תרחישי אימות, שני סוגי פרטי הגישה, MFA, 
 > [!הגדרה] AWS Security Token Service (AWS STS)
 > השירות ש**מנפיק פרטי גישה זמניים**.
 
-## 20.4 IAM roles ופרטי גישה זמניים
+## 19.4 IAM roles ופרטי גישה זמניים
 
 > [!הגדרה] IAM role (שוב)
 > מגדיר סט של הרשאות לגישה למשאבים שמשתמש או שירות צריכים. ההרשאות **לא מוצמדות** ל־IAM user או group, אלא **לתפקיד**, והמשתמש או השירות **מקבלים** (assume) אותו.
@@ -74,11 +74,11 @@ description: תרחישי אימות, שני סוגי פרטי הגישה, MFA, 
 | **Identity federation** | זהויות שאומתו במערכת **מחוץ ל־AWS** (ספק זהות ארגוני או web identity provider) צריכות לבצע משימות ב־AWS |
 | **אפליקציות מובייל** | לא רוצים לשמור AWS credentials **בתוך האפליקציה**, שם קשה להחליף אותם ומשתמשים יכולים לחלץ אותם |
 
-## 20.5 גישה מה־IDE
+## 19.5 גישה מה־IDE
 
 ל־AWS יש **toolkits** לסביבות פיתוח נפוצות (למשל AWS Toolkit for JetBrains), שמשלבים גישה למשאבי AWS בתוך ה־IDE. איך מעבירים את פרטי הגישה של IAM דרך ה־IDE מופיע בתיעוד של כל IDE וה־toolkit שלו.
 
-## 20.6 קובץ ה־credentials ו־profiles
+## 19.6 קובץ ה־credentials ו־profiles
 
 אחרי שמתקינים את ה־AWS CLI, מריצים **`aws configure`** כדי להגדיר את פרטי הגישה. ה־CLI שומר אותם בקובץ מקומי בשם `credentials`, בתיקייה `.aws` בתיקיית הבית:
 
@@ -119,7 +119,7 @@ session = boto3.Session(profile_name='prod')
 > - **IAM role** נותן **פרטי גישה זמניים**, לא שייך לאדם אחד, ומשמש להאצלת גישה. מקרים: אפליקציה על EC2, גישה בין חשבונות, federation ואפליקציות מובייל.
 > - **לא שומרים credentials בקוד** או במקום ציבורי. משתמשים בקובץ **`~/.aws/credentials`** עם **profiles**.
 
-## 20.7 שאלות לתרגול
+## 19.7 שאלות לתרגול
 
 > [!שאלה|ltr] Question 1
 > How can a system administrator add an extra layer of sign-in security to a user's AWS Management Console?
@@ -130,8 +130,8 @@ session = boto3.Session(profile_name='prod')
 > - D. Enable AWS CloudTrail
 
 > [!תשובה]- תשובה
-> התשובה: **C**. ‏MFA מוסיף גורם שני מעבר לשם משתמש וסיסמה: קוד מהמכשיר של המשתמש (ראה [[#20.3 Multi-factor authentication (MFA)|20.3]]).
-> - **D:** ‏CloudTrail **רושם** פעולות, אבל לא מגן על ההתחברות (ראה [[ו - אבטחת גישה עם IAM/22 - אבטחת חשבון AWS חדש#22.4 צעד 3: להשתמש ב־AWS CloudTrail|22.4]]).
+> התשובה: **C**. ‏MFA מוסיף גורם שני מעבר לשם משתמש וסיסמה: קוד מהמכשיר של המשתמש (ראה [[#19.3 Multi-factor authentication (MFA)|19.3]]).
+> - **D:** ‏CloudTrail **רושם** פעולות, אבל לא מגן על ההתחברות (ראה [[ו - אבטחת גישה עם IAM/21 - אבטחת חשבון AWS חדש#21.4 צעד 3: להשתמש ב־AWS CloudTrail|21.4]]).
 > - **B:** ביקורת על roles לא מוסיפה שכבה להתחברות.
 >
 > מקור: [שאלות הדוגמה הרשמיות של AWS למבחן CLF-C01](https://d1.awsstatic.com/training-and-certification/docs-cloud-practitioner/AWS-Certified-Cloud-Practitioner_Sample-Questions.pdf), שאלה 7 (בניסוח חופשי).
@@ -149,7 +149,7 @@ ___
 > - D. Assign an IAM user to the EC2 instance
 
 > [!תשובה]- תשובה
-> התשובה: **B**. אפליקציה שרצה על EC2 **מקבלת את התפקיד** בזמן ריצה, ומקבלת **פרטי גישה זמניים**. כך לא שומרים על ה־instance פרטי גישה לטווח ארוך (ראה [[#20.4 IAM roles ופרטי גישה זמניים|20.4]]).
+> התשובה: **B**. אפליקציה שרצה על EC2 **מקבלת את התפקיד** בזמן ריצה, ומקבלת **פרטי גישה זמניים**. כך לא שומרים על ה־instance פרטי גישה לטווח ארוך (ראה [[#19.4 IAM roles ופרטי גישה זמניים|19.4]]).
 > - **D:** ל־IAM user יש פרטי גישה **קבועים**, ובדיוק אותם רוצים לא לשמור על השרת.
 > - **C:** מפתחות בקוד הם הדרך הכי בטוחה לחשוף אותם.
 >
@@ -168,7 +168,7 @@ ___
 > - D. Create an IAM user with DynamoDB and EC2 access and attach it to the application, so the root user is not used
 
 > [!תשובה]- תשובה
-> התשובה: **A**. מצמידים ל־instance **role** עם ההרשאות ל־DynamoDB, וה־SDK משתמש בפרטי הגישה הזמניים שלו (ראה [[#20.4 IAM roles ופרטי גישה זמניים|20.4]]).
+> התשובה: **A**. מצמידים ל־instance **role** עם ההרשאות ל־DynamoDB, וה־SDK משתמש בפרטי הגישה הזמניים שלו (ראה [[#19.4 IAM roles ופרטי גישה זמניים|19.4]]).
 > - **B** ו־**D:** פרטי גישה קבועים בתוך האפליקציה.
 > - **C:** ה־role צריך הרשאה ל־**DynamoDB**, השירות שהאפליקציה קוראת לו.
 >
@@ -187,7 +187,7 @@ ___
 > - D. STS:AssumeRole
 
 > [!תשובה]- תשובה
-> התשובה: **D**. מי שמקבל תפקיד מקבל ממנו **פרטי גישה זמניים** (ראה [[#20.4 IAM roles ופרטי גישה זמניים|20.4]]), ואת אלה מנפיק **AWS STS** (ראה [[#20.3 Multi-factor authentication (MFA)|20.3]]). הפעולה היא `sts:AssumeRole`, אותה פעולה שה־trust policy של execution role מתירה ל־Lambda (ראה [[י - Serverless עם Lambda/39 - הרשאות ל-Lambda#39.4 דוגמה ל־execution role|39.4]]).
+> התשובה: **D**. מי שמקבל תפקיד מקבל ממנו **פרטי גישה זמניים** (ראה [[#19.4 IAM roles ופרטי גישה זמניים|19.4]]), ואת אלה מנפיק **AWS STS** (ראה [[#19.3 Multi-factor authentication (MFA)|19.3]]). הפעולה היא `sts:AssumeRole`, אותה פעולה שה־trust policy של execution role מתירה ל־Lambda (ראה [[י - Serverless עם Lambda/38 - הרשאות ל-Lambda#38.4 דוגמה ל־execution role|38.4]]).
 > - **A** ו־**C** לא קיימות.
 > - **B** נותנת פרטי גישה זמניים **למשתמש עצמו**, לא לתפקיד.
 >
@@ -206,7 +206,7 @@ ___
 > - D. Create an IAM role for EC2 with a limited policy and give the provider its ARN to use when launching their own instances
 
 > [!תשובה]- תשובה
-> התשובה: **C**. role לגישה **בין חשבונות** מאפשר לחשבון AWS אחר לקבל את התפקיד, **בלי לנהל פרטי גישה** לצד שלישי. אם כבר לא רוצים שיגשו, משנים או מוחקים את התפקיד (ראה [[#20.4 IAM roles ופרטי גישה זמניים|20.4]]). ה־policy המוגבלת שומרת על **הרשאה מינימלית** (ראה [[ו - אבטחת גישה עם IAM/21 - הרשאות עם IAM#21.4 עקרון ההרשאה המינימלית|21.4]]).
+> התשובה: **C**. role לגישה **בין חשבונות** מאפשר לחשבון AWS אחר לקבל את התפקיד, **בלי לנהל פרטי גישה** לצד שלישי. אם כבר לא רוצים שיגשו, משנים או מוחקים את התפקיד (ראה [[#19.4 IAM roles ופרטי גישה זמניים|19.4]]). ה־policy המוגבלת שומרת על **הרשאה מינימלית** (ראה [[ו - אבטחת גישה עם IAM/20 - הרשאות עם IAM#20.4 עקרון ההרשאה המינימלית|20.4]]).
 > - **A** ו־**B** מוסרים פרטי גישה קבועים לגורם חיצוני.
 > - **D:** ‏role ל־EC2 מיועד ל־instances בחשבון שלכם, לא לחשבון של ספק אחר.
 >
@@ -225,8 +225,8 @@ ___
 > - D. Create an IAM user, and save its user name and hashed password in ~/.aws/credentials on the server
 
 > [!תשובה]- תשובה
-> התשובה: **B**. השרת נמצא **מחוץ ל־AWS**, אז צריך פרטי גישה תכנותיים: **access key ID ו־secret access key** של IAM user (ראה [[#20.2 שני סוגי פרטי גישה|20.2]]). ה־SDK קורא אותם מקובץ ה־credentials, ‏`~/.aws/credentials` ב־Linux (ראה [[#20.6 קובץ ה־credentials ו־profiles|20.6]]).
-> - **A** ו־**C:** את ה־role מקבלים אפליקציות שרצות על שירות חישוב **של AWS**, כמו EC2 (ראה [[#20.4 IAM roles ופרטי גישה זמניים|20.4]]). אי אפשר לשייך אותו כך לשרת on-premises.
+> התשובה: **B**. השרת נמצא **מחוץ ל־AWS**, אז צריך פרטי גישה תכנותיים: **access key ID ו־secret access key** של IAM user (ראה [[#19.2 שני סוגי פרטי גישה|19.2]]). ה־SDK קורא אותם מקובץ ה־credentials, ‏`~/.aws/credentials` ב־Linux (ראה [[#19.6 קובץ ה־credentials ו־profiles|19.6]]).
+> - **A** ו־**C:** את ה־role מקבלים אפליקציות שרצות על שירות חישוב **של AWS**, כמו EC2 (ראה [[#19.4 IAM roles ופרטי גישה זמניים|19.4]]). אי אפשר לשייך אותו כך לשרת on-premises.
 > - **D:** שם משתמש וסיסמה הם פרטי הגישה ל־**Console**, לא לגישה תכנותית.
 >
 > מקור: [שאלות הדוגמה של Tutorials Dojo למבחן Developer Associate (DVA-C02)](https://tutorialsdojo.com/aws-certified-developer-associate-dva-c02-sample-exam-questions/), שאלה 1 (בניסוח חופשי).

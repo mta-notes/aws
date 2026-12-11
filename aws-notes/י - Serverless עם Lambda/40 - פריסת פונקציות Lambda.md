@@ -1,11 +1,11 @@
 ---
 publish: true
-url: lambda/41-deploying-lambda
+url: lambda/40-deploying-lambda
 description: deployment packages (.zip או container image) והמגבלות שלהם, versions ו-aliases, custom runtimes, Lambda layers ופריסה מה-CLI.
 ---
-# חלק 41: פריסת פונקציות Lambda
+# חלק 40: פריסת פונקציות Lambda
 
-## 41.1 Deployment packages
+## 40.1 Deployment packages
 
 > [!הגדרה] Deployment package
 > החבילה שצריך ליצור כדי לפרוס פונקציה דרך ה־Lambda API, כלי שורת הפקודה או ה־SDKs. צריך אותה גם אם הפונקציה כתובה **בשפה מקומפלת**, או כדי **להוסיף תלויות**.
@@ -18,7 +18,7 @@ description: deployment packages (.zip או container image) והמגבלות ש
 | **איך** | דוחסים את קוד האפליקציה והתלויות, ומעלים ל־Lambda. כשכותבים ב־console, Lambda יוצר את ה־.zip **אוטומטית** | אורזים את הקוד והתלויות כ־container image, ומעלים ל־container registry ב־**Amazon ECR** (Elastic Container Registry) |
 | **היתרון** | | אפשר להשתמש בכלים, ב־workflows ובתלויות **המוכרים של containers** |
 
-## 41.2 העלאת .zip
+## 40.2 העלאת .zip
 
 יש שלוש דרכים לתת ל־Lambda חבילת .zip:
 
@@ -34,13 +34,13 @@ description: deployment packages (.zip או container image) והמגבלות ש
 > | בעורך ה־console | **3 MB** |
 > | קובץ בודד | **512 KB** |
 
-## 41.3 פריסה כ־container image
+## 40.3 פריסה כ־container image
 
 1. **`docker push`:** מעלים את ה־image ל־**Amazon ECR**.
 2. **CreateFunction** (סטטוס **PENDING**): שירות Lambda **מושך** את ה־image מ־ECR, **מבצע לו אופטימיזציה**, ו**פורס** אותו ל־Lambda.
 3. **Invoke** (סטטוס **ACTIVE**): אחרי שהתהליך וההגדרות הסתיימו, הפונקציה **מוכנה להפעלה**.
 
-## 41.4 Versions
+## 40.4 Versions
 
 > [!הגדרה] Version
 > **עותק בלתי ניתן לשינוי** (immutable) של הקוד ושל ההגדרות של פונקציית Lambda.
@@ -53,7 +53,7 @@ description: deployment packages (.zip או container image) והמגבלות ש
 
 עם versions עובדים עם וריאציות שונות של הפונקציה בתהליך הפיתוח, כמו development, ‏beta ו־production.
 
-## 41.5 Aliases
+## 40.5 Aliases
 
 > [!הגדרה] Alias
 > **מצביע שאפשר לשנות** (mutable) ל**גרסה מסוימת** של פונקציה. **לכל alias יש ARN משלו**.
@@ -71,16 +71,16 @@ description: deployment packages (.zip או container image) והמגבלות ש
 - **Version** = snapshot **קבוע** (immutable), עם ARN עם מספר.
 - **Alias** = **מצביע שאפשר להזיז** (mutable) לגרסה, עם ARN עם שם.
 
-ראינו שימוש דומה ב־aliases [[ט - REST APIs עם API Gateway/34 - פריסה ובקרת גישה#34.2 Stage variables|עם stage variables ב־API Gateway]].
+ראינו שימוש דומה ב־aliases [[ט - REST APIs עם API Gateway/33 - פריסה ובקרת גישה#33.2 Stage variables|עם stage variables ב־API Gateway]].
 
-## 41.6 Custom runtimes
+## 40.6 Custom runtimes
 
 - עם **custom runtimes** אפשר להשתמש **בשפות אחרות** ב־Lambda.
 - Lambda נותן **runtime interface** לקבלת אירועים ולשליחת תשובות.
 - קובץ ה־**`bootstrap`** הוא **נקודת הכניסה** של ה־runtime.
 - אפשר לפרוס custom runtime **ליד קוד הפונקציה**, או **ב־layer**.
 
-## 41.7 Lambda layers
+## 40.7 Lambda layers
 
 כשבונים אפליקציות serverless, נפוץ שיש **קוד משותף** לכמה פונקציות: קוד מותאם שכמה פונקציות משתמשות בו, או ספרייה סטנדרטית. פעם היה צריך **לארוז ולפרוס את הקוד המשותף יחד עם כל פונקציה** שמשתמשת בו.
 
@@ -99,7 +99,7 @@ description: deployment packages (.zip או container image) והמגבלות ש
 > [!לא-קריטי]- לא קריטי: layer ציבורי לדוגמה
 > AWS פרסמה layer ציבורי עם **NumPy ו־SciPy**, ספריות מדעיות ל־Python, שעוזר לאפליקציות של עיבוד נתונים ו־machine learning.
 
-## 41.8 פריסה מה־CLI
+## 40.8 פריסה מה־CLI
 
 **יצירת פונקציה:**
 
@@ -174,7 +174,7 @@ aws lambda update-function-code \
 > - **Custom runtimes** = שפות אחרות, עם קובץ **bootstrap**.
 > - **Layers** = קוד משותף ב־.zip, עד **5** לפונקציה, ועד **250 MB** ביחד.
 
-## 41.9 שאלות לתרגול
+## 40.9 שאלות לתרגול
 
 > [!שאלה|ltr] Question 1
 > A developer deployed an application to a Lambda function. To stay under the deployment package size quota, the developer did not include the dependencies, and now the function fails because they are missing.
@@ -187,7 +187,7 @@ aws lambda update-function-code \
 > - D. Create a layer that contains the missing dependencies and attach it to the function
 
 > [!תשובה]- תשובה
-> התשובה: **D**. ‏**Lambda layer** הוא ארכיון נפרד עם ספריות ותלויות, שמצמידים לפונקציה. כך ה־deployment package עצמו נשאר קטן (ראה [[#41.7 Lambda layers|41.7]]).
+> התשובה: **D**. ‏**Lambda layer** הוא ארכיון נפרד עם ספריות ותלויות, שמצמידים לפונקציה. כך ה־deployment package עצמו נשאר קטן (ראה [[#40.7 Lambda layers|40.7]]).
 > - **A** ו־**B** מכניסים את התלויות בחזרה לחבילה, ושוב חורגים מהמכסה.
 > - **C:** משתני סביבה מכילים ערכים, לא קוד.
 >
@@ -207,8 +207,8 @@ ___
 > - E. An exchange rate table that an external job updates every few hours
 
 > [!תשובה]- תשובה
-> התשובה: **B** ו־**D**. ‏deployment package הוא **קוד האפליקציה וכל התלויות והספריות** שהיא צריכה (ראה [[י - Serverless עם Lambda/37 - מבוא ל-AWS Lambda#37.5 ממה מורכבת פונקציה|37.5]], [[#41.1 Deployment packages|41.1]]).
-> - **A** ו־**C:** הגדרות שצריך לשנות בלי פריסה מחדש לא שמים בחבילה. מעבירים אותן מבחוץ, למשל ב־environment variables (ראה [[י - Serverless עם Lambda/40 - כתיבה והגדרה של פונקציות#40.5 הגדרות קוד|40.5]]). וגם לא שומרים credentials בתוך הקוד (ראה [[ו - אבטחת גישה עם IAM/20 - אימות עם IAM#20.6 קובץ ה־credentials ו־profiles|20.6]]).
+> התשובה: **B** ו־**D**. ‏deployment package הוא **קוד האפליקציה וכל התלויות והספריות** שהיא צריכה (ראה [[י - Serverless עם Lambda/36 - מבוא ל-AWS Lambda#36.5 ממה מורכבת פונקציה|36.5]], [[#40.1 Deployment packages|40.1]]).
+> - **A** ו־**C:** הגדרות שצריך לשנות בלי פריסה מחדש לא שמים בחבילה. מעבירים אותן מבחוץ, למשל ב־environment variables (ראה [[י - Serverless עם Lambda/39 - כתיבה והגדרה של פונקציות#39.5 הגדרות קוד|39.5]]). וגם לא שומרים credentials בתוך הקוד (ראה [[ו - אבטחת גישה עם IAM/19 - אימות עם IAM#19.6 קובץ ה־credentials ו־profiles|19.6]]).
 > - **E:** נתונים שמתעדכנים כל כמה שעות היו מחייבים פריסה חדשה בכל עדכון.
 >
 > מקור: [שאלות הדוגמה החינמיות של CertSafari למבחן Developer Associate (DVA-C02)](https://www.certsafari.com/aws/developer-associate/practice-questions), שאלה 19 (בניסוח חופשי).

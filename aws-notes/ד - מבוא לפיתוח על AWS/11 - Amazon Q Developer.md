@@ -1,11 +1,11 @@
 ---
 publish: true
-url: developing-on-aws/12-amazon-q-developer
+url: developing-on-aws/11-amazon-q-developer
 description: עוזר הקוד מבוסס ה-AI של AWS, איך הוא תומך בכל שלבי מחזור חיי הפיתוח, ודוגמה למימוש פיצ'ר חדש עם /dev.
 ---
-# חלק 12: Amazon Q Developer
+# חלק 11: Amazon Q Developer
 
-## 12.1 מה זה Amazon Q Developer
+## 11.1 מה זה Amazon Q Developer
 
 בכתיבת קוד יש אתגרים. כדי להקל על חלק מהם, AWS הציגה את Amazon Q Developer.
 
@@ -29,7 +29,7 @@ description: עוזר הקוד מבוסס ה-AI של AWS, איך הוא תומך
 > [!חשוב] גישת no-code
 > אפשר **לתאר בשפה טבעית** את האפליקציה שרוצים, ו־Amazon Q Developer יציע את הקוד, כך שלא צריך לכתוב את כל הקוד בעצמכם. זה שימושי במיוחד ל**אפליקציות web פשוטות**, ל**אוטומציה של תהליכים עסקיים**, ול**אבות טיפוס והוכחות היתכנות** (prototypes, proofs of concept).
 
-## 12.2 התמיכה לאורך מחזור חיי הפיתוח (SDLC)
+## 11.2 התמיכה לאורך מחזור חיי הפיתוח (SDLC)
 
 Amazon Q תומך במפתחים בכל השלבים של **מחזור חיי פיתוח התוכנה** (Software Development Lifecycle, SDLC):
 
@@ -41,7 +41,7 @@ Amazon Q תומך במפתחים בכל השלבים של **מחזור חיי פ
 | **Operate** | פתרון **שגיאות**, למשל ב־AWS Lambda, ‏Amazon EC2 ו־Amazon ECS. ניתוח של חיבוריות ברשת (VPC Reachability Analyzer) וטיפים לדיבוג ואופטימיזציה |
 | **Maintain and modernize** | ה־**Amazon Q Developer Agent for code transformation** משדרג פרויקטים לגרסאות שפה עדכניות יותר |
 
-## 12.3 דוגמה: מימוש פיצ'ר חדש עם `/dev`
+## 11.3 דוגמה: מימוש פיצ'ר חדש עם `/dev`
 
 ב־IDE, Amazon Q Developer יכול לפתח פיצ'רים או לשנות קוד בפרויקט. מסבירים לו מה רוצים, והוא משתמש **בהקשר של הפרויקט הנוכחי** כדי לייצר **תוכנית מימוש** ואת הקוד שמממש אותה. הדוגמה: יצירת RESTful API endpoint לפרויקט Java קיים.
 
@@ -90,7 +90,7 @@ public class GreetingResource extends Application {
 > - **SDLC:** Plan, ‏Create, ‏Test and secure, ‏Operate, ‏Maintain and modernize (עם ה־Agent for code transformation).
 > - **`/dev` ב־IDE:** prompt → תוכנית → Generate code → בדיקת diff → Insert code → validation (‏BUILD SUCCESS).
 
-## 12.4 שאלות לתרגול
+## 11.4 שאלות לתרגול
 
 > [!שאלה|ltr] Question 1
 > A development team wants an AI assistant in its IDE that can answer questions about the codebase, explain existing code, and help troubleshoot problems.
@@ -103,7 +103,7 @@ public class GreetingResource extends Application {
 > - D. Amazon Transcribe
 
 > [!תשובה]- תשובה
-> התשובה: **B**. ‏Amazon Q Developer הוא עוזר קוד מבוסס generative AI, ש**משוחח על קוד** (ראה [[#12.1 מה זה Amazon Q Developer|12.1]]). ב־IDE הוא עוזר להבין את בסיס הקוד, מסביר קוד, ועוזר לפתור שגיאות (ראה [[#12.2 התמיכה לאורך מחזור חיי הפיתוח (SDLC)|12.2]]).
+> התשובה: **B**. ‏Amazon Q Developer הוא עוזר קוד מבוסס generative AI, ש**משוחח על קוד** (ראה [[#11.1 מה זה Amazon Q Developer|11.1]]). ב־IDE הוא עוזר להבין את בסיס הקוד, מסביר קוד, ועוזר לפתור שגיאות (ראה [[#11.2 התמיכה לאורך מחזור חיי הפיתוח (SDLC)|11.2]]).
 > - **A**, **C** ו־**D:** שירותים לניתוח טקסט, מסמכים ואודיו. הם לא עובדים על קוד.
 >
 > מקור: [מאגר השאלות הפתוח של CloudCertPrep למבחן AI Practitioner (AIF-C01)](https://github.com/nastaso/cloudcertprep/blob/main/src/data/aif-c01/domain1.json), שאלה aif-q357 (בניסוח חופשי).
@@ -121,7 +121,7 @@ ___
 > - D. Research and write the test cases by hand, then add the documentation
 
 > [!תשובה]- תשובה
-> התשובה: **B**. ‏Amazon Q Developer עובד **בתוך ה־IDE** ועוזר לכתוב **בדיקות יחידה** (בשלב Test and secure, ראה [[#12.2 התמיכה לאורך מחזור חיי הפיתוח (SDLC)|12.2]]). אין צורך לצאת מסביבת העבודה.
+> התשובה: **B**. ‏Amazon Q Developer עובד **בתוך ה־IDE** ועוזר לכתוב **בדיקות יחידה** (בשלב Test and secure, ראה [[#11.2 התמיכה לאורך מחזור חיי הפיתוח (SDLC)|11.2]]). אין צורך לצאת מסביבת העבודה.
 > - **C:** לבנות אפליקציה משלכם זה הרבה יותר עבודה.
 > - **D:** עבודה ידנית, ההפך מ"הכי מעט מאמץ".
 > - **A:** מוסיף צעדים ידניים, ושולח את הקוד לשירות חיצוני.

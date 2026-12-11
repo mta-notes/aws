@@ -1,11 +1,11 @@
 ---
 publish: true
-url: dynamodb/28-streams-global-tables-and-backup
+url: dynamodb/27-streams-global-tables-and-backup
 description: DynamoDB Streams (stream records ו-shards), global tables (replicas ו-last writer wins), גיבויים לפי דרישה ו-point-in-time recovery.
 ---
-# חלק 28: Streams, global tables וגיבוי
+# חלק 27: Streams, global tables וגיבוי
 
-## 28.1 DynamoDB Streams
+## 27.1 DynamoDB Streams
 
 אפליקציות יכולות להרוויח מ**לכידת שינויים** בפריטים של טבלה **ברגע שהם קורים**. למשל, אפליקציה משנה העדפות משתמשים שנשמרות בטבלת DynamoDB, ואפליקציה **אחרת**, כמו שרת פרסומות, צריכה להגיב להעדפות החדשות ולהציג פרסומות אחרות.
 
@@ -27,7 +27,7 @@ description: DynamoDB Streams (stream records ו-shards), global tables (replica
 
 שירותי AWS אחרים, כמו **AWS Lambda**, יכולים לצרוך streams. מקרי שימוש טובים: **לשלוח התראות** כשמשהו נוסף לטבלה, או **לבצע פעולה אוטומטית** כשערך מגיע לסף מסוים.
 
-## 28.2 Global tables
+## 27.2 Global tables
 
 DynamoDB מפזר אוטומטית את הנתונים והתעבורה של הטבלאות על מספיק שרתים, כדי לעמוד בדרישות התעבורה והאחסון, עם ביצועים מהירים ועקביים. כל הנתונים על **SSD**, ומשוכפלים אוטומטית בין כמה **AZs** ב־Region, וכך יש **זמינות גבוהה ועמידות** מובנות. אבל מה עם **כמה Regions**?
 
@@ -41,7 +41,7 @@ DynamoDB מפזר אוטומטית את הנתונים והתעבורה של ה�
 > - **בלי global tables:** יוצרים שלוש טבלאות `CustomerProfiles` זהות בשלושה Regions. הן **נפרדות לגמרי**, ושינוי באחת לא מופיע באחרות. אפשר לכתוב קוד שישכפל ביניהן, אבל זה **ארוך ומייגע**.
 > - **עם global tables:** יוצרים global table משלוש הטבלאות, ו־DynamoDB **משכפל את השינויים אוטומטית**. בנוסף, אם Region אחד לא זמין זמנית, הלקוחות עדיין יכולים לגשת לנתונים ב־Regions האחרים.
 
-## 28.3 איך השכפל עובד
+## 27.3 איך השכפל עובד
 
 > [!הגדרה] Replica table
 > טבלת DynamoDB אחת שמתפקדת **כחלק מ־global table**. global table הוא אוסף של replicas.
@@ -53,7 +53,7 @@ DynamoDB מפזר אוטומטית את הנתונים והתעבורה של ה�
 > [!מלכודת] אין שכפול חלקי
 > DynamoDB **לא תומך בשכפול חלקי** של רק חלק מהפריטים. כל replica מכילה את **כל** הפריטים.
 
-## 28.4 עדכונים מקבילים
+## 27.4 עדכונים מקבילים
 
 > [!הגדרה] Last writer wins
 > מנגנון יישוב ההתנגשויות של global tables: כשאפליקציות מעדכנות **אותו פריט בכמה Regions בערך באותו זמן**, **העדכון האחרון גובר**.
@@ -63,7 +63,7 @@ DynamoDB עושה **מאמץ מיטבי** (best effort) לזהות את הכות
 > [!דוגמה] לדוגמה: אדום או ירוק?
 > ב־Replica 1 נכתב `Color = "Red"` ב־11:21:03, וב־Replica 2 נכתב `Color = "Green"` ב־11:21:04. אחרי ההתכנסות, בכל ה־replicas הערך הוא **`Green`**, כי הוא נכתב אחרון.
 
-## 28.5 גיבוי ושחזור
+## 27.5 גיבוי ושחזור
 
 אפשר לגבות ולשחזר מה־**Console**, מה־**CLI** או מה־**API** של DynamoDB.
 
@@ -92,7 +92,7 @@ DynamoDB עושה **מאמץ מיטבי** (best effort) לזהות את הכות
 > - **עדכונים מקבילים:** **last writer wins**, ‏eventual consistency.
 > - **On-demand backup** = גיבוי מלא, בלי הגבלת כמות, בלי לצרוך throughput. **PITR** = שחזור לכל נקודה ב־**35 הימים** האחרונים.
 
-## 28.6 שאלות לתרגול
+## 27.6 שאלות לתרגול
 
 > [!שאלה|ltr] Question 1
 > Which scenarios are example use cases for Amazon DynamoDB Streams? (Choose TWO.)
@@ -104,7 +104,7 @@ DynamoDB עושה **מאמץ מיטבי** (best effort) לזהות את הכות
 > - E. An application that needs an in-memory data store
 
 > [!תשובה]- תשובה
-> התשובות: **C** ו־**D**. ‏DynamoDB Streams לוכד **רצף מסודר לפי זמן** של שינויים בטבלה. אפשר להשתמש בו כדי **לשלוח התראות** כשנוסף פריט, או **לבצע פעולה אוטומטית** לפי סף (ראה [[#28.1 DynamoDB Streams|28.1]]).
+> התשובות: **C** ו־**D**. ‏DynamoDB Streams לוכד **רצף מסודר לפי זמן** של שינויים בטבלה. אפשר להשתמש בו כדי **לשלוח התראות** כשנוסף פריט, או **לבצע פעולה אוטומטית** לפי סף (ראה [[#27.1 DynamoDB Streams|27.1]]).
 > - **A**, ‏**B** ו־**E** עוסקים בביצועי קריאה או במאגר בזיכרון, לא בתגובה לשינויים.
 >
 > מקור: ה־Knowledge Check של מודול 5 בקורס (AWS Academy Cloud Development).
@@ -120,9 +120,9 @@ ___
 > - D. With a global table, DynamoDB supports partial replication of some of the items in a table
 
 > [!תשובה]- תשובה
-> התשובה: **C** (ראה [[#28.2 Global tables|28.2]]).
+> התשובה: **C** (ראה [[#27.2 Global tables|27.2]]).
 > - **A:** ‏global tables משכפלות **בין** Regions, לא בתוך Region אחד.
-> - **B:** הן משתמשות ב־**DynamoDB Streams**, לא ב־S3 (ראה [[#28.3 איך השכפל עובד|28.3]]).
+> - **B:** הן משתמשות ב־**DynamoDB Streams**, לא ב־S3 (ראה [[#27.3 איך השכפל עובד|27.3]]).
 > - **D:** **אין** שכפול חלקי. כל replica מכילה את כל הפריטים.
 >
 > מקור: ה־Knowledge Check של מודול 5 בקורס (AWS Academy Cloud Development).
@@ -138,7 +138,7 @@ ___
 > - D. The last calendar month
 
 > [!תשובה]- תשובה
-> התשובה: **C**. ‏PITR מאפשר לשחזר טבלה לכל נקודת זמן ב־**35 הימים** האחרונים, ומגן מפני כתיבה או מחיקה בטעות (ראה [[#28.5 גיבוי ושחזור|28.5]]).
+> התשובה: **C**. ‏PITR מאפשר לשחזר טבלה לכל נקודת זמן ב־**35 הימים** האחרונים, ומגן מפני כתיבה או מחיקה בטעות (ראה [[#27.5 גיבוי ושחזור|27.5]]).
 > - **D** מטעה: אורך של חודש קלנדרי משתנה, ו־PITR נותן חלון **קבוע** של 35 יום.
 >
 > מקור: ה־Knowledge Check של מודול 5 בקורס (AWS Academy Cloud Development).
@@ -156,7 +156,7 @@ ___
 > - D. Use global tables with a primary table in one Region and a read replica in each of the other Regions
 
 > [!תשובה]- תשובה
-> התשובה: **C**. ‏global table הוא פתרון **מנוהל**, ‏**multi-Region** ו־**multi-active**, שמסנכרן את הטבלאות בין ה־Regions בלי לבנות פתרון שכפול משלכם (ראה [[#28.2 Global tables|28.2]]).
+> התשובה: **C**. ‏global table הוא פתרון **מנוהל**, ‏**multi-Region** ו־**multi-active**, שמסנכרן את הטבלאות בין ה־Regions בלי לבנות פתרון שכפול משלכם (ראה [[#27.2 Global tables|27.2]]).
 > - **A:** טבלאות עם אותו שם לא מסתנכרנות לבד.
 > - **B:** סנכרון שכותבים בעצמכם הוא בדיוק התקורה שרוצים לחסוך.
 > - **D:** ב־global table אין טבלה ראשית ו־read replicas. כל replica מקבלת גם כתיבות.

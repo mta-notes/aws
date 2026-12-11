@@ -1,11 +1,11 @@
 ---
 publish: true
-url: dynamodb/26-dynamodb-key-concepts
+url: dynamodb/25-dynamodb-key-concepts
 description: הרכיבים של DynamoDB (טבלה, פריט, attribute ו-primary key), simple מול composite primary key, וסוגי ה-attributes.
 ---
-# חלק 26: מושגי יסוד ב־DynamoDB
+# חלק 25: מושגי יסוד ב־DynamoDB
 
-## 26.1 הרכיבים הבסיסיים
+## 25.1 הרכיבים הבסיסיים
 
 > [!הגדרה] Table (טבלה)
 > DynamoDB שומר נתונים **בטבלאות**. טבלה מכילה **פריטים** עם **attributes**.
@@ -38,7 +38,7 @@ description: הרכיבים של DynamoDB (טבלה, פריט, attribute ו-prim
 | SensorA | 2021-01-04T10:19:30 | 35 |
 | SensorB | 2021-03-04T11:21:20 | 28 |
 
-## 26.2 שני סוגי primary key
+## 25.2 שני סוגי primary key
 
 > [!הגדרה] Simple primary key
 > מורכב מ**attribute אחד**, שנקרא **partition key**. DynamoDB בונה **אינדקס לא ממוין** על ה־attribute הזה. כל פריט מזוהה באופן ייחודי לפי **ערך ה־partition key** שלו.
@@ -57,7 +57,7 @@ description: הרכיבים של DynamoDB (טבלה, פריט, attribute ו-prim
 
 ובעברית פשוטה: DynamoDB הוא גם **key-value store** וגם **document store**. בדוגמאות, ה־primary key (‏partition key, ו־sort key אם יש) הוא ה־**key**, ושאר ה־attributes הם ה־**value** שמתאים לו.
 
-## 26.3 פריטים וסוגי attributes
+## 25.3 פריטים וסוגי attributes
 
 > [!חשוב] בלי סכמה מוגדרת מראש
 > בניגוד למסד רלציוני, DynamoDB **לא מוגבל בסכמה מוגדרת מראש**. לפריט יכול להיות **כל מספר של attributes**, עם סוגי ערכים שונים. פריטים שונים **באותה טבלה** יכולים להיות עם **מספר שונה של attributes**.
@@ -104,7 +104,7 @@ description: הרכיבים של DynamoDB (טבלה, פריט, attribute ו-prim
 > - **סוגים:** Scalar (מספר, מחרוזת, בינארי, בוליאני, null), ‏Set, ‏Document (‏List, ‏Map).
 > - פריט עד **400 KB**.
 
-## 26.4 שאלות לתרגול
+## 25.4 שאלות לתרגול
 
 > [!שאלה|ltr] Question 1
 > Which component is part of an Amazon DynamoDB table?
@@ -115,7 +115,7 @@ description: הרכיבים של DynamoDB (טבלה, פריט, attribute ו-prim
 > - D. Columns
 
 > [!תשובה]- תשובה
-> התשובה: **C**. הרכיבים של DynamoDB הם טבלאות, פריטים, **attributes** ו־primary keys (ראה [[#26.1 הרכיבים הבסיסיים|26.1]]).
+> התשובה: **C**. הרכיבים של DynamoDB הם טבלאות, פריטים, **attributes** ו־primary keys (ראה [[#25.1 הרכיבים הבסיסיים|25.1]]).
 > - **A:** ‏DynamoDB הוא NoSQL **בלי סכמה** קבועה.
 > - **B:** ‏DynamoDB משתמש ב־PartiQL, לא ב־SQL רגיל.
 > - **D:** "עמודות" זה מונח של מסדים רלציוניים. המקבילה ב־DynamoDB היא attributes.
@@ -135,7 +135,7 @@ ___
 > - D. No two items in the table can have the same primary key
 
 > [!תשובה]- תשובה
-> התשובה: **D**. כשיש partition key ו־sort key, **השילוב** שלהם הוא ה־primary key, והוא חייב להיות **ייחודי** לכל פריט (ראה [[#26.2 שני סוגי primary key|26.2]]).
+> התשובה: **D**. כשיש partition key ו־sort key, **השילוב** שלהם הוא ה־primary key, והוא חייב להיות **ייחודי** לכל פריט (ראה [[#25.2 שני סוגי primary key|25.2]]).
 > - **A:** ‏simple primary key הוא רק partition key. כאן זה **composite**.
 > - **B:** פריטים **יכולים** לחלוק partition key, אם ה־sort keys שלהם שונים.
 > - **C:** ‏sort keys **יכולים** לחזור, כל עוד ה־partition keys שונים.
@@ -153,7 +153,7 @@ ___
 > - D. A database is a collection of tables, tables have keys and attributes, and an attribute has a name and a value
 
 > [!תשובה]- תשובה
-> התשובה: **C**. הנתונים נשמרים **בטבלאות**, טבלה מכילה **פריטים**, וכל פריט הוא קבוצה של **attributes** עם primary key שמזהה אותו (ראה [[#26.1 הרכיבים הבסיסיים|26.1]]).
+> התשובה: **C**. הנתונים נשמרים **בטבלאות**, טבלה מכילה **פריטים**, וכל פריט הוא קבוצה של **attributes** עם primary key שמזהה אותו (ראה [[#25.1 הרכיבים הבסיסיים|25.1]]).
 > - **A:** חסרה הטבלה, שמכילה את הפריטים.
 > - **B** ו־**D:** אין ב־DynamoDB רמה של "database" מעל הטבלאות. ב־**D** גם המפתחות שייכים לפריטים, לא לטבלה.
 >

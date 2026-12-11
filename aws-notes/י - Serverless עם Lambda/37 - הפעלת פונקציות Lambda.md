@@ -1,11 +1,11 @@
 ---
 publish: true
-url: lambda/38-invoking-lambda
+url: lambda/37-invoking-lambda
 description: מודל push (סינכרוני ואסינכרוני) מול pull (polling), event source mappings, טיפול בשגיאות בכל מודל, ודוגמאות הפעלה מה-CLI.
 ---
-# חלק 38: הפעלת פונקציות Lambda
+# חלק 37: הפעלת פונקציות Lambda
 
-## 38.1 Push מול pull
+## 37.1 Push מול pull
 
 כל event source מפעיל פונקציית Lambda באחד משני מודלים:
 
@@ -17,7 +17,7 @@ description: מודל push (סינכרוני ואסינכרוני) מול pull (
 
 ל־push יש שני סוגים: **סינכרוני** ו**אסינכרוני**.
 
-## 38.2 Push סינכרוני
+## 37.2 Push סינכרוני
 
 בהפעלה **סינכרונית**, השירות **מחכה לתשובה** מהפונקציה. למשל, כש־**API Gateway** הוא ה־event source: client ששולח בקשה ל־API מצפה לתשובה **מיד**. סוג ההפעלה ב־API הוא **`RequestResponse`**.
 
@@ -26,7 +26,7 @@ description: מודל push (סינכרוני ואסינכרוני) מול pull (
 
 דוגמאות ל־event sources סינכרוניים: Elastic Load Balancing, ‏Amazon Cognito, ‏Amazon Lex, ‏Amazon Alexa, ‏**Amazon API Gateway**, ‏AWS CloudFormation, ‏Amazon CloudFront, ‏Amazon Kinesis Data Firehose.
 
-## 38.3 Push אסינכרוני
+## 37.3 Push אסינכרוני
 
 בהפעלה **אסינכרונית**, Lambda **מכניס את האירוע לתור** לפני שהוא מעביר אותו לפונקציה. השירות שהפעיל מקבל **תשובת הצלחה ברגע שהאירוע נכנס לתור**, ולא יודע מה קורה אחר כך: הוא "**שולח ושוכח**" (sends it then forgets it). סוג ההפעלה ב־API הוא **`Event`**.
 
@@ -38,7 +38,7 @@ description: מודל push (סינכרוני ואסינכרוני) מול pull (
 > [!מלכודת] מי בוחר את סוג ההפעלה?
 > כשאתם מפעילים בעצמכם (פעולת `invoke`), **אתם** בוחרים סינכרוני או אסינכרוני. אבל כששירות AWS הוא ה־trigger, סוג ההפעלה **קבוע מראש** לכל שירות, ו**אין לכם שליטה** עליו.
 
-## 38.4 Pull (polling)
+## 37.4 Pull (polling)
 
 > [!הגדרה] Event source mapping
 > מיפוי בין event source לפונקציה: Lambda **קורא פריטים** מה־event source **ומפעיל את הפונקציה**. כאן **שירות Lambda עצמו** שולף את הנתונים מה־stream או מהתור (פעולת `CreateEventSourceMapping`).
@@ -53,7 +53,7 @@ description: מודל push (סינכרוני ואסינכרוני) מול pull (
 > [!חשוב] עלות ה־polling
 > **ה־polling עצמו לא עולה כסף.** משלמים רק אם יש פעולות שנובעות מה־poll.
 
-## 38.5 הפעלה מה־CLI
+## 37.5 הפעלה מה־CLI
 
 **סינכרונית:**
 
@@ -90,7 +90,7 @@ aws lambda invoke \
 > - כששירות AWS הוא ה־trigger, **סוג ההפעלה קבוע** לשירות.
 > - **Pull** עם **event source mapping:** ‏**streams** (‏DynamoDB Streams, ‏Kinesis), שבהם record שגוי חוסם עד תפוגה של 24 שעות, ו**תורים** (‏SQS), שבהם ההודעה חוזרת לתור. ה־polling עצמו בחינם.
 
-## 38.6 שאלות לתרגול
+## 37.6 שאלות לתרגול
 
 > [!שאלה|ltr] Question 1
 > An ecommerce application runs on Amazon EC2 instances in an Auto Scaling group behind an Application Load Balancer. After each successful order, the application immediately posts the order data to a third-party affiliate's tracking system.
@@ -106,8 +106,8 @@ aws lambda invoke \
 > - E. Increase the memory of the new Lambda function
 
 > [!תשובה]- תשובה
-> התשובה: **B** ו־**D**. עם **תור SQS**, ‏Lambda מושך את ההזמנות מהתור (**pull**), והודעה שנכשלת **חוזרת לתור** ולא הולכת לאיבוד (ראה [[#38.4 Pull (polling)|38.4]]). הקטנת ה־**reserved concurrency** מגבילה כמה הפעלות רצות במקביל (ראה [[י - Serverless עם Lambda/37 - מבוא ל-AWS Lambda#37.6 סביבות ריצה זמניות ו־concurrency|37.6]]), וכך **לא מציפים את המערכת בצד השני** (ראה [[י - Serverless עם Lambda/40 - כתיבה והגדרה של פונקציות#40.3 הגדרות ביצועים|40.3]]).
-> - **A:** הפעלה אסינכרונית מנתקת את האפליקציה מהקריאה, אבל לא מגבילה את הקצב, ואירוע שנכשל מקבל רק **שני ניסיונות חוזרים** (ראה [[#38.3 Push אסינכרוני|38.3]]).
+> התשובה: **B** ו־**D**. עם **תור SQS**, ‏Lambda מושך את ההזמנות מהתור (**pull**), והודעה שנכשלת **חוזרת לתור** ולא הולכת לאיבוד (ראה [[#37.4 Pull (polling)|37.4]]). הקטנת ה־**reserved concurrency** מגבילה כמה הפעלות רצות במקביל (ראה [[י - Serverless עם Lambda/36 - מבוא ל-AWS Lambda#36.6 סביבות ריצה זמניות ו־concurrency|36.6]]), וכך **לא מציפים את המערכת בצד השני** (ראה [[י - Serverless עם Lambda/39 - כתיבה והגדרה של פונקציות#39.3 הגדרות ביצועים|39.3]]).
+> - **A:** הפעלה אסינכרונית מנתקת את האפליקציה מהקריאה, אבל לא מגבילה את הקצב, ואירוע שנכשל מקבל רק **שני ניסיונות חוזרים** (ראה [[#37.3 Push אסינכרוני|37.3]]).
 > - **C:** המתנה ארוכה יותר לא מקטינה את העומס על המערכת של השותף.
 > - **E:** זיכרון משפיע על כוח החישוב של הפונקציה, לא על מספר הקריאות לשותף.
 >
@@ -126,7 +126,7 @@ ___
 > - D. A larger maximum message size on the queue
 
 > [!תשובה]- תשובה
-> התשובה: **A**. הודעה שנכשלת **חוזרת לתור**, ו־Lambda מנסה שוב. עם **dead-letter queue**, אחרי מספר ניסיונות שקובעים (`maxReceiveCount`) ההודעה עוברת לתור נפרד, ולא ממשיכה להיכשל בתור הראשי (ראה [[#38.4 Pull (polling)|38.4]]).
+> התשובה: **A**. הודעה שנכשלת **חוזרת לתור**, ו־Lambda מנסה שוב. עם **dead-letter queue**, אחרי מספר ניסיונות שקובעים (`maxReceiveCount`) ההודעה עוברת לתור נפרד, ולא ממשיכה להיכשל בתור הראשי (ראה [[#37.4 Pull (polling)|37.4]]).
 > - **B:** ‏deduplication מונע הודעות **כפולות**, ולא מטפל בהודעות שנכשלות.
 > - **C:** תקופת שמירה קצרה יותר תמחק גם הודעות תקינות שעוד לא עובדו, ולא מפרידה את ההודעות הבעייתיות.
 > - **D:** הגודל המקסימלי של הודעה לא משפיע על הטיפול בכשלונות.
@@ -144,7 +144,7 @@ ___
 > - D. Use Amazon EventBridge Pipes from DynamoDB Streams to Lambda
 
 > [!תשובה]- תשובה
-> התשובה: **B**. מפעילים **DynamoDB Streams** על הטבלה ויוצרים **event source mapping**: ‏Lambda בודק את ה־stream ומפעיל את הפונקציה עם **batches** של records (ראה [[#38.4 Pull (polling)|38.4]]).
+> התשובה: **B**. מפעילים **DynamoDB Streams** על הטבלה ויוצרים **event source mapping**: ‏Lambda בודק את ה־stream ומפעיל את הפונקציה עם **batches** של records (ראה [[#37.4 Pull (polling)|37.4]]).
 > - **A:** ‏EventBridge לא מקבל מעצמו אירוע על כל פריט חדש בטבלה.
 > - **C:** דורש שינוי בקוד של כל מי שכותב לטבלה.
 > - **D:** אפשרי, אבל מוסיף רכיב נוסף. ה־mapping הישיר פשוט יותר.

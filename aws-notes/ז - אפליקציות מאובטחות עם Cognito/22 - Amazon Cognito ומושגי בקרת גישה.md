@@ -1,11 +1,11 @@
 ---
 publish: true
-url: cognito/23-amazon-cognito
+url: cognito/22-amazon-cognito
 description: המושגים authentication, authorization ו-IdP, התקנים SAML, OIDC ו-JWT, מה זה Amazon Cognito, וההבדל בין user pools ל-identity pools.
 ---
-# חלק 23: Amazon Cognito ומושגי בקרת גישה
+# חלק 22: Amazon Cognito ומושגי בקרת גישה
 
-## 23.1 מושגי מפתח בבקרת גישה
+## 22.1 מושגי מפתח בבקרת גישה
 
 > [!הגדרה] Authentication
 > **אימות הזהות** של המשתמש.
@@ -13,7 +13,7 @@ description: המושגים authentication, authorization ו-IdP, התקנים S
 > [!הגדרה] Authorization
 > **אימות ההרשאות** של המשתמש: מה מותר לו לעשות.
 
-את ההבדל ביניהם ראינו [[ו - אבטחת גישה עם IAM/19 - מבוא ל-IAM#19.2 אימות מול הרשאה|בפרק 19.2]].
+את ההבדל ביניהם ראינו [[ו - אבטחת גישה עם IAM/18 - מבוא ל-IAM#18.2 אימות מול הרשאה|בפרק 18.2]].
 
 > [!הגדרה] Identity provider (IdP)
 > **ספק זהות**: מנהל את מידע הזהות ונותן **שירותי אימות**.
@@ -28,7 +28,7 @@ description: המושגים authentication, authorization ו-IdP, התקנים S
 
 ובעברית פשוטה: עם OIDC האתר שלכם נותן ל־IdP חיצוני לאמת את המשתמשים, ולא צריך לשמור משתמשים בעצמו.
 
-## 23.2 מה זה Amazon Cognito
+## 22.2 מה זה Amazon Cognito
 
 > [!הגדרה] Amazon Cognito
 > שירות שנותן **אימות, הרשאה וניהול משתמשים** לאפליקציות web ומובייל.
@@ -41,7 +41,7 @@ description: המושגים authentication, authorization ו-IdP, התקנים S
 >
 > באפליקציה, **Amazon Cognito** מספק **token** לבקשות של עובדי בית הקפה לדוחות (report requests).
 
-## 23.3 User pools מול identity pools
+## 22.3 User pools מול identity pools
 
 ל־Cognito יש שני רכיבים עיקריים:
 
@@ -56,7 +56,7 @@ description: המושגים authentication, authorization ו-IdP, התקנים S
 - **User pool = מי אתה** (התחברות, ספריית משתמשים).
 - **Identity pool = לאיזה משאבי AWS מותר לך לגשת** (פרטי גישה זמניים ל־AWS).
 
-נפרט על כל אחד בפרק הבא: [[24 - User pools ו-identity pools|User pools ו־identity pools]].
+נפרט על כל אחד בפרק הבא: [[23 - User pools ו-identity pools|User pools ו־identity pools]].
 
 > [!אמלק] אמל"ק
 > - **Authentication** = אימות זהות, **Authorization** = אימות הרשאות, **IdP** = מנהל זהויות ונותן אימות.
@@ -64,7 +64,7 @@ description: המושגים authentication, authorization ו-IdP, התקנים S
 > - **Amazon Cognito** = אימות, הרשאה וניהול משתמשים לאפליקציות web ומובייל, עם IdPs חיצוניים, ופרטי גישה זמניים ל־AWS.
 > - **User pools** = ספריית משתמשים והתחברות. **Identity pools** = פרטי גישה זמניים ל־AWS.
 
-## 23.4 שאלות לתרגול
+## 22.4 שאלות לתרגול
 
 > [!שאלה|ltr] Question 1
 > A company is building a social app for mobile and web. Users must be able to sign in on every platform, and the app must keep each user's preferences.
@@ -77,7 +77,7 @@ description: המושגים authentication, authorization ו-IdP, התקנים S
 > - D. AWS IAM
 
 > [!תשובה]- תשובה
-> התשובה: **A**. ‏Cognito נותן **אימות, הרשאה וניהול משתמשים** לאפליקציות web ומובייל, ותומך בהתחברות דרך IdPs חברתיים (ראה [[#23.2 מה זה Amazon Cognito|23.2]]).
+> התשובה: **A**. ‏Cognito נותן **אימות, הרשאה וניהול משתמשים** לאפליקציות web ומובייל, ותומך בהתחברות דרך IdPs חברתיים (ראה [[#22.2 מה זה Amazon Cognito|22.2]]).
 > - **D:** ‏IAM מנהל זהויות של **AWS** (עובדים ואפליקציות), לא את משתמשי הקצה של האפליקציה.
 > - **C** הוא מנגנון שצריך לבנות בעצמכם, ו־Cognito כבר עושה אותו.
 > - **B** הוא שירות ETL, לא קשור להתחברות.

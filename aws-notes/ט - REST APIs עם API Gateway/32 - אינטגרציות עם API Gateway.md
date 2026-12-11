@@ -1,11 +1,11 @@
 ---
 publish: true
-url: rest-apis/33-integrations
+url: rest-apis/32-integrations
 description: סוגי endpoints, client-side SDKs, אינטגרציות backend, זרימת אינטגרציה, Lambda proxy מול non-proxy, mapping templates ב-VTL, first-class integrations והמרת בקשות.
 ---
-# חלק 33: אינטגרציות עם API Gateway
+# חלק 32: אינטגרציות עם API Gateway
 
-## 33.1 סוגי endpoints
+## 32.1 סוגי endpoints
 
 API Gateway מטפל בכל המשימות של קבלת ועיבוד קריאות API משלושה סוגי endpoints:
 
@@ -15,7 +15,7 @@ API Gateway מטפל בכל המשימות של קבלת ועיבוד קריאו
 | **Regional** | **מומלץ למקרים כלליים**. ל־clients **באותו Region** | **כל הסוגים** (REST, ‏HTTP, ‏WebSocket) |
 | **Private** | נגיש **רק מתוך ה־Amazon VPC** שלכם. ל־APIs פנימיים או ל־microservices פרטיים | **רק REST APIs** |
 
-## 33.2 Client-side SDKs
+## 32.2 Client-side SDKs
 
 בדרך כלל כותבים קריאות API כ**בקשות HTTPS** ל־endpoint של API Gateway. לחלופין, אפשר **לייצא SDK** ל־API שהגדרתם, ולהשתמש בו בקוד ה־client.
 
@@ -31,7 +31,7 @@ API Gateway מטפל בכל המשימות של קבלת ועיבוד קריאו
 >
 > לכן הגישה המומלצת היא **בקשות HTTPS ל־endpoint של API Gateway**: פשוט יותר לכתוב, ומאובטח יותר. כדאי רק להכיר את האפשרות של SDK למקרים שבהם הגיוני להתחבר לשירות ישירות.
 
-## 33.3 אינטגרציות backend
+## 32.3 אינטגרציות backend
 
 אינטגרציה כזו נחוצה כי הרבה שירותי AWS **לא נגישים ישירות** דרך HTTP URIs, אז אי אפשר לכתוב אליהם קריאות HTTP רגילות. במקום זה, API Gateway משמש **proxy** לבקשות לשירותי AWS ב־backend.
 
@@ -48,7 +48,7 @@ API Gateway יכול:
 > [!הגדרה] Mock endpoint
 > אפשרות ב־**REST APIs**: endpoint שמחזיר **נתוני ברירת מחדל**. שימושי ל**אבות טיפוס של front end**: ה־front end קורא ל־endpoint אמין כדי לוודא שכל התשתית במקום, ואחר כך מחליפים את ה־mock ב־backend אמיתי.
 
-## 33.4 זרימת אינטגרציה
+## 32.4 זרימת אינטגרציה
 
 לבקשה ולתשובה יש ארבעה שלבים:
 
@@ -57,7 +57,7 @@ API Gateway יכול:
 3. **Integration response:** המרה ושגיאות מותאמות (custom errors) של התשובה מה־backend.
 4. **Method response:** מידול ואימות headers של התשובה ל־client.
 
-## 33.5 Lambda: non-proxy מול proxy
+## 32.5 Lambda: non-proxy מול proxy
 
 API Gateway **עוטף** את בקשות ה־client במטא־דאטה ש־Lambda צריכה, ומעביר את הבקשה העטופה לפונקציה. **התשובה** מטופלת אחרת, לפי סוג האינטגרציה:
 
@@ -100,7 +100,7 @@ API Gateway **עוטף** את בקשות ה־client במטא־דאטה ש־Lambd
 > }
 > ```
 
-## 33.6 שינוי בקשות ותשובות ב־non-proxy
+## 32.6 שינוי בקשות ותשובות ב־non-proxy
 
 ב־non-proxy integration, API Gateway יכול **לשנות או להעשיר** את הבקשה או התשובה, ולא רק לעטוף אותן.
 
@@ -169,7 +169,7 @@ API Gateway **עוטף** את בקשות ה־client במטא־דאטה ש־Lambd
 >
 > ה־Lambda מחזירה JSON פשוט, `"message": "Hello from Lambda"`, וה־mapping template ממיר אותו לתשובה שדפדפן יכול להשתמש בה (עם `statusCode`, ‏`headers` ו־`body`).
 
-## 33.7 First-class integrations
+## 32.7 First-class integrations
 
 > [!הגדרה] First-class integration
 > מחברת **route של HTTP API** ישירות ל־**API של שירות AWS**, בדומה לאינטגרציה של API Gateway עם Lambda. כשבקשה מגיעה ל־API Gateway, **הוא מפעיל בשבילכם** את ה־API של השירות.
@@ -192,7 +192,7 @@ aws apigatewayv2 create-integration \
 
 ה־`--request-parameters` הוא ה־mapping: כתובת התור מגיעה מ־header, וגוף ההודעה מה־body.
 
-## 33.8 המרת בקשות ותשובות
+## 32.8 המרת בקשות ותשובות
 
 API Gateway יושב בין ה־client ל־endpoint, ויכול **להמיר את הבקשה** בדרך ל־endpoint, ו**להמיר את התשובה** בדרך חזרה ל־client.
 
@@ -219,7 +219,7 @@ API Gateway יושב בין ה־client ל־endpoint, ויכול **להמיר א�
 > - **First-class integration** = route של HTTP API → API של שירות AWS ישירות, עם mapping שאתם מספקים.
 > - משתמשים ב־**Lambda proxy** וב־**HTTP proxy** למעבר פשוט, ובהמרות כדי לשנות בקשות ותשובות.
 
-## 33.9 שאלות לתרגול
+## 32.9 שאלות לתרגול
 
 > [!שאלה|ltr] Question 1
 > An API in Amazon API Gateway uses a Lambda proxy integration. Clients receive HTTP 502 errors, although invoking the Lambda function directly returns a valid XML response.
@@ -232,8 +232,8 @@ API Gateway יושב בין ה־client ל־endpoint, ויכול **להמיר א�
 > - D. The integration timed out
 
 > [!תשובה]- תשובה
-> התשובה: **B**. ב־**proxy integration** התשובה **עוברת כמו שהיא**, ולכן הפונקציה צריכה לבנות אותה בעצמה במבנה ש־API Gateway מצפה לו: ‏JSON עם `statusCode`, ‏`headers` ו־`body` (ראה [[#33.5 Lambda: non-proxy מול proxy|33.5]]). ‏XML גולמי לא עומד במבנה הזה, ו־API Gateway מחזיר **502**, שגיאת **50x** בצד השרת (ראה [[ט - REST APIs עם API Gateway/30 - מבוא ל-APIs ול-REST#30.4 קודי תשובה|30.4]]). את ה־XML צריך להכניס כמחרוזת לתוך `body`.
-> - **A:** ‏mapping templates משמשים להמרות ב־**non-proxy** (ראה [[#33.6 שינוי בקשות ותשובות ב־non-proxy|33.6]]), לא ב־proxy.
+> התשובה: **B**. ב־**proxy integration** התשובה **עוברת כמו שהיא**, ולכן הפונקציה צריכה לבנות אותה בעצמה במבנה ש־API Gateway מצפה לו: ‏JSON עם `statusCode`, ‏`headers` ו־`body` (ראה [[#32.5 Lambda: non-proxy מול proxy|32.5]]). ‏XML גולמי לא עומד במבנה הזה, ו־API Gateway מחזיר **502**, שגיאת **50x** בצד השרת (ראה [[ט - REST APIs עם API Gateway/29 - מבוא ל-APIs ול-REST#29.4 קודי תשובה|29.4]]). את ה־XML צריך להכניס כמחרוזת לתוך `body`.
+> - **A:** ‏mapping templates משמשים להמרות ב־**non-proxy** (ראה [[#32.6 שינוי בקשות ותשובות ב־non-proxy|32.6]]), לא ב־proxy.
 > - **C:** בלי הרשאה, ההפעלה עצמה הייתה נכשלת. הרמז בשאלה הוא **פורמט התשובה**.
 > - **D:** ‏timeout של האינטגרציה מחזיר **504** (Gateway Timeout), לא 502.
 >

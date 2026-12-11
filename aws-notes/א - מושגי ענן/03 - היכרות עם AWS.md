@@ -1,7 +1,7 @@
 ---
 publish: true
 url: cloud-concepts/03-introduction-to-aws
-description: מהו web service, קטגוריות השירותים, איך בוחרים שירות, שלוש הדרכים לעבוד עם AWS, מבנה פקודת CLI ו-CloudShell.
+description: מהו web service, קטגוריות השירותים, איך בוחרים שירות, שלוש הדרכים לעבוד עם AWS, מבנה פקודת CLI, CloudShell, ואיך בקשה עוברת דרך ה-SDK.
 ---
 # חלק 3: היכרות עם AWS
 
@@ -14,6 +14,7 @@ description: מהו web service, קטגוריות השירותים, איך בו�
 - שבוחרים שירות לפי הצורך.
 - את שלוש הדרכים לעבוד עם AWS: דרך Console, CLI ו־SDK.
 - איך נראית פקודת CLI, ומה זה CloudShell.
+- איך בקשה עוברת דרך ה־SDK.
 
 ## 3.1 מהו web service ומה זה AWS
 
@@ -103,11 +104,11 @@ description: מהו web service, קטגוריות השירותים, איך בו�
 >
 > שינויים שנעשו דרך ה־CLI או ה־API יכולים לקחת **כמה שניות או כמה דקות** עד שהם מופיעים ב־Console.
 
-נעמיק על ה־CLI [[#3.5 מבנה פקודת AWS CLI|בהמשך הפרק]], ועל ה־SDK [[ד - מבוא לפיתוח על AWS/11 - עבודה עם AWS SDK|בפרק 11]].
+נעמיק על ה־CLI [[#3.5 מבנה פקודת AWS CLI|בהמשך הפרק]], ועל ה־SDK [[#3.7 איך בקשה עוברת דרך ה־SDK|בסוף הפרק]].
 
 ## 3.5 מבנה פקודת AWS CLI
 
-ה־AWS CLI הוא כלי **קוד פתוח**, ועם הגדרה מינימלית מקבלים בו יכולות **שקולות ל־Console**. לפני הפקודה הראשונה מגדירים לו פרטי גישה עם `aws configure` ([[ו - אבטחת גישה עם IAM/20 - אימות עם IAM#20.6 קובץ ה־credentials ו־profiles|20.6]]).
+ה־AWS CLI הוא כלי **קוד פתוח**, ועם הגדרה מינימלית מקבלים בו יכולות **שקולות ל־Console**. לפני הפקודה הראשונה מגדירים לו פרטי גישה עם `aws configure` ([[ו - אבטחת גישה עם IAM/19 - אימות עם IAM#19.6 קובץ ה־credentials ו־profiles|19.6]]).
 
 לכל פקודה ב־AWS CLI יש מבנה קבוע:
 
@@ -124,7 +125,7 @@ aws ec2 run-instances --cli-input-json file://./lcf/webserver.json
 
 `help` עובד בכל רמה: `aws help`, ‏`aws ec2 help`, ‏`aws ec2 describe-instances help`.
 
-עוד פקודות CLI אפשר לראות בפרקים על Lambda: [[י - Serverless עם Lambda/38 - הפעלת פונקציות Lambda#38.5 הפעלה מה־CLI|38.5]] ו־[[י - Serverless עם Lambda/41 - פריסת פונקציות Lambda#41.8 פריסה מה־CLI|41.8]].
+עוד פקודות CLI אפשר לראות בפרקים על Lambda: [[י - Serverless עם Lambda/37 - הפעלת פונקציות Lambda#37.5 הפעלה מה־CLI|37.5]] ו־[[י - Serverless עם Lambda/40 - פריסת פונקציות Lambda#40.8 פריסה מה־CLI|40.8]].
 
 > [!לא-קריטי]- לא קריטי: עוד כלים לשורת הפקודה ולפיתוח
 > - **AWS Tools for PowerShell:** מודולים של PowerShell (Windows PowerShell ו־PowerShell Core) שבנויים על ה־SDK for .NET, לכתיבת סקריפטים על משאבי AWS משורת הפקודה של PowerShell
@@ -148,6 +149,26 @@ aws ec2 run-instances --cli-input-json file://./lcf/webserver.json
 
 ובעברית פשוטה: CloudShell הוא טרמינל מוכן בדפדפן, שכבר מחובר לחשבון שלכם ויש בו את כל הכלים. לא צריך להתקין כלום.
 
+## 3.7 איך בקשה עוברת דרך ה־SDK
+
+עם ה־SDK, האפליקציה שולחת קריאות API לשירותי AWS ומקבלת מהם תשובות. בחמישה שלבים:
+
+1. כותבים **אפליקציה** עם AWS SDK בשפה שבחרתם.
+2. כל SDK מספק **API אחד או יותר** לעבודה עם השירותים (service client APIs ו־resource APIs).
+3. ה־SDK **בונה בקשת HTTP(S)** ל־API של השירות ושולח אותה ל־**endpoint** של השירות.
+4. השירות מבצע את הבקשה ושולח **תשובה**.
+5. ה־SDK מעבד את התשובה ומעביר אותה **בחזרה לאפליקציה**.
+
+> [!הגדרה] Endpoint
+> **כתובת URL** שהיא נקודת הכניסה לשירות web.
+
+ובעברית פשוטה: אתם קוראים לפונקציה בשפה שלכם, וה־SDK עושה בשבילכם את כל העבודה של בניית בקשת ה־HTTP, השליחה והפענוח של התשובה.
+
+ה־APIs שה־SDK מספק (שלב 2) הם בשתי רמות:
+
+- **Service client API:** רמה נמוכה. **מתודה לכל פעולה** של השירות, ושליטה מלאה בבקשה. ב־Boto3: ‏`boto3.client('s3')`.
+- **Resource API:** רמה גבוהה יותר, שקיימת רק בחלק מה־SDKs. **מחלקה לכל משאב** (למשל bucket), ופשוט יותר לכתוב. ב־Boto3: ‏`boto3.resource('s3')`.
+
 > [!אמלק] אמל"ק
 > - **Web service** הוא תוכנה שזמינה ברשת ומקבלת בקשות ומחזירה תשובות בפורמט סטנדרטי (XML או JSON).
 > - **AWS** (Amazon Web Services) היא ה־web services של Amazon: פלטפורמת ענן מאובטחת עם הרבה שירותים שעובדים יחד.
@@ -155,8 +176,10 @@ aws ec2 run-instances --cli-input-json file://./lcf/webserver.json
 > - **שלוש דרכים לעבוד:** Management Console (ממשק גרפי), CLI (פקודות) ו־SDK (מתוך הקוד). אפשר גם לקרוא ל־API ישירות. CLI ו־SDK הם **ניהול תכנותי**, שמתאים לסקריפטים.
 > - **פקודת CLI:** `aws` + שירות + פעולה + פרמטרים (`--`) + אפשרויות (כמו `--query`).
 > - **CloudShell:** CLI בדפדפן, מאומת מראש, עם הכלים מותקנים, בלי עלות, עם 1 GB לכל Region.
+> - **בקשה דרך ה־SDK:** אפליקציה → SDK → בקשת HTTP(S) ל־**endpoint** (כתובת ה־URL של השירות) → תשובה → SDK → אפליקציה.
+> - **Service client API:** מתודה לכל פעולה, שליטה מלאה. **Resource API:** מחלקה לכל משאב, ברמה גבוהה יותר.
 
-## 3.7 שאלות לתרגול
+## 3.8 שאלות לתרגול
 
 > [!שאלה|ltr] Question 1
 > AWS lets users manage their resources through a web-based user interface. What is this interface called?
@@ -275,8 +298,25 @@ ___
 
 > [!תשובה]- תשובה
 > התשובה: **C**. ה־Console הוא ממשק גרפי בדפדפן (ראה [[#3.4 שלוש דרכים לעבוד עם AWS|3.4]]): מפעילים את ה־instance, מסתכלים על ההגדרות ומוחקים אותו, בלי להכין כלום מראש.
-> - **B:** ‏SDK צריך סביבת פיתוח ושפת תכנות מותקנות (ראה [[ד - מבוא לפיתוח על AWS/11 - עבודה עם AWS SDK#11.1 מה זה AWS SDK|11.1]]).
-> - **D:** את ה־CLI צריך להתקין ולהגדיר לו פרטי גישה עם `aws configure` (ראה [[ו - אבטחת גישה עם IAM/20 - אימות עם IAM#20.6 קובץ ה־credentials ו־profiles|20.6]]).
+> - **B:** ‏SDK צריך סביבת פיתוח ושפת תכנות מותקנות (ראה [[#3.7 איך בקשה עוברת דרך ה־SDK|3.7]]).
+> - **D:** את ה־CLI צריך להתקין ולהגדיר לו פרטי גישה עם `aws configure` (ראה [[ו - אבטחת גישה עם IAM/19 - אימות עם IAM#19.6 קובץ ה־credentials ו־profiles|19.6]]).
 > - **A:** צריך קודם לכתוב template מלא.
 >
 > מקור: [שאלות הדוגמה החינמיות של CertSafari למבחן Cloud Practitioner (CLF-C02)](https://www.certsafari.com/aws/cloud-practitioner-foundational/practice-questions), שאלה 15 (בניסוח חופשי).
+
+___
+
+> [!שאלה|ltr] Question 8
+> Which AWS service or feature lets you call AWS services from different programming languages?
+>
+> - A. AWS CLI
+> - B. AWS CodeDeploy
+> - C. AWS SDK
+> - D. AWS Management Console
+
+> [!תשובה]- תשובה
+> התשובה: **C**. ה־SDKs מאפשרים לקרוא לשירותי AWS **מתוך הקוד**, בשפות תכנות נפוצות כמו Java ו־Python (ראה [[#3.4 שלוש דרכים לעבוד עם AWS|3.4]], [[#3.7 איך בקשה עוברת דרך ה־SDK|3.7]]).
+> - **A** ו־**D:** עובדים איתם מהטרמינל או מהדפדפן, לא משפת תכנות.
+> - **B:** ‏CodeDeploy פורס אפליקציות.
+>
+> מקור: [מאגר השאלות הפתוח של CloudCertPrep למבחן Cloud Practitioner (CLF-C02)](https://github.com/nastaso/cloudcertprep/blob/main/src/data/clf-c02/domain3.json), שאלה q283 (בניסוח חופשי).
