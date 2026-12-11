@@ -1,7 +1,7 @@
 ---
 publish: true
 url: cloud-concepts/03-introduction-to-aws
-description: מהו web service, קטגוריות השירותים, איך בוחרים שירות ושלוש הדרכים לעבוד עם AWS.
+description: מהו web service, קטגוריות השירותים, איך בוחרים שירות, שלוש הדרכים לעבוד עם AWS, מבנה פקודת CLI ו-CloudShell.
 ---
 # חלק 3: היכרות עם AWS
 
@@ -13,6 +13,7 @@ description: מהו web service, קטגוריות השירותים, איך בו�
 - ש־AWS היא אוסף גדול של שירותים, שמחולקים לקטגוריות.
 - שבוחרים שירות לפי הצורך.
 - את שלוש הדרכים לעבוד עם AWS: דרך Console, CLI ו־SDK.
+- איך נראית פקודת CLI, ומה זה CloudShell.
 
 ## 3.1 מהו web service ומה זה AWS
 
@@ -95,15 +96,67 @@ description: מהו web service, קטגוריות השירותים, איך בו�
 > [!לא-קריטי]- לא קריטי: לא תמיד אותו דבר בכל הדרכים
 > האמת שהמשפט האחרון לא היה מדויק לגמרי: כש־AWS מוציאה יכולת חדשה, היא בדרך כלל זמינה קודם ב־CLI וב־SDK, ורק אחר כך ב־Console. זה פרט זניח, ואני לא חושב שצריך לדעת אותו למבחן.
 
-נעמיק על ה־CLI [[ד - מבוא לפיתוח על AWS/11 - כלים לפיתוח על AWS#11.6 כלי שורת הפקודה|בפרק 11.6]], ועל ה־SDK [[ד - מבוא לפיתוח על AWS/12 - עבודה עם AWS SDK|בפרק 12]].
+ה־API אפשר גם לקרוא **ישירות**, בבקשות HTTP שבונים בעצמכם. ה־CLI וה־SDK קוראים ל־API בשבילכם. שניהם נקראים **ניהול תכנותי** (programmatic), כי מנהלים משאבים בפקודות ובקוד ולא בלחיצות. כך אפשר לבנות כלים משלכם, למשל סקריפט שמפעיל EC2 instances ומחייב להשתמש רק בקבוצה מסוימת של AMIs (Amazon Machine Images), או מוסיף לכל משאב אותן תגיות.
+
+> [!דוגמה] לדוגמה: אפשר לערבב בין הדרכים
+> יוצרים EC2 instance בקריאה מה־**SDK**, בודקים את ההגדרות שלו בפקודת **CLI** (`aws ec2 describe-instances`), ובסוף מוחקים (terminate) אותו מה־**Console**.
+>
+> שינויים שנעשו דרך ה־CLI או ה־API יכולים לקחת **כמה שניות או כמה דקות** עד שהם מופיעים ב־Console.
+
+נעמיק על ה־CLI [[#3.5 מבנה פקודת AWS CLI|בהמשך הפרק]], ועל ה־SDK [[ד - מבוא לפיתוח על AWS/11 - עבודה עם AWS SDK|בפרק 11]].
+
+## 3.5 מבנה פקודת AWS CLI
+
+ה־AWS CLI הוא כלי **קוד פתוח**, ועם הגדרה מינימלית מקבלים בו יכולות **שקולות ל־Console**. לפני הפקודה הראשונה מגדירים לו פרטי גישה עם `aws configure` ([[ו - אבטחת גישה עם IAM/20 - אימות עם IAM#20.6 קובץ ה־credentials ו־profiles|20.6]]).
+
+לכל פקודה ב־AWS CLI יש מבנה קבוע:
+
+1. **`aws`**: כל פקודה מתחילה כך. כך מפעילים את ה־CLI.
+2. **פקודת שירות** (service command): השירות שקוראים לו, למשל `ec2`.
+3. **תת־פקודה של פעולה** (operation subcommand): הפעולה על השירות, למשל `run-instances` כדי ליצור EC2 instance חדש, או `stop-instances` כדי לעצור אחד.
+4. **פרמטרים**: הארגומנטים שהפעולה צריכה. לפני שם של ארגומנט יש **שני מקפים** (`--`). למשל, כדי ליצור EC2 instance מעבירים ל־`run-instances` כמה פרמטרים, כמו מזהה ה־AMI.
+5. **אפשרויות** (options): בחירות נוספות בהרצה. למשל, `--query` מגביל את התשובה, כך שתחזיר רק את המזהה של ה־instance החדש.
+
+```bash
+aws ec2 stop-instances --instance-ids i-1234567890abcdef0
+aws ec2 run-instances --cli-input-json file://./lcf/webserver.json
+```
+
+`help` עובד בכל רמה: `aws help`, ‏`aws ec2 help`, ‏`aws ec2 describe-instances help`.
+
+עוד פקודות CLI אפשר לראות בפרקים על Lambda: [[י - Serverless עם Lambda/38 - הפעלת פונקציות Lambda#38.5 הפעלה מה־CLI|38.5]] ו־[[י - Serverless עם Lambda/41 - פריסת פונקציות Lambda#41.8 פריסה מה־CLI|41.8]].
+
+> [!לא-קריטי]- לא קריטי: עוד כלים לשורת הפקודה ולפיתוח
+> - **AWS Tools for PowerShell:** מודולים של PowerShell (Windows PowerShell ו־PowerShell Core) שבנויים על ה־SDK for .NET, לכתיבת סקריפטים על משאבי AWS משורת הפקודה של PowerShell
+> - **AWS SAM Local:** כלי CLI של AWS Serverless Application Model לפיתוח ובדיקה **מקומיים** של אפליקציות serverless
+> - **AWS Amplify:** יצירה, הגדרה ומימוש של **אפליקציות מובייל** מדרגיות על AWS. מנהל את ה־backend, נותן framework לחיבור שלו ל־frontend (iOS, Android, web, React Native) ומאטמט את השחרור של שניהם
+
+## 3.6 AWS CloudShell
+
+> [!הגדרה] AWS CloudShell
+> גישה ל־**CLI בתוך הדפדפן**, זמינה ישירות מה־AWS Management Console.
+
+| תכונה | מה זה אומר |
+| --- | --- |
+| **מאומת מראש** (pre-authenticated) | CloudShell **יורש את פרטי הגישה** מה־Console, אז אין קבצי מפתחות לנהל כשעובדים עם ה־CLI |
+| **מותקן מראש** | רץ על instance של **Amazon Linux 2** שמנוהל לגמרי, עם ה־CLI, ה־SDKs וכלים נוספים בגרסאות העדכניות, בלי צורך לעדכן או לתקן את הסביבה |
+| **בלי עלות** | משלמים רק על המשאבים שיוצרים ומריצים ב־AWS |
+| **אחסון** | **1 GB** אחסון קבוע **לכל Region** |
+| **ניתן להתאמה** | אפשר לשמור (לכל Region) סקריפטים, קבצים, העדפות וכלים |
+
+ב־CloudShell עובדים עם ה־AWS CLI, או עם ה־AWS SDK for Python (Boto3), למשל כדי לעבוד עם S3 bucket.
+
+ובעברית פשוטה: CloudShell הוא טרמינל מוכן בדפדפן, שכבר מחובר לחשבון שלכם ויש בו את כל הכלים. לא צריך להתקין כלום.
 
 > [!אמלק] אמל"ק
 > - **Web service** הוא תוכנה שזמינה ברשת ומקבלת בקשות ומחזירה תשובות בפורמט סטנדרטי (XML או JSON).
 > - **AWS** (Amazon Web Services) היא ה־web services של Amazon: פלטפורמת ענן מאובטחת עם הרבה שירותים שעובדים יחד.
 > - **השירותים מחולקים לקטגוריות**, ובוחרים אותם לפי היעדים העסקיים והדרישות הטכנולוגיות.
-> - **שלוש דרכים לעבוד:** Management Console (ממשק גרפי), CLI (פקודות) ו־SDK (מתוך הקוד).
+> - **שלוש דרכים לעבוד:** Management Console (ממשק גרפי), CLI (פקודות) ו־SDK (מתוך הקוד). אפשר גם לקרוא ל־API ישירות. CLI ו־SDK הם **ניהול תכנותי**, שמתאים לסקריפטים.
+> - **פקודת CLI:** `aws` + שירות + פעולה + פרמטרים (`--`) + אפשרויות (כמו `--query`).
+> - **CloudShell:** CLI בדפדפן, מאומת מראש, עם הכלים מותקנים, בלי עלות, עם 1 GB לכל Region.
 
-## 3.5 שאלות לתרגול
+## 3.7 שאלות לתרגול
 
 > [!שאלה|ltr] Question 1
 > AWS lets users manage their resources through a web-based user interface. What is this interface called?
@@ -155,3 +208,75 @@ ___
 > - **A**, **B** ו־**D:** ‏Wavelength ו־Local Zones הם מיקומים של AWS עצמה, קרובים יותר למשתמשים, ו־Snow Family הם מכשירים להעברת נתונים. אף אחד מהם לא מריץ את תשתית AWS אצלכם באופן קבוע.
 >
 > מקור: [מאגר השאלות הפתוח של CloudCertPrep למבחן Cloud Practitioner (CLF-C02)](https://github.com/nastaso/cloudcertprep/blob/main/src/data/clf-c02/domain3.json), שאלה q1013 (בניסוח חופשי).
+
+___
+
+> [!שאלה|ltr] Question 4
+> Which of the following are valid ways for a customer to interact with AWS services? (Select TWO.)
+>
+> - A. Command line interface
+> - B. On-premises
+> - C. Software development kits
+> - D. Software as a service
+> - E. Hybrid
+
+> [!תשובה]- תשובה
+> התשובה: **A** ו־**C**. עובדים עם AWS דרך ה־Console, ה־**CLI**, ה־**SDKs** או ה־API ישירות (ראה [[#3.4 שלוש דרכים לעבוד עם AWS|3.4]]).
+> - **B** ו־**E:** מודלי פריסה (ראה [[א - מושגי ענן/01 - מהו מחשוב ענן#1.4 מודלי הפריסה|1.4]]).
+> - **D:** מודל שירות (ראה [[א - מושגי ענן/01 - מהו מחשוב ענן#1.3 מודלי השירות IaaS, PaaS ו־SaaS|1.3]]).
+>
+> מקור: [מאגר השאלות הפתוח של CloudCertPrep למבחן Cloud Practitioner (CLF-C02)](https://github.com/nastaso/cloudcertprep/blob/main/src/data/clf-c02/domain3.json), שאלה q609 (בניסוח חופשי).
+
+___
+
+> [!שאלה|ltr] Question 5
+> Which AWS tool lets you manage AWS services and resources with scripts?
+>
+> - A. AWS Management Console
+> - B. AWS Service Catalog
+> - C. AWS OpsWorks
+> - D. AWS CLI
+
+> [!תשובה]- תשובה
+> התשובה: **D**. ה־AWS CLI הוא כלי קוד פתוח לעבודה עם השירותים מהטרמינל, בפקודות נפרדות או **בסקריפטים** (ראה [[#3.4 שלוש דרכים לעבוד עם AWS|3.4]], [[#3.5 מבנה פקודת AWS CLI|3.5]]).
+> - **A:** ה־Console הוא ממשק גרפי, ולא מריצים בו סקריפטים.
+> - **B** ו־**C:** לא כלים להרצת פקודות על השירותים.
+>
+> מקור: [מאגר השאלות הפתוח של CloudCertPrep למבחן Cloud Practitioner (CLF-C02)](https://github.com/nastaso/cloudcertprep/blob/main/src/data/clf-c02/domain3.json), שאלה q265 (בניסוח חופשי).
+
+___
+
+> [!שאלה|ltr] Question 6
+> What is the benefit of using an API to access AWS services?
+>
+> - A. It improves the performance of AWS resources
+> - B. It reduces the time needed to provision AWS resources
+> - C. It reduces the number of developers needed
+> - D. It allows programmatic management of AWS resources
+
+> [!תשובה]- תשובה
+> התשובה: **D**. כל השירותים מנוהלים דרך API, וכל דרכי הגישה קוראות לו בסוף (ראה [[#3.4 שלוש דרכים לעבוד עם AWS|3.4]]). עם ה־API מנהלים משאבים **באופן תכנותי**, למשל בסקריפט שמפעיל EC2 instances.
+> - **A:** הדרך שבה ניגשים למשאב לא משנה את הביצועים שלו.
+> - **B** ו־**C:** לא היתרון של ה־API עצמו.
+>
+> מקור: [מאגר השאלות הפתוח של CloudCertPrep למבחן Cloud Practitioner (CLF-C02)](https://github.com/nastaso/cloudcertprep/blob/main/src/data/clf-c02/domain1.json), שאלה q307 (בניסוח חופשי).
+
+___
+
+> [!שאלה|ltr] Question 7
+> A startup's only engineer wants to quickly launch a temporary EC2 instance to try a new AMI, check a few settings visually, and terminate it within the hour.
+>
+> Which method needs the least preparation for this one-off task?
+>
+> - A. An AWS CloudFormation stack
+> - B. An AWS SDK script
+> - C. The AWS Management Console
+> - D. The AWS CLI
+
+> [!תשובה]- תשובה
+> התשובה: **C**. ה־Console הוא ממשק גרפי בדפדפן (ראה [[#3.4 שלוש דרכים לעבוד עם AWS|3.4]]): מפעילים את ה־instance, מסתכלים על ההגדרות ומוחקים אותו, בלי להכין כלום מראש.
+> - **B:** ‏SDK צריך סביבת פיתוח ושפת תכנות מותקנות (ראה [[ד - מבוא לפיתוח על AWS/11 - עבודה עם AWS SDK#11.1 מה זה AWS SDK|11.1]]).
+> - **D:** את ה־CLI צריך להתקין ולהגדיר לו פרטי גישה עם `aws configure` (ראה [[ו - אבטחת גישה עם IAM/20 - אימות עם IAM#20.6 קובץ ה־credentials ו־profiles|20.6]]).
+> - **A:** צריך קודם לכתוב template מלא.
+>
+> מקור: [שאלות הדוגמה החינמיות של CertSafari למבחן Cloud Practitioner (CLF-C02)](https://www.certsafari.com/aws/cloud-practitioner-foundational/practice-questions), שאלה 15 (בניסוח חופשי).

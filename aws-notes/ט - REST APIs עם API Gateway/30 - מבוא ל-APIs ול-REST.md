@@ -1,0 +1,108 @@
+---
+publish: true
+url: rest-apis/30-apis-and-rest
+description: מה זה API, איך נראית אפליקציה טיפוסית, בקשות ותשובות, קודי תשובה, ומה ההבדל בין REST ל-RESTful API.
+---
+# חלק 30: מבוא ל־APIs ול־REST
+
+## 30.1 מה זה API
+
+> [!הגדרה] API (Application Programming Interface)
+> מנגנון תוכנה ש**מפשט את הפיתוח**.
+
+API מפשט את הפיתוח בשלוש דרכים:
+
+- **מסתיר את פרטי המימוש** (abstracting implementation details).
+- **חושף רק את האובייקטים או הפעולות** שהמפתח צריך.
+- **קובע איך ספק המידע ומשתמש המידע מתקשרים.**
+
+## 30.2 אפליקציה טיפוסית
+
+באפליקציית web טיפוסית, **ה־clients שולחים בקשות** ומקבלים תשובות מ־**API שיושב על שרת web**. ה־API הוא **הממשק למשאבים** של האפליקציה, כמו מסדי נתונים.
+
+שירותי web מציעים APIs למפתחים. למשל, רשתות חברתיות כמו Facebook ו־Twitter ושירותי תשלום כמו Amazon Pay ו־PayPal נותנים APIs, שבעזרתם קל יותר לכתוב קוד שעובד עם האפליקציות האלה.
+
+> [!דוגמה] לדוגמה: חיבור האתר למסד הנתונים
+> המידע על המוצרים של בית הקפה כבר נשמר במסד נתונים. עכשיו סופיה רוצה להשתמש ב־**API** כדי **לחבר את האתר למסד הנתונים**. היא רוצה לבדוק את ה־front end ולקבל אישור מפרנק ומרתה **לפני** שהיא משלימה את האינטגרציה המלאה.
+>
+> החלק של האפליקציה שבונים כאן הוא **API Gateway REST API**.
+
+## 30.3 בקשות ותשובות
+
+- **בקשה** (request): משתמשת בפרוטוקול סטנדרטי (SOAP, ‏WebSockets, ‏HTTP, ‏HTTPS). בדוגמה: `GET` על `/products`.
+- **תשובה** (response): כוללת **נתונים וקוד סטטוס** (בדוגמה, `"status": 200`):
+
+```json
+{
+    "results": {
+        …data…
+    },
+    "status": 200
+}
+```
+
+## 30.4 קודי תשובה
+
+שלוש הקטגוריות העיקריות של קודי התשובה:
+
+| קוד | משמעות | דוגמה |
+| --- | --- | --- |
+| **20x** (כמו 200, 201) | **הצלחה** | |
+| **40x** (כמו 403, 412) | ה־client **צריך לעשות משהו אחרת** | העביר סיסמה שגויה, או לא העביר מידע שהשרת צריך |
+| **50x** (כמו 500, 501) | **משהו השתבש, ולא באשמת ה־client** | השרת נתקל בשגיאת תכנות או בכשל של משאב |
+
+זה מתחבר למה שראינו [[ד - מבוא לפיתוח על AWS/11 - עבודה עם AWS SDK#11.6 טיפול בשגיאות|ב־SDK]]: על 400 מטפלים באפליקציה, ועל 500 מנסים שוב.
+
+## 30.5 REST ו־RESTful API
+
+> [!הגדרה] REST (Representational State Transfer)
+> **סגנון ארכיטקטוני** (architectural style): דרך **סטנדרטית לבנות בקשות** מ־client לשרת. REST מתאר **עקרונות ואילוצים** לבניית מערכות web מדרגיות. הוגדר על ידי **Roy Fielding** בעבודת הדוקטורט שלו, ב־**2000**.
+
+> [!הגדרה] RESTful API
+> API ש**עומד בעקרונות REST**: מימוש בעולם האמיתי של העקרונות. הוא משתמש ב־**HTTP** לתקשורת בין client לשרת, ו**חושף משאבים דרך URLs** עם **שיטות HTTP סטנדרטיות**.
+
+REST הוא **סגנון**, לא קוד: REST הוא התיאוריה, ו־RESTful API הוא המימוש. האנלוגיות:
+
+| REST | RESTful API |
+| --- | --- |
+| שרטוט (blueprint) | הבניין שבונים |
+| חוקי השחמט | משחק שחמט שמשחקים |
+| מתכון | המנה המבושלת |
+
+העקרונות של REST:
+
+| עיקרון | מה הוא אומר |
+| --- | --- |
+| **Statelessness** | **לא נשמר מצב** של ה־client בשרת בין בקשות |
+| **Client-Server Separation** | הממשק (UI) **נפרד** מהלוגיקה של אחסון הנתונים |
+| **Cacheable Responses** | תשובות צריכות להגדיר **אם אפשר לשמור אותן ב־cache** |
+| **Uniform Interface** | משתמשים בשיטות HTTP **כמו שצריך** (GET, ‏POST, ‏PUT, ‏DELETE) |
+| **Resource-Based** | פועלים על **משאבים** (שמות עצם), לא על **פעולות** (פעלים) |
+| **Layered System** | ה־client **לא צריך לדעת** על מתווכים בדרך |
+
+> [!אמלק] אמל"ק
+> - **API** מפשט פיתוח: מסתיר מימוש, חושף רק מה שצריך, וקובע איך ספק וצרכן מתקשרים.
+> - **clients שולחים בקשות** ל־API ומקבלים **תשובה** עם נתונים וקוד סטטוס.
+> - **20x** הצלחה, **40x** ה־client צריך לשנות משהו, **50x** בעיה בשרת.
+> - **REST** = סגנון ארכיטקטוני (התיאוריה, Roy Fielding, ‏2000). **RESTful API** = המימוש, עם HTTP ו־URLs.
+> - **העקרונות:** stateless, הפרדת client-server, cacheable, ממשק אחיד (שיטות HTTP), מבוסס משאבים, מערכת בשכבות.
+
+## 30.6 שאלות לתרגול
+
+> [!שאלה|ltr] Question 1
+> A developer is building a REST API with AWS Lambda behind Amazon API Gateway. The API must scale automatically and must not keep any user session data between requests.
+>
+> Which design principle best supports this requirement?
+>
+> - A. Keep session state in the function's environment variables
+> - B. Store session data in the /tmp directory
+> - C. Design the API to be stateless and keep any required state in an external store
+> - D. Enable sticky sessions at the API Gateway level
+
+> [!תשובה]- תשובה
+> התשובה: **C**. זה עיקרון ה־**statelessness** של REST: השרת **לא שומר מצב** של ה־client בין בקשות (ראה [[#30.5 REST ו־RESTful API|30.5]]). כל בקשה עומדת בפני עצמה, ולכן אפשר לגדול בלי תלות בסביבה מסוימת. מידע שחייבים לשמור נשמר מחוץ לפונקציה, למשל ב־DynamoDB.
+> - **A:** משתני סביבה הם הגדרות של הפונקציה, לא מקום למידע על session של משתמש.
+> - **B:** ‏`/tmp` שייכת לסביבת ריצה **זמנית**, שנמחקת אחרי זמן קצר (ראה [[י - Serverless עם Lambda/37 - מבוא ל-AWS Lambda#37.6 סביבות ריצה זמניות ו־concurrency|37.6]]).
+> - **D:** ‏sticky sessions קושרות client לשרת מסוים, וזה ההפך מ־stateless. ל־API Gateway גם אין אפשרות כזו.
+>
+> מקור: [שאלות התרגול החינמיות של Educative למבחן Developer Associate](https://www.educative.io/courses/aws-certified-developer-associate/free-aws-certified-developer-associate-exam-practice), שאלה 1 (בניסוח חופשי).
