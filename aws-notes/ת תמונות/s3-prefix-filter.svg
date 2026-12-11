@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" height="440" role="img" aria-labelledby="t d" font-family="Heebo, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">Listing objects by prefix</title>
+<desc id="d">With the prefix photos/ S3 returns photos/cat.jpg and photos/dog.jpg, and does not return docs/report.pdf or readme.txt.</desc>
+<!-- Icons: Lucide (ISC license) -->
+<rect width="900" height="440" rx="24" fill="#ffffff"/>
+<text x="450" y="40" direction="rtl" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">מבקשים רק את ה־keys שמתחילים ב־prefix</text>
+<rect x="300" y="60" width="300" height="52" rx="26" fill="#e6f2fa" stroke="#147EB8" stroke-width="2.5"/>
+<text x="450" y="93" direction="ltr" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="21" font-weight="500" fill="#1f2937">prefix = <tspan fill="#147EB8" font-weight="700">photos/</tspan></text>
+<path d="M450 122v30m-9-10 9 10 9-10" fill="none" stroke="#147EB8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="250" y="166" width="400" height="54" rx="14" fill="#f1f8ec" stroke="#3F8624" stroke-width="2.5"/>
+<g transform="translate(272 177) scale(1.3)" fill="none" stroke="#3F8624" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></g>
+<text x="322" y="200" direction="ltr" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" font-weight="500" fill="#1f2937"><tspan fill="#147EB8" font-weight="700">photos/</tspan>cat.jpg</text>
+<text x="752" y="200" direction="rtl" text-anchor="middle" font-size="19" font-weight="700" fill="#2f6b1a">מוחזר</text>
+<rect x="250" y="232" width="400" height="54" rx="14" fill="#f1f8ec" stroke="#3F8624" stroke-width="2.5"/>
+<g transform="translate(272 243) scale(1.3)" fill="none" stroke="#3F8624" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></g>
+<text x="322" y="266" direction="ltr" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" font-weight="500" fill="#1f2937"><tspan fill="#147EB8" font-weight="700">photos/</tspan>dog.jpg</text>
+<text x="752" y="266" direction="rtl" text-anchor="middle" font-size="19" font-weight="700" fill="#2f6b1a">מוחזר</text>
+<rect x="250" y="298" width="400" height="54" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.5"/>
+<g transform="translate(272 309) scale(1.3)" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></g>
+<text x="322" y="332" direction="ltr" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" font-weight="500" fill="#64748b">docs/report.pdf</text>
+<text x="752" y="332" direction="rtl" text-anchor="middle" font-size="19" font-weight="500" fill="#64748b">לא מוחזר</text>
+<rect x="250" y="364" width="400" height="54" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.5"/>
+<g transform="translate(272 375) scale(1.3)" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></g>
+<text x="322" y="398" direction="ltr" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" font-weight="500" fill="#64748b">readme.txt</text>
+<text x="752" y="398" direction="rtl" text-anchor="middle" font-size="19" font-weight="500" fill="#64748b">לא מוחזר</text>
+</svg>

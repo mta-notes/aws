@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500" role="img" aria-labelledby="t d" font-family="Heebo, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">Folders in the console versus keys in the bucket</title>
+<desc id="d">The console shows folders photos and docs with files inside, and a file readme.txt at the same level as the folders. The bucket actually stores four objects with the keys photos/cat.jpg, photos/dog.jpg, docs/report.pdf and readme.txt, with no folders.</desc>
+<!-- Icons: Lucide (ISC license) -->
+<rect width="900" height="500" rx="24" fill="#ffffff"/>
+<text x="675" y="42" direction="rtl" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">מה שרואים ב־console</text>
+<text x="225" y="42" direction="rtl" text-anchor="middle" font-size="22" font-weight="700" fill="#2f6b1a">מה ששמור באמת</text>
+<rect x="486" y="66" width="378" height="380" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2.5"/>
+<g transform="translate(30 11)">
+<g transform="translate(520 96) scale(1.3)" fill="none" stroke="#147EB8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></g>
+<text x="562" y="117" direction="ltr" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="19" font-weight="500" fill="#1f2937">photos</text>
+<g transform="translate(570 146) scale(1.3)" fill="none" stroke="#147EB8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></g>
+<text x="612" y="167" direction="ltr" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="19" font-weight="500" fill="#1f2937">cat.jpg</text>
+<g transform="translate(570 196) scale(1.3)" fill="none" stroke="#147EB8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></g>
+<text x="612" y="217" direction="ltr" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="19" font-weight="500" fill="#1f2937">dog.jpg</text>
+<g transform="translate(520 254) scale(1.3)" fill="none" stroke="#b45309" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></g>
+<text x="562" y="275" direction="ltr" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="19" font-weight="500" fill="#1f2937">docs</text>
+<g transform="translate(570 304) scale(1.3)" fill="none" stroke="#b45309" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></g>
+<text x="612" y="325" direction="ltr" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="19" font-weight="500" fill="#1f2937">report.pdf</text>
+<g transform="translate(520 362) scale(1.3)" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></g>
+<text x="562" y="383" direction="ltr" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="19" font-weight="500" fill="#1f2937">readme.txt</text>
+<path d="M531 130V212H562M531 162H562M531 288V320H562" fill="none" stroke="#94a3b8" stroke-width="2"/>
+<path d="M500 112V378M500 112H517M500 270H517M500 378H520" fill="none" stroke="#475569" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="36" y="66" width="378" height="380" rx="14" fill="#f1f8ec" stroke="#3F8624" stroke-width="3"/>
+<rect x="66" y="100" width="318" height="62" rx="14" fill="#ffffff" stroke="#147EB8" stroke-width="2.5"/>
+<g transform="translate(86 115) scale(1.3)" fill="none" stroke="#147EB8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></g>
+<text x="134" y="138" direction="ltr" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" font-weight="500" fill="#1f2937"><tspan fill="#147EB8" font-weight="700">photos/</tspan>cat.jpg</text>
+<rect x="66" y="186" width="318" height="62" rx="14" fill="#ffffff" stroke="#147EB8" stroke-width="2.5"/>
+<g transform="translate(86 201) scale(1.3)" fill="none" stroke="#147EB8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></g>
+<text x="134" y="224" direction="ltr" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" font-weight="500" fill="#1f2937"><tspan fill="#147EB8" font-weight="700">photos/</tspan>dog.jpg</text>
+<rect x="66" y="272" width="318" height="62" rx="14" fill="#ffffff" stroke="#b45309" stroke-width="2.5"/>
+<g transform="translate(86 287) scale(1.3)" fill="none" stroke="#b45309" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></g>
+<text x="134" y="310" direction="ltr" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" font-weight="500" fill="#1f2937"><tspan fill="#b45309" font-weight="700">docs/</tspan>report.pdf</text>
+<rect x="66" y="358" width="318" height="62" rx="14" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>
+<g transform="translate(86 373) scale(1.3)" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></g>
+<text x="134" y="396" direction="ltr" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" font-weight="500" fill="#1f2937">readme.txt</text>
+<text x="450" y="266" direction="rtl" text-anchor="middle" font-size="44" font-weight="700" fill="#475569">≠</text>
+<text x="675" y="478" direction="rtl" text-anchor="middle" font-size="18" font-weight="500" fill="#475569">תיקיות וקבצים</text>
+<text x="225" y="478" direction="rtl" text-anchor="middle" font-size="18" font-weight="500" fill="#475569">ארבעה אובייקטים, בלי אף תיקייה</text>
+</svg>
