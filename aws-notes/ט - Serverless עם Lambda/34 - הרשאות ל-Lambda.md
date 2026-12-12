@@ -1,11 +1,11 @@
 ---
 publish: true
-url: lambda/37-lambda-permissions
+url: lambda/34-lambda-permissions
 description: שני סוגי ההרשאות של Lambda - resource policy להפעלה, ו-execution role (IAM policy ו-trust policy) לגישה לשירותים אחרים.
 ---
-# חלק 37: הרשאות ל־Lambda
+# חלק 34: הרשאות ל־Lambda
 
-## 37.1 שני סוגי הרשאות
+## 34.1 שני סוגי הרשאות
 
 > [!חשוב] Lambda צריך שני סוגי הרשאות
 > 1. **הרשאה להפעיל את הפונקציה:** ה־**event source** צריך הרשאה להפעיל את פונקציית ה־Lambda.
@@ -13,7 +13,7 @@ description: שני סוגי ההרשאות של Lambda - resource policy להפ
 >
 > את שתיהן מנהלים דרך **IAM** ([[ה - אבטחת גישה עם IAM/19 - הרשאות עם IAM|פרק 19]]).
 
-## 37.2 הרשאות הפעלה: resource policy
+## 34.2 הרשאות הפעלה: resource policy
 
 > [!הגדרה] Resource policy (function policy)
 > **IAM resource policy** שאומרת לשירות Lambda **אילו push event sources** מורשים להפעיל את הפונקציה. היא משויכת ל־event source סינכרוני או אסינכרוני, ומתירה לו את הפעולה **`lambda:InvokeFunction`**.
@@ -41,7 +41,7 @@ resource policies גם מקלות לתת גישה לפונקציה **בין חש
 > ```
 > ה־policy נותנת ל־**Amazon S3** (ה־`Principal`) הרשאה להפעיל (`lambda:InvokeFunction`) את הפונקציה `myFirstFunction`, **בתנאי** שהמקור הוא ה־bucket ‏`myBucket1`.
 
-## 37.3 הרשאות גישה: execution role
+## 34.3 הרשאות גישה: execution role
 
 > [!הגדרה] Lambda execution role
 > תפקיד IAM ש**קובע מה מותר לפונקציה לעשות**: הוא נותן לה הרשאות לגשת לשירותים ולמשאבים של AWS. בוחרים או יוצרים אותו **כשיוצרים את הפונקציה**.
@@ -61,7 +61,7 @@ resource policies גם מקלות לתת גישה לפונקציה **בין חש
 > [!חשוב] גם polling צריך execution role
 > event sources של **polling** (streams ותורים) צריכים את ה־execution role כדי לתת לפונקציה הרשאה **לקרוא מהתור או מה־stream**. (ה־resource policy מ־40.2 היא ל־**push** event sources.)
 
-## 37.4 דוגמה ל־execution role
+## 34.4 דוגמה ל־execution role
 
 policies **לא מוצמדות ישירות לפונקציה**. הן משויכות ל**תפקיד** שישות אחרת (כמו Lambda) יכולה לקבל.
 
@@ -97,7 +97,7 @@ policies **לא מוצמדות ישירות לפונקציה**. הן משויכ�
 > - **Trust policy** = החברה אומרת: "רק עובדים ממחלקת IT יכולים להשתמש בכרטיס הזה".
 > - **IAM policy** = הכרטיס עצמו אומר: "עם הכרטיס הזה אפשר להיכנס לחדר השרתים ולהשתמש במחשבים".
 
-## 37.5 הוספת הרשאות מה־CLI
+## 34.5 הוספת הרשאות מה־CLI
 
 לתת ל־**Amazon SNS** הרשאה להפעיל פונקציה:
 
@@ -134,7 +134,7 @@ aws lambda add-permission \
 > - event sources של **polling** משתמשים ב־execution role כדי לקרוא מה־stream או התור.
 > - **אנלוגיה:** trust policy = מי מורשה להשתמש בכרטיס, IAM policy = לאן הכרטיס מכניס.
 
-## 37.6 שאלות לתרגול
+## 34.6 שאלות לתרגול
 
 > [!שאלה|ltr] Question 1
 > A new application converts text files to PDF files with a Lambda function. Another application writes the text files to a source S3 bucket, and the function must read them as they arrive. The developer has written an IAM policy that allows access to Amazon S3 and CloudWatch Logs.
@@ -147,7 +147,7 @@ aws lambda add-permission \
 > - D. Create a Lambda execution user in IAM, attach the policy to the user, and store the user's credentials in environment variables of the function
 
 > [!תשובה]- תשובה
-> התשובה: **A**. ה־**execution role** קובע מה הפונקציה רשאית לעשות: מצמידים אליו את ה־policy, ונותנים אותו לפונקציה (ראה [[#37.3 הרשאות גישה: execution role|37.3]]).
+> התשובה: **A**. ה־**execution role** קובע מה הפונקציה רשאית לעשות: מצמידים אליו את ה־policy, ונותנים אותו לפונקציה (ראה [[#34.3 הרשאות גישה: execution role|34.3]]).
 > - **B** ו־**D:** לפונקציה לא מצמידים **משתמש**, ופרטי גישה קבועים במשתני סביבה הם סיכון.
 > - **C:** את ה־role נותנים לפונקציה בהגדרות שלה, לא דרך משתנה סביבה.
 >

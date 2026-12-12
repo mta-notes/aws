@@ -313,7 +313,7 @@ ___
 > - D. STS:AssumeRole
 
 > [!תשובה]- תשובה
-> התשובה: **D**. מי שמקבל תפקיד מקבל ממנו **פרטי גישה זמניים**, ואת אלה מנפיק **AWS STS** (ראה [[#18.7 IAM roles ופרטי גישה זמניים|18.7]]). הפעולה היא `sts:AssumeRole`, אותה פעולה שה־trust policy של execution role מתירה ל־Lambda (ראה [[ט - Serverless עם Lambda/37 - הרשאות ל-Lambda#37.4 דוגמה ל־execution role|37.4]]).
+> התשובה: **D**. מי שמקבל תפקיד מקבל ממנו **פרטי גישה זמניים**, ואת אלה מנפיק **AWS STS** (ראה [[#18.7 IAM roles ופרטי גישה זמניים|18.7]]). הפעולה היא `sts:AssumeRole`, אותה פעולה שה־trust policy של execution role מתירה ל־Lambda (ראה [[ט - Serverless עם Lambda/34 - הרשאות ל-Lambda#34.4 דוגמה ל־execution role|34.4]]).
 > - **A** ו־**C** לא קיימות.
 > - **B** נותנת פרטי גישה זמניים **למשתמש עצמו**, לא לתפקיד.
 >

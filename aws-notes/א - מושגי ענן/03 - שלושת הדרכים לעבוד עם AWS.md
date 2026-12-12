@@ -59,7 +59,7 @@ aws ec2 run-instances --cli-input-json file://./lcf/webserver.json
 
 `help` עובד בכל רמה: `aws help`, ‏`aws ec2 help`, ‏`aws ec2 describe-instances help`.
 
-עוד פקודות CLI אפשר לראות בפרקים על Lambda: [[ט - Serverless עם Lambda/36 - הפעלת פונקציות Lambda#36.5 הפעלה מה־CLI|36.5]] ו־[[ט - Serverless עם Lambda/39 - פריסת פונקציות Lambda#39.8 פריסה מה־CLI|39.8]].
+עוד פקודות CLI אפשר לראות בפרקים על Lambda: [[ט - Serverless עם Lambda/33 - הפעלת פונקציות Lambda#33.5 הפעלה מה־CLI|33.5]] ו־[[ט - Serverless עם Lambda/36 - פריסת פונקציות Lambda#36.8 פריסה מה־CLI|36.8]].
 
 > [!לא-קריטי]- לא קריטי: עוד כלים לשורת הפקודה ולפיתוח
 > - **AWS Tools for PowerShell:** מודולים של PowerShell (Windows PowerShell ו־PowerShell Core) שבנויים על ה־SDK for .NET, לכתיבת סקריפטים על משאבי AWS משורת הפקודה של PowerShell
