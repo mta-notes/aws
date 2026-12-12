@@ -205,13 +205,13 @@ AWS מעריכה את **כל** ה־policies הרלוונטיות לבקשה לפ
 
 ![[deck4-slide42.png|סופיה יוצרת משתמש IAM לעצמה ושלוש קבוצות: Admins עם סופיה ומטאו, DBAdmins עם אוליביה, ויי ואנה, ו־Developers עם ניחיל, חורחה ומרי. ויי ואנה מקבלים את TempDBRole, ואנה והמשתמש הזמני TempDev מקבלים את TempDevRole]]
 
-רשימת תיוג להקמת צוות, לפי הדוגמה:
+והנה סיכום כל הדגשים מהדוגמה:
 
-- [ ] **IAM user אישי לכל אחד**, כדי לא לעבוד עם ה־root user
-- [ ] **group לפי תפקיד** (Admins, ‏DBAdmins, ‏Developers), כדי לתת אותן הרשאות לכמה אנשים בתפקיד אחד
-- [ ] **deny מפורש** ב־policy שמוצמדת למשתמש, כדי לחסום חלק מהרשאות הקבוצה למשתמש אחד
-- [ ] **policies מצומצמות** (**least privilege**), כדי להקטין הרשאות לקבוצה שלא צריכה הרבה
-- [ ] **role** שמצמידים ומסירים, לגישה זמנית לפרויקט או לעובד זמני
+- **IAM user אישי לכל אחד**, כדי לא לעבוד עם ה־root user
+- **group לפי תפקיד** (Admins, ‏DBAdmins, ‏Developers), כדי לתת אותן הרשאות לכמה אנשים בתפקיד אחד
+- **deny מפורש** ב־policy שמוצמדת למשתמש, כדי לחסום חלק מהרשאות הקבוצה למשתמש אחד
+- **policies מצומצמות** (**least privilege**), כדי להקטין הרשאות לקבוצה שלא צריכה הרבה
+- **role** שמצמידים ומסירים, לגישה זמנית לפרויקט או לעובד זמני
 
 > [!אמלק] אמל"ק
 > - ההרשאות כתובות ב**מסמכי IAM policy** (‏JSON: ‏effect, ‏actions, ‏resources, ‏conditions), שמצמידים ל־**users, groups או roles**.
@@ -251,3 +251,58 @@ ___
 > התשובה: **B**. נותנים רק את ההרשאות שצריך כדי לבצע את המשימה, מתחילים מינימלי ומוסיפים לפי הצורך (ראה [[#19.5 עקרון ההרשאה המינימלית|19.5]]).
 >
 > מקור: [שאלות לדוגמה של Whizlabs למבחן Cloud Practitioner](https://www.whizlabs.com/blog/aws-cloud-practitioner-exam-questions/), שאלה 5 (בניסוח חופשי).
+
+___
+
+> [!שאלה|ltr] Question 3
+> Which of the following is NOT a best practice for managing AWS access credentials?
+>
+> - A. Enable MFA for privileged users
+> - B. Create individual IAM users
+> - C. Rotate access credentials regularly
+> - D. Create an access key and secret access key for the root user
+
+> [!תשובה]- תשובה
+> התשובה: **D**. את ה־root user לא משתמשים בו לעבודה יומיומית: יוצרים IAM user אישי ועובדים איתו (ראה [[#19.6 דוגמה: סופיה מקימה צוות|19.6]]). ‏access key הוא פרטי הגישה לעבודה תכנותית (ראה [[ה - אבטחת גישה עם IAM/18 - מבוא ל-IAM#18.4 איך נכנסים: שני סוגי פרטי גישה|18.4]]), ולכן ליצור אותו ל־root זו בדיוק הדרך ההפוכה.
+> - **A:** ‏MFA ל־root user ולכל ה־IAM users הוא שיטה מומלצת (ראה [[ה - אבטחת גישה עם IAM/18 - מבוא ל-IAM#18.6 אימות רב־שלבי (MFA)|18.6]]).
+> - **B:** ‏IAM user אישי לכל אחד הוא שיטה מומלצת (ראה [[#19.6 דוגמה: סופיה מקימה צוות|19.6]]).
+> - **C:** החלפה קבועה של פרטי גישה (rotation) היא שיטה מומלצת נוספת (ראה [[ה - אבטחת גישה עם IAM/18 - מבוא ל-IAM#18.3 Users, groups, roles ו־policies|18.3]]).
+>
+> מקור: [שאלות התרגול בבלוג של Jayendra Patil על IAM best practices](https://jayendrapatil.com/aws-iam-best-practices/), שאלה 4 (בניסוח חופשי).
+
+___
+
+> [!שאלה|ltr] Question 4
+> A CTO is worried about the security of the company's AWS account.
+>
+> What is the best way to prevent attackers from taking over the account?
+>
+> - A. Use a short but complex password on the root account and on all administrators
+> - B. Use an IAM geo-lock that allows sign-in only from one city
+> - C. Use MFA on all users and accounts, especially on the root account
+> - D. Do not write down or remember the root password after the account is created
+
+> [!תשובה]- תשובה
+> התשובה: **C**. דורשים MFA ל־**root user** ול**כל ה־IAM users** (ראה [[ה - אבטחת גישה עם IAM/18 - מבוא ל-IAM#18.6 אימות רב־שלבי (MFA)|18.6]]). גם אם הסיסמה דלפה, בלי הגורם השני אי אפשר להתחבר.
+> - **A:** סיסמה **קצרה** היא חולשה, גם אם היא מורכבת.
+> - **B:** אין ב־IAM תכונה כזו.
+> - **D:** פרטי הגישה של ה־root user נשמרים **במקום מאובטח**, לא נשכחים (ראה [[#19.6 דוגמה: סופיה מקימה צוות|19.6]]).
+>
+> מקור: [שאלות התרגול בבלוג של Jayendra Patil על IAM best practices](https://jayendrapatil.com/aws-iam-best-practices/), שאלה 5 (בניסוח חופשי).
+
+___
+
+> [!שאלה|ltr] Question 5
+> Which service can identify the user who made the API call when an Amazon EC2 instance was terminated?
+>
+> - A. AWS Trusted Advisor
+> - B. AWS CloudTrail
+> - C. AWS X-Ray
+> - D. AWS IAM
+
+> [!תשובה]- תשובה
+> התשובה: **B**. ‏CloudTrail עוקב אחרי **פעילות משתמשים ושימוש ב־API**: מי עשה מה ומתי (ראה [[ג - התשתית הגלובלית של AWS/12 - קטגוריות השירותים#12.8 ניהול ומשילות|12.8]]).
+> - **C:** ‏X-Ray עוקב אחרי בקשות **בתוך אפליקציה** (ראה [[ט - Serverless עם Lambda/34 - ניטור ודיבוג#34.4 AWS X-Ray|34.4]]).
+> - **A** נותן המלצות, ו־**D** מנהל זהויות והרשאות, אבל לא רושם מי עשה מה.
+>
+> מקור: [שאלות הדוגמה הרשמיות של AWS למבחן CLF-C01](https://d1.awsstatic.com/training-and-certification/docs-cloud-practitioner/AWS-Certified-Cloud-Practitioner_Sample-Questions.pdf), שאלה 8 (בניסוח חופשי).
