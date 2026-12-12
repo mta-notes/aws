@@ -1,7 +1,7 @@
 ---
 publish: true
 url: rest-apis/26-apis-and-api-gateway
-description: מה זה API, איך בקשות ותשובות עובדות, מה ההבדל בין REST ל-RESTful API, ומה זה Amazon API Gateway: מה הוא עושה ובין אילו שלושה סוגי APIs אפשר לבחור.
+description: "מה זה API, איך בקשות ותשובות עובדות, מה ההבדל בין REST ל-RESTful API, ומה זה Amazon API Gateway: מה הוא עושה ובין אילו שלושה סוגי APIs אפשר לבחור."
 ---
 # חלק 26: מבוא ל־APIs ול־API Gateway
 

@@ -106,12 +106,18 @@ aws ec2 run-instances --cli-input-json file://./lcf/webserver.json
 - **Service client API:** רמה נמוכה. **מתודה לכל פעולה** של השירות, ושליטה מלאה בבקשה. ב־Boto3: ‏`boto3.client('s3')`.
 - **Resource API:** רמה גבוהה יותר, שקיימת רק בחלק מה־SDKs. **מחלקה לכל משאב** (למשל bucket), ופשוט יותר לכתוב. ב־Boto3: ‏`boto3.resource('s3')`.
 
+**באיזה Region ה־SDK עובד?** כל שירות רץ ב־Region מסוים, ולכן ה־SDK צריך לדעת באיזה. יש שתי דרכים:
+
+- **ב־client עצמו:** מציינים את ה־Region כשיוצרים אותו, למשל `boto3.client('dynamodb', region_name='us-east-1')`. כדי לעבוד עם כמה Regions יוצרים client נפרד לכל אחד.
+- **Region ברירת מחדל:** נקבע בקובץ ההגדרות `~/.aws/config`, בשורה כמו `region=us-west-2`, וה־SDK משתמש בו כשה־client לא קיבל Region. שימו לב: זה הקובץ `config`, ולא `credentials`, שבו שומרים את פרטי הגישה ([[ה - אבטחת גישה עם IAM/18 - מבוא ל-IAM#18.5 איפה שומרים פרטי גישה: קובץ credentials ו־profiles|18.5]]).
+
 > [!אמלק] אמל"ק
 > - **שלוש דרכים לעבוד:** Management Console (ממשק גרפי), CLI (פקודות) ו־SDK (מתוך הקוד). אפשר גם לקרוא ל־API ישירות. CLI ו־SDK הם **ניהול תכנותי**, שמתאים לסקריפטים.
 > - **פקודת CLI:** `aws` + שירות + פעולה + פרמטרים (`--`) + אפשרויות (כמו `--query`).
 > - **CloudShell:** CLI בדפדפן, מאומת מראש, עם הכלים מותקנים, בלי עלות, עם 1 GB לכל Region.
 > - **בקשה דרך ה־SDK:** אפליקציה → SDK → בקשת HTTP(S) ל־**endpoint** (כתובת ה־URL של השירות) → תשובה → SDK → אפליקציה.
 > - **Service client API:** מתודה לכל פעולה, שליטה מלאה. **Resource API:** מחלקה לכל משאב, ברמה גבוהה יותר.
+> - **Region ב־SDK:** מציינים אותו כשיוצרים את ה־client (`region_name`), או כברירת מחדל בקובץ `~/.aws/config` (לא ב־`credentials`).
 
 ## 3.5 שאלות לתרגול
 
@@ -219,3 +225,41 @@ ___
 > - **B:** ‏CodeDeploy פורס אפליקציות.
 >
 > מקור: [מאגר השאלות הפתוח של CloudCertPrep למבחן Cloud Practitioner (CLF-C02)](https://github.com/nastaso/cloudcertprep/blob/main/src/data/clf-c02/domain3.json), שאלה q283 (בניסוח חופשי).
+
+___
+
+> [!שאלה|ltr] Question 7
+> A developer is using the AWS software development kit (SDK) for Python (Boto3) and must specify the Region.
+>
+> Which method enables the developer to specify the Region?
+>
+> - A. By setting the Region when they instantiate the service client
+> - B. Users cannot specify the AWS Region in the service client
+> - C. By setting the AWS_PROFILE environment variable
+> - D. By associating a default Region with their profile in the credentials file in the .aws folder within their "home" folder
+
+> [!תשובה]- תשובה
+> התשובה: **A**. מציינים את ה־Region **כשיוצרים את ה־client**, למשל עם `region_name` (ראה [[#3.4 AWS SDK|3.4]]).
+> - **B:** אפשר לציין Region, בשתי דרכים (ראה [[#3.4 AWS SDK|3.4]]).
+> - **C:** ‏`AWS_PROFILE` בוחר איזה **profile** להשתמש בו (ראה [[ה - אבטחת גישה עם IAM/18 - מבוא ל-IAM#18.5 איפה שומרים פרטי גישה: קובץ credentials ו־profiles|18.5]]), לא Region.
+> - **D:** לפי הקורס, Region ברירת המחדל נקבע בקובץ `~/.aws/config`. קובץ ה־`credentials` מיועד לפרטי הגישה.
+>
+> מקור: ה־Knowledge Check של הקורס (AWS Academy Cloud Development).
+
+___
+
+> [!שאלה|ltr] Question 8
+> What are three ways to interact with AWS service application programming interfaces (APIs)?
+>
+> - A. AWS Management Console
+> - B. AWS Command Line Interface (AWS CLI)
+> - C. AWS software development kits (SDKs)
+> - D. AWS X-Ray
+> - E. AWS CloudTrail
+
+> [!תשובה]- תשובה
+> התשובה: **A**, **B** ו־**C**. שלוש הדרכים לעבוד עם ה־API של AWS הן ה־Console, ה־CLI וה־SDKs (ראה [[#3.1 AWS Management Console|3.1]], [[#3.2 AWS CLI|3.2]] ו־[[#3.4 AWS SDK|3.4]]).
+> - **D:** ‏X-Ray עוקב אחרי בקשות שעוברות באפליקציה ומציג מפה של הרכיבים (ראה [[ט - Serverless עם Lambda/34 - ניטור ודיבוג#34.4 AWS X-Ray|34.4]]). הוא לא דרך לקרוא ל־API.
+> - **E:** ‏CloudTrail **רושם** קריאות API (ראה [[ג - התשתית הגלובלית של AWS/12 - קטגוריות השירותים#12.8 ניהול ומשילות|12.8]]), ולא דרך לשלוח אותן.
+>
+> מקור: ה־Knowledge Check של הקורס (AWS Academy Cloud Development).

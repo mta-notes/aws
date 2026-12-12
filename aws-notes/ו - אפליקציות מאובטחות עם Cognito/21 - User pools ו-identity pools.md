@@ -1,7 +1,7 @@
 ---
 publish: true
 url: cognito/21-user-pools-and-identity-pools
-description: מה user pool נותן ואיך נראית התחברות, מה זה token ולמה Cognito נותן שלושה (ID, access, refresh), ואיך identity pool מחליף token בפרטי גישה זמניים ל-AWS, עם שתי דוגמאות מהאפליקציה של סופיה: דרך API Gateway וישירות ל-DynamoDB.
+description: "מה user pool נותן ואיך נראית התחברות, מה זה token ולמה Cognito נותן שלושה (ID, access, refresh), ואיך identity pool מחליף token בפרטי גישה זמניים ל-AWS, עם שתי דוגמאות מהאפליקציה של סופיה: דרך API Gateway וישירות ל-DynamoDB."
 ---
 # חלק 21: User pools ו־identity pools
 
