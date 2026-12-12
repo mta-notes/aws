@@ -42,7 +42,7 @@ description: שלוש הדרכים לעבוד עם AWS (Management Console, CLI 
 > [!הגדרה] AWS Command Line Interface (CLI)
 > כלי לעבודה עם AWS בפקודות מהטרמינל, ב־Linux, ב־macOS או ב־Windows. אפשר להריץ פקודה אחת בכל פעם, או לאסוף כמה פקודות לסקריפט.
 
-ה־AWS CLI הוא כלי **קוד פתוח**, ועם הגדרה מינימלית מקבלים בו יכולות **שקולות ל־Console**. לפני הפקודה הראשונה מגדירים לו פרטי גישה עם `aws configure` ([[ה - אבטחת גישה עם IAM/19 - אימות עם IAM#19.6 קובץ ה־credentials ו־profiles|19.6]]).
+ה־AWS CLI הוא כלי **קוד פתוח**, ועם הגדרה מינימלית מקבלים בו יכולות **שקולות ל־Console**. לפני הפקודה הראשונה מגדירים לו פרטי גישה עם `aws configure` ([[ה - אבטחת גישה עם IAM/18 - מבוא ל-IAM#18.5 איפה שומרים פרטי גישה: קובץ credentials ו־profiles|18.5]]).
 
 לכל פקודה ב־AWS CLI יש מבנה קבוע:
 
@@ -59,7 +59,7 @@ aws ec2 run-instances --cli-input-json file://./lcf/webserver.json
 
 `help` עובד בכל רמה: `aws help`, ‏`aws ec2 help`, ‏`aws ec2 describe-instances help`.
 
-עוד פקודות CLI אפשר לראות בפרקים על Lambda: [[ט - Serverless עם Lambda/37 - הפעלת פונקציות Lambda#37.5 הפעלה מה־CLI|37.5]] ו־[[ט - Serverless עם Lambda/40 - פריסת פונקציות Lambda#40.8 פריסה מה־CLI|40.8]].
+עוד פקודות CLI אפשר לראות בפרקים על Lambda: [[ט - Serverless עם Lambda/36 - הפעלת פונקציות Lambda#36.5 הפעלה מה־CLI|36.5]] ו־[[ט - Serverless עם Lambda/39 - פריסת פונקציות Lambda#39.8 פריסה מה־CLI|39.8]].
 
 > [!לא-קריטי]- לא קריטי: עוד כלים לשורת הפקודה ולפיתוח
 > - **AWS Tools for PowerShell:** מודולים של PowerShell (Windows PowerShell ו־PowerShell Core) שבנויים על ה־SDK for .NET, לכתיבת סקריפטים על משאבי AWS משורת הפקודה של PowerShell
@@ -198,7 +198,7 @@ ___
 > [!תשובה]- תשובה
 > התשובה: **C**. ה־Console הוא ממשק גרפי בדפדפן (ראה [[#3.1 AWS Management Console|3.1]]): מפעילים את ה־instance, מסתכלים על ההגדרות ומוחקים אותו, בלי להכין כלום מראש.
 > - **B:** ‏SDK צריך סביבת פיתוח ושפת תכנות מותקנות (ראה [[#3.4 AWS SDK|3.4]]).
-> - **D:** את ה־CLI צריך להתקין ולהגדיר לו פרטי גישה עם `aws configure` (ראה [[ה - אבטחת גישה עם IAM/19 - אימות עם IAM#19.6 קובץ ה־credentials ו־profiles|19.6]]).
+> - **D:** את ה־CLI צריך להתקין ולהגדיר לו פרטי גישה עם `aws configure` (ראה [[ה - אבטחת גישה עם IAM/18 - מבוא ל-IAM#18.5 איפה שומרים פרטי גישה: קובץ credentials ו־profiles|18.5]]).
 > - **A:** צריך קודם לכתוב template מלא.
 >
 > מקור: [שאלות הדוגמה החינמיות של CertSafari למבחן Cloud Practitioner (CLF-C02)](https://www.certsafari.com/aws/cloud-practitioner-foundational/practice-questions), שאלה 15 (בניסוח חופשי).

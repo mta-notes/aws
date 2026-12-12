@@ -1,11 +1,11 @@
 ---
 publish: true
-url: rest-apis/29-apis-and-rest
+url: rest-apis/28-apis-and-rest
 description: מה זה API, איך נראית אפליקציה טיפוסית, בקשות ותשובות, קודי תשובה, ומה ההבדל בין REST ל-RESTful API.
 ---
-# חלק 29: מבוא ל־APIs ול־REST
+# חלק 28: מבוא ל־APIs ול־REST
 
-## 29.1 מה זה API
+## 28.1 מה זה API
 
 > [!הגדרה] API (Application Programming Interface)
 > מנגנון תוכנה ש**מפשט את הפיתוח**.
@@ -16,7 +16,7 @@ API מפשט את הפיתוח בשלוש דרכים:
 - **חושף רק את האובייקטים או הפעולות** שהמפתח צריך.
 - **קובע איך ספק המידע ומשתמש המידע מתקשרים.**
 
-## 29.2 אפליקציה טיפוסית
+## 28.2 אפליקציה טיפוסית
 
 באפליקציית web טיפוסית, **ה־clients שולחים בקשות** ומקבלים תשובות מ־**API שיושב על שרת web**. ה־API הוא **הממשק למשאבים** של האפליקציה, כמו מסדי נתונים.
 
@@ -27,7 +27,7 @@ API מפשט את הפיתוח בשלוש דרכים:
 >
 > החלק של האפליקציה שבונים כאן הוא **API Gateway REST API**.
 
-## 29.3 בקשות ותשובות
+## 28.3 בקשות ותשובות
 
 - **בקשה** (request): משתמשת בפרוטוקול סטנדרטי (SOAP, ‏WebSockets, ‏HTTP, ‏HTTPS). בדוגמה: `GET` על `/products`.
 - **תשובה** (response): כוללת **נתונים וקוד סטטוס** (בדוגמה, `"status": 200`):
@@ -41,7 +41,7 @@ API מפשט את הפיתוח בשלוש דרכים:
 }
 ```
 
-## 29.4 קודי תשובה
+## 28.4 קודי תשובה
 
 שלוש הקטגוריות העיקריות של קודי התשובה:
 
@@ -53,7 +53,7 @@ API מפשט את הפיתוח בשלוש דרכים:
 
 מכאן גם איך מטפלים בשגיאה: על 400 מתקנים את מה שה־client עושה, ועל 500 מנסים שוב.
 
-## 29.5 REST ו־RESTful API
+## 28.5 REST ו־RESTful API
 
 > [!הגדרה] REST (Representational State Transfer)
 > **סגנון ארכיטקטוני** (architectural style): דרך **סטנדרטית לבנות בקשות** מ־client לשרת. REST מתאר **עקרונות ואילוצים** לבניית מערכות web מדרגיות. הוגדר על ידי **Roy Fielding** בעבודת הדוקטורט שלו, ב־**2000**.
@@ -87,7 +87,7 @@ REST הוא **סגנון**, לא קוד: REST הוא התיאוריה, ו־RESTf
 > - **REST** = סגנון ארכיטקטוני (התיאוריה, Roy Fielding, ‏2000). **RESTful API** = המימוש, עם HTTP ו־URLs.
 > - **העקרונות:** stateless, הפרדת client-server, cacheable, ממשק אחיד (שיטות HTTP), מבוסס משאבים, מערכת בשכבות.
 
-## 29.6 שאלות לתרגול
+## 28.6 שאלות לתרגול
 
 > [!שאלה|ltr] Question 1
 > A developer is building a REST API with AWS Lambda behind Amazon API Gateway. The API must scale automatically and must not keep any user session data between requests.
@@ -100,9 +100,9 @@ REST הוא **סגנון**, לא קוד: REST הוא התיאוריה, ו־RESTf
 > - D. Enable sticky sessions at the API Gateway level
 
 > [!תשובה]- תשובה
-> התשובה: **C**. זה עיקרון ה־**statelessness** של REST: השרת **לא שומר מצב** של ה־client בין בקשות (ראה [[#29.5 REST ו־RESTful API|29.5]]). כל בקשה עומדת בפני עצמה, ולכן אפשר לגדול בלי תלות בסביבה מסוימת. מידע שחייבים לשמור נשמר מחוץ לפונקציה, למשל ב־DynamoDB.
+> התשובה: **C**. זה עיקרון ה־**statelessness** של REST: השרת **לא שומר מצב** של ה־client בין בקשות (ראה [[#28.5 REST ו־RESTful API|28.5]]). כל בקשה עומדת בפני עצמה, ולכן אפשר לגדול בלי תלות בסביבה מסוימת. מידע שחייבים לשמור נשמר מחוץ לפונקציה, למשל ב־DynamoDB.
 > - **A:** משתני סביבה הם הגדרות של הפונקציה, לא מקום למידע על session של משתמש.
-> - **B:** ‏`/tmp` שייכת לסביבת ריצה **זמנית**, שנמחקת אחרי זמן קצר (ראה [[ט - Serverless עם Lambda/36 - מבוא ל-AWS Lambda#36.6 סביבות ריצה זמניות ו־concurrency|36.6]]).
+> - **B:** ‏`/tmp` שייכת לסביבת ריצה **זמנית**, שנמחקת אחרי זמן קצר (ראה [[ט - Serverless עם Lambda/35 - מבוא ל-AWS Lambda#35.6 סביבות ריצה זמניות ו־concurrency|35.6]]).
 > - **D:** ‏sticky sessions קושרות client לשרת מסוים, וזה ההפך מ־stateless. ל־API Gateway גם אין אפשרות כזו.
 >
 > מקור: [שאלות התרגול החינמיות של Educative למבחן Developer Associate](https://www.educative.io/courses/aws-certified-developer-associate/free-aws-certified-developer-associate-exam-practice), שאלה 1 (בניסוח חופשי).

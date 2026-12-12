@@ -1,11 +1,11 @@
 ---
 publish: true
-url: rest-apis/34-monitoring-and-optimizing
+url: rest-apis/33-monitoring-and-optimizing
 description: מדדי ברירת המחדל ו-access logs ב-CloudWatch, כלי ניטור נוספים (X-Ray, Config, CloudTrail), ו-caching ודחיסת payload.
 ---
-# חלק 34: ניטור ואופטימיזציה של API
+# חלק 33: ניטור ואופטימיזציה של API
 
-## 34.1 מדדים ולוגים
+## 33.1 מדדים ולוגים
 
 ב־REST APIs, ‏API Gateway שולח ל־**Amazon CloudWatch** מדדים ולוגים כברירת מחדל:
 
@@ -18,7 +18,7 @@ description: מדדי ברירת המחדל ו-access logs ב-CloudWatch, כלי
 
 ב־CloudWatch יש גם **מדדים מפורטים**, **לוגים של שגיאות** ו־**access logs**.
 
-## 34.2 יצירת access logs
+## 33.2 יצירת access logs
 
 1. **יוצרים log group:**
 
@@ -37,7 +37,7 @@ description: מדדי ברירת המחדל ו-access logs ב-CloudWatch, כלי
 
 ה־`Format` קובע מה נכתב בכל שורה: כתובת ה־IP של המקור, הזמן, השיטה, ה־route, הסטטוס, אורך התשובה ומזהה הבקשה.
 
-## 34.3 כלי ניטור נוספים
+## 33.3 כלי ניטור נוספים
 
 | כלי | מה הוא עושה |
 | --- | --- |
@@ -45,7 +45,7 @@ description: מדדי ברירת המחדל ו-access logs ב-CloudWatch, כלי
 | **AWS Config** | **מעריך, בודק ומבקר** עדכוני הגדרות |
 | **AWS CloudTrail** | **שומר תיעוד של פעולות** שמשתמש, תפקיד או שירות AWS ביצעו ב־API Gateway |
 
-## 34.4 Caching
+## 33.4 Caching
 
 ל־API Gateway יש **cache**. בקשות מ־clients (מובייל, אתרים, שירותים) עוברות דרכו, ואם התשובה ב־cache, היא חוזרת משם ולא מה־backend.
 
@@ -54,7 +54,7 @@ description: מדדי ברירת המחדל ו-access logs ב-CloudWatch, כלי
 - אפשר להגדיר **לכל stage או לכל method**.
 - המדדים ב־CloudWatch: **CacheHitCount** (בקשות שנענו מה־cache) ו־**CacheMissCount** (בקשות שנענו מה־backend).
 
-## 34.5 דחיסת payload
+## 33.5 דחיסת payload
 
 **דחיסה** מקטינה את כמות הנתונים שנשלחת מ־API Gateway ל־clients, וזה יכול **להוריד עלויות** ו**לשפר ביצועים**.
 
@@ -83,7 +83,7 @@ aws apigateway update-rest-api \
 > - **Caching** = תשובות מהירות ופחות עומס על ה־backend, עם cache keys, לכל stage או method.
 > - **דחיסת payload** (‏deflate, ‏gzip, ‏identity) מורידה עלות ומשפרת ביצועים. `minimumCompressionSize` = ‏0 דוחס הכל.
 
-## 34.6 שאלות לתרגול
+## 33.6 שאלות לתרגול
 
 > [!שאלה|ltr] Question 1
 > A mobile media application is considering Amazon API Gateway as the entry point for its clients.
@@ -97,8 +97,8 @@ aws apigateway update-rest-api \
 > - E. Throttling of traffic
 
 > [!תשובה]- תשובה
-> התשובה: **A** ו־**E**. ל־API Gateway יש **cache** שמחזיר תשובות מהר ומקטין את העומס על ה־backend (ראה [[#34.4 Caching|34.4]]), ו־**throttling** שמגביל את קצב הבקשות (ראה [[ח - REST APIs עם API Gateway/33 - פריסה ובקרת גישה#33.8 Throttling (הגבלת קצב)|33.8]]).
-> - **B:** חסימה לפי כתובת IP אפשרית, אבל דרך **resource policy** או **AWS WAF** (ראה [[ח - REST APIs עם API Gateway/33 - פריסה ובקרת גישה#33.5 IAM resource policies|33.5]], [[ח - REST APIs עם API Gateway/33 - פריסה ובקרת גישה#33.6 AWS WAF|33.6]]). השאלה ישנה, ומתמקדת ביכולות הבסיסיות של API Gateway.
+> התשובה: **A** ו־**E**. ל־API Gateway יש **cache** שמחזיר תשובות מהר ומקטין את העומס על ה־backend (ראה [[#33.4 Caching|33.4]]), ו־**throttling** שמגביל את קצב הבקשות (ראה [[ח - REST APIs עם API Gateway/32 - פריסה ובקרת גישה#32.8 Throttling (הגבלת קצב)|32.8]]).
+> - **B:** חסימה לפי כתובת IP אפשרית, אבל דרך **resource policy** או **AWS WAF** (ראה [[ח - REST APIs עם API Gateway/32 - פריסה ובקרת גישה#32.5 IAM resource policies|32.5]], [[ח - REST APIs עם API Gateway/32 - פריסה ובקרת גישה#32.6 AWS WAF|32.6]]). השאלה ישנה, ומתמקדת ביכולות הבסיסיות של API Gateway.
 > - **C:** מניעת חדירות היא לא יכולת של API Gateway.
 > - **D:** חלוקת עומס בין שרתים היא התפקיד של **Elastic Load Balancing**.
 >

@@ -1,11 +1,11 @@
 ---
 publish: true
-url: dynamodb/26-partitions-and-secondary-indexes
+url: dynamodb/25-partitions-and-secondary-indexes
 description: איך DynamoDB מחלק נתונים ל-partitions לפי ה-hash של ה-partition key, ושני סוגי ה-secondary indexes - local ו-global.
 ---
-# חלק 26: Partitions ו־secondary indexes
+# חלק 25: Partitions ו־secondary indexes
 
-## 26.1 Partitions
+## 25.1 Partitions
 
 > [!הגדרה] Partition
 > **הקצאה של אחסון** לטבלה. היא מגובה בכונני **SSD** (solid state drives), ומשוכפלת **אוטומטית על פני כמה Availability Zones** ב־Region. את ניהול ה־partitions DynamoDB עושה **לגמרי בעצמו**.
@@ -20,7 +20,7 @@ description: איך DynamoDB מחלק נתונים ל-partitions לפי ה-hash 
 - ה־**partition key** נקרא גם **hash attribute**.
 - ה־**sort key** נקרא גם **range attribute**.
 
-## 26.2 דוגמה: simple primary key
+## 25.2 דוגמה: simple primary key
 
 לטבלה `Pets` יש **simple primary key** (‏`AnimalType`), והיא מתפרסת על כמה partitions.
 
@@ -29,7 +29,7 @@ description: איך DynamoDB מחלק נתונים ל-partitions לפי ה-hash 
 
 כשמוסיפים פריט, DynamoDB מחשב את ה־**hash** של ה־partition key (כאן, של המחרוזת `Dog`) כדי לקבוע באיזה partition לשים אותו. שימו לב: **הפריטים לא נשמרים בסדר ממוין**.
 
-## 26.3 דוגמה: composite primary key
+## 25.3 דוגמה: composite primary key
 
 עכשיו ל־`Pets` יש **composite primary key**: ‏`AnimalType` (‏partition key) ו־`Name` (‏sort key).
 
@@ -45,7 +45,7 @@ description: איך DynamoDB מחלק נתונים ל-partitions לפי ה-hash 
 - עם **composite primary key**, ה־partition key **עדיין** קובע את ה־partition, אבל **הסדר בתוכו** נקבע לפי ה־sort key.
 - **המפתח לא כותב את פונקציית ה־hash**: DynamoDB משתמש בפונקציה **פנימית** משלו.
 
-## 26.4 Secondary indexes
+## 25.4 Secondary indexes
 
 שאילתה רגילה עובדת לפי ה־**primary key**. מה אם רוצים לחפש לפי **attributes אחרים**?
 
@@ -58,7 +58,7 @@ secondary index מכיל:
 - את ה־attributes של ה־**primary key** (‏partition key ו־sort key).
 - **תת־קבוצה אופציונלית** של attributes אחרים מטבלת הבסיס (**projected attributes**). כשיוצרים אינדקס, קובעים אילו attributes **יועתקו** (projected) אליו. לכל הפחות, DynamoDB מעתיק את attributes ה־key.
 
-## 26.5 Local מול global
+## 25.5 Local מול global
 
 > [!הגדרה] Local secondary index (LSI)
 > אינדקס עם **אותו partition key** כמו טבלת הבסיס, אבל **sort key שונה**. הוא **local** כי כל partition שלו מוגבל ל־partition של טבלת הבסיס עם אותו ערך partition key.
@@ -76,7 +76,7 @@ secondary index מכיל:
 > | **Provisioned throughput** | **משותף** עם הטבלה | **נפרד**, הגדרות קריאה/כתיבה משלו |
 > | **כמה אפשר לטבלה** | עד **5** | עד **20** (ברירת מחדל) |
 
-## 26.6 דוגמאות
+## 25.6 דוגמאות
 
 לטבלה `Music` יש partition key ‏`Artist` ו־sort key ‏`SongTitle`. אפשר לשאול לפי `Artist`, או לפי `Artist` ו־`SongTitle`.
 
@@ -122,7 +122,7 @@ secondary index מכיל:
 > - **LSI** = אותו partition key, sort key שונה, עד 10 GB לכל ערך partition key, throughput משותף, עד 5.
 > - **GSI** = partition key ו־sort key שונים, על כל הנתונים, בלי מגבלת גודל, throughput נפרד, עד 20.
 
-## 26.7 שאלות לתרגול
+## 25.7 שאלות לתרגול
 
 > [!שאלה|ltr] Question 1
 > Which statement about partitions in Amazon DynamoDB is true?
@@ -133,7 +133,7 @@ secondary index מכיל:
 > - D. The developer writes a hash function that tells DynamoDB how to partition the items
 
 > [!תשובה]- תשובה
-> התשובה: **B**. ה־partition key נקרא גם **hash attribute**, וה־hash שלו קובע באיזה partition הפריט נשמר (ראה [[#26.1 Partitions|26.1]]).
+> התשובה: **B**. ה־partition key נקרא גם **hash attribute**, וה־hash שלו קובע באיזה partition הפריט נשמר (ראה [[#25.1 Partitions|25.1]]).
 > - **A:** ה־range attribute (‏sort key) **לא** קובע את ה־partition.
 > - **C:** ה־partition נבחר לפי ה־hash של ה־partition key. המיון לפי ה־sort key קורה **בתוך** ה־partition.
 > - **D:** ‏DynamoDB משתמש בפונקציית hash **פנימית** משלו.
@@ -153,7 +153,7 @@ ___
 > - D. Run a query that uses the cuisine and average customer rating attributes
 
 > [!תשובה]- תשובה
-> התשובה: **B**. כדי לשאול לפי attributes **שונים** מה־partition key וה־sort key, צריך **GSI**: הוא יכול להיות על שני attributes אחרים לגמרי, בלי לשנות את ה־primary key של הטבלה (ראה [[#26.5 Local מול global|26.5]]).
+> התשובה: **B**. כדי לשאול לפי attributes **שונים** מה־partition key וה־sort key, צריך **GSI**: הוא יכול להיות על שני attributes אחרים לגמרי, בלי לשנות את ה־primary key של הטבלה (ראה [[#25.5 Local מול global|25.5]]).
 > - **A:** ‏LSI נותן רק sort key אחר **עם אותו partition key**, וזה לא עוזר כאן.
 > - **C:** שינוי ה־primary key היה **מבטל** את השאילתות המקוריות (לפי שם, או שם ומיקום).
 > - **D:** אי אפשר לשאול ביעילות לפי attributes שאינם key בלי GSI. נשאר רק Scan, שלא יעיל.
@@ -169,7 +169,7 @@ ___
 > - B. False
 
 > [!תשובה]- תשובה
-> התשובה: **A**. ל־GSI יכולים להיות partition key ו־sort key **שונים** מאלה של הטבלה. רק ל־LSI חייב להיות אותו partition key (ראה [[#26.5 Local מול global|26.5]]).
+> התשובה: **A**. ל־GSI יכולים להיות partition key ו־sort key **שונים** מאלה של הטבלה. רק ל־LSI חייב להיות אותו partition key (ראה [[#25.5 Local מול global|25.5]]).
 >
 > מקור: [שאלות לדוגמה של Whizlabs למבחן Developer Associate](https://www.whizlabs.com/blog/aws-developer-associate-exam-questions/), שאלה 11 (בניסוח חופשי).
 
@@ -187,7 +187,7 @@ ___
 > - E. Rename `orderStatus` to `status`, so DynamoDB indexes it automatically
 
 > [!תשובה]- תשובה
-> התשובה: **B** ו־**D**. כדי לשאול לפי attribute **אחר** מה־partition key של הטבלה צריך **GSI** (ראה [[#26.5 Local מול global|26.5]]). כאן `orderStatus` הוא ה־partition key של האינדקס ו־`orderDate` ה־sort key, שקובע את המיון. אחר כך עושים **Query** על האינדקס, כי Scan קורא את **כל** הפריטים ולכן יקר (ראה [[ז - NoSQL עם DynamoDB/28 - פעולות על טבלאות#28.8 Query מול Scan|28.8]]).
+> התשובה: **B** ו־**D**. כדי לשאול לפי attribute **אחר** מה־partition key של הטבלה צריך **GSI** (ראה [[#25.5 Local מול global|25.5]]). כאן `orderStatus` הוא ה־partition key של האינדקס ו־`orderDate` ה־sort key, שקובע את המיון. אחר כך עושים **Query** על האינדקס, כי Scan קורא את **כל** הפריטים ולכן יקר (ראה [[ז - NoSQL עם DynamoDB/27 - פעולות על טבלאות#27.8 Query מול Scan|27.8]]).
 > - **A:** ‏Scan נשאר Scan, גם על אינדקס.
 > - **C:** משלמים יותר על אותה פעולה יקרה.
 > - **E:** ‏DynamoDB לא מאנדקס attributes לפי השם שלהם.
