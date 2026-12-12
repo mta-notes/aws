@@ -100,7 +100,7 @@ description: איך מפרסמים API עם stages, stage variables ו-canary de
 | **CORS** ([[#28.8 CORS\|28.8]]) | האם **דפדפן** מדומיין אחר רשאי לקרוא ל־API? |
 | **Throttling** ([[#28.9 Throttling (הגבלת קצב)\|28.9]]) | **כמה** בקשות מותר לשלוח? |
 
-ההגנות האלה מגינות על **התעבורה**. כדי לזהות **מי המשתמש**, ולהתיר רק למשתמשים מחוברים, משתמשים ב־user pool של Cognito ([[ו - אפליקציות מאובטחות עם Cognito/21 - User pools ו-identity pools#21.4 דוגמה: user pool עם API Gateway|21.4]]).
+ההגנות האלה מגינות על **התעבורה**. כדי לזהות **מי המשתמש**, ולהתיר רק למשתמשים מחוברים, משתמשים ב־user pool של Cognito ([[ו - אפליקציות מאובטחות עם Cognito/21 - User pools ו-identity pools#21.3 שלושת ה־tokens|21.3]]).
 
 ## 28.6 IAM resource policies
 
