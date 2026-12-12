@@ -1,18 +1,18 @@
 ---
 publish: true
-url: lambda/34-deploying-lambda
+url: lambda/33-deploying-lambda
 description: איך אורזים ומעלים פונקציה (.zip או container image) והמגבלות, versions ו-aliases לניהול גרסאות, Lambda layers לשיתוף קוד, ופריסה מה-CLI.
 ---
-# חלק 34: פריסת פונקציות Lambda
+# חלק 33: פריסת פונקציות Lambda
 
-הפרק הזה מראה **איך מעלים פונקציה לאוויר, ואיך מנהלים את הגרסאות שלה**. הפונקציה כבר כתובה ([[ט - Serverless עם Lambda/33 - כתיבה והגדרה של פונקציות|פרק 33]]), ועכשיו צריך לארוז אותה ולשים אותה ב־Lambda. הפרק עונה על ארבע שאלות:
+הפרק הזה מראה **איך מעלים פונקציה לאוויר, ואיך מנהלים את הגרסאות שלה**. הפונקציה כבר כתובה ([[ט - Serverless עם Lambda/32 - כתיבה והגדרה של פונקציות|פרק 32]]), ועכשיו צריך לארוז אותה ולשים אותה ב־Lambda. הפרק עונה על ארבע שאלות:
 
-- איך אורזים פונקציה, ומה המגבלות? ([[#34.1 Deployment packages|34.1]], [[#34.2 העלאת .zip|34.2]], [[#34.3 פריסה כ־container image|34.3]])
-- איך מחזיקים כמה גרסאות של אותה פונקציה, ואיך מקדמים גרסה בלי לשנות קוד? ([[#34.4 Versions|34.4]], [[#34.5 Aliases|34.5]])
-- איך משתפים קוד בין כמה פונקציות? ([[#34.6 Lambda layers|34.6]])
-- ואיך עושים את זה מה־CLI? ([[#34.7 פריסה מה־CLI|34.7]])
+- איך אורזים פונקציה, ומה המגבלות? ([[#33.1 Deployment packages|33.1]], [[#33.2 העלאת .zip|33.2]], [[#33.3 פריסה כ־container image|33.3]])
+- איך מחזיקים כמה גרסאות של אותה פונקציה, ואיך מקדמים גרסה בלי לשנות קוד? ([[#33.4 Versions|33.4]], [[#33.5 Aliases|33.5]])
+- איך משתפים קוד בין כמה פונקציות? ([[#33.6 Lambda layers|33.6]])
+- ואיך עושים את זה מה־CLI? ([[#33.7 פריסה מה־CLI|33.7]])
 
-## 34.1 Deployment packages
+## 33.1 Deployment packages
 
 > [!הגדרה] Deployment package
 > החבילה שצריך ליצור כדי לפרוס פונקציה דרך ה־Lambda API, כלי שורת הפקודה או ה־SDKs. צריך אותה גם אם הפונקציה כתובה **בשפה מקומפלת**, או כדי **להוסיף תלויות**.
@@ -25,7 +25,7 @@ description: איך אורזים ומעלים פונקציה (.zip או containe
 | **איך** | דוחסים את קוד האפליקציה והתלויות, ומעלים ל־Lambda. כשכותבים ב־console, Lambda יוצר את ה־.zip **אוטומטית** | אורזים את הקוד והתלויות כ־container image, ומעלים ל־container registry ב־**Amazon ECR** (Elastic Container Registry) |
 | **היתרון** | | אפשר להשתמש בכלים, ב־workflows ובתלויות **המוכרים של containers** |
 
-## 34.2 העלאת .zip
+## 33.2 העלאת .zip
 
 יש שלוש דרכים לתת ל־Lambda חבילת .zip:
 
@@ -41,7 +41,7 @@ description: איך אורזים ומעלים פונקציה (.zip או containe
 > | בעורך ה־console | **3 MB** |
 > | קובץ בודד | **512 KB** |
 
-## 34.3 פריסה כ־container image
+## 33.3 פריסה כ־container image
 
 הפריסה כ־container image עוברת שלושה שלבים:
 
@@ -49,7 +49,7 @@ description: איך אורזים ומעלים פונקציה (.zip או containe
 2. **CreateFunction** (סטטוס **PENDING**): שירות Lambda **מושך** את ה־image מ־ECR, **מבצע לו אופטימיזציה**, ו**פורס** אותו ל־Lambda.
 3. **Invoke** (סטטוס **ACTIVE**): אחרי שהתהליך וההגדרות הסתיימו, הפונקציה **מוכנה להפעלה**.
 
-## 34.4 Versions
+## 33.4 Versions
 
 > [!הגדרה] Version
 > **עותק בלתי ניתן לשינוי** (immutable) של הקוד ושל ההגדרות של פונקציית Lambda.
@@ -62,7 +62,7 @@ description: איך אורזים ומעלים פונקציה (.zip או containe
 
 עם versions עובדים עם וריאציות שונות של הפונקציה בתהליך הפיתוח, כמו development, ‏beta ו־production.
 
-## 34.5 Aliases
+## 33.5 Aliases
 
 > [!הגדרה] Alias
 > **מצביע שאפשר לשנות** (mutable) ל**גרסה מסוימת** של פונקציה. **לכל alias יש ARN משלו**.
@@ -80,14 +80,14 @@ description: איך אורזים ומעלים פונקציה (.zip או containe
 > - **בלי aliases:** בכל פעם שמפרסמים גרסה חדשה, צריך **לעדכן את הגדרות ה־notification** ב־S3, כדי ש־S3 יפעיל את הגרסה הנכונה.
 > - **עם aliases:** מציינים ב־notification את ה־**ARN של ה־alias** (למשל `PROD`). כשמקדמים גרסה חדשה ל־production, **רק מעדכנים את ה־alias** ‏`PROD` שיצביע על הגרסה היציבה האחרונה. **לא צריך לגעת ב־S3.**
 
-ראינו שימוש דומה ב־aliases [[ח - REST APIs עם API Gateway/29 - פריסה והגנה על API#29.2 Stage variables|עם stage variables ב־API Gateway]].
+ראינו שימוש דומה ב־aliases [[ח - REST APIs עם API Gateway/28 - פריסה והגנה על API#28.2 Stage variables|עם stage variables ב־API Gateway]].
 
-## 34.6 Lambda layers
+## 33.6 Lambda layers
 
 כשבונים אפליקציות serverless, נפוץ שיש **קוד משותף** לכמה פונקציות: קוד מותאם שכמה פונקציות משתמשות בו, או ספרייה סטנדרטית. פעם היה צריך **לארוז ולפרוס את הקוד המשותף יחד עם כל פונקציה** שמשתמשת בו.
 
 > [!הגדרה] Layer
-> **ארכיון .zip** שמכיל ספריות, custom runtime ([[ט - Serverless עם Lambda/33 - כתיבה והגדרה של פונקציות#33.1 ממה מורכבת פונקציה|33.1]]) או תלויות אחרות. עם layers משתמשים בספריות בפונקציה **בלי לכלול אותן ב־deployment package**.
+> **ארכיון .zip** שמכיל ספריות, custom runtime ([[ט - Serverless עם Lambda/32 - כתיבה והגדרה של פונקציות#32.1 ממה מורכבת פונקציה|32.1]]) או תלויות אחרות. עם layers משתמשים בספריות בפונקציה **בלי לכלול אותן ב־deployment package**.
 
 היתרונות: **ניהול מרכזי** של קוד ונתונים משותפים, **חבילות קטנות יותר**, ופריסות **מהירות יותר**. גם נמנעים משגיאות שקורות כשמתקינים ואורזים תלויות עם הקוד.
 
@@ -101,7 +101,7 @@ description: איך אורזים ומעלים פונקציה (.zip או containe
 > [!לא-קריטי]- לא קריטי: layer ציבורי לדוגמה
 > AWS פרסמה layer ציבורי עם **NumPy ו־SciPy**, ספריות מדעיות ל־Python, שעוזר לאפליקציות של עיבוד נתונים ו־machine learning.
 
-## 34.7 פריסה מה־CLI
+## 33.7 פריסה מה־CLI
 
 שתי פקודות מכסות את רוב העבודה: **`create-function`** יוצרת פונקציה חדשה מקובץ .zip (עם ה־runtime, ה־handler וה־execution role), ו־**`update-function-code`** מעלה קוד חדש לפונקציה קיימת. שתיהן מחזירות את ההגדרות של הפונקציה, ובהן `FunctionArn`, ‏`"Version": "$LATEST"`, ‏`"Timeout": 3`, ה־`Handler` וה־`Runtime`.
 
@@ -179,7 +179,7 @@ description: איך אורזים ומעלים פונקציה (.zip או containe
 > - **Layers** = קוד משותף ב־.zip (גם custom runtime), עד **5** לפונקציה, ועד **250 MB** ביחד.
 > - **CLI:** ‏`create-function` ו־`update-function-code`.
 
-## 34.8 שאלות לתרגול
+## 33.8 שאלות לתרגול
 
 > [!שאלה|ltr] Question 1
 > A developer deployed an application to a Lambda function. To stay under the deployment package size quota, the developer did not include the dependencies, and now the function fails because they are missing.
@@ -192,7 +192,7 @@ description: איך אורזים ומעלים פונקציה (.zip או containe
 > - D. Create a layer that contains the missing dependencies and attach it to the function
 
 > [!תשובה]- תשובה
-> התשובה: **D**. ‏**Lambda layer** הוא ארכיון נפרד עם ספריות ותלויות, שמצמידים לפונקציה. כך ה־deployment package עצמו נשאר קטן (ראה [[#34.6 Lambda layers|34.6]]).
+> התשובה: **D**. ‏**Lambda layer** הוא ארכיון נפרד עם ספריות ותלויות, שמצמידים לפונקציה. כך ה־deployment package עצמו נשאר קטן (ראה [[#33.6 Lambda layers|33.6]]).
 > - **A** ו־**B** מכניסים את התלויות בחזרה לחבילה, ושוב חורגים מהמכסה.
 > - **C:** משתני סביבה מכילים ערכים, לא קוד.
 >
@@ -212,8 +212,8 @@ ___
 > - E. An exchange rate table that an external job updates every few hours
 
 > [!תשובה]- תשובה
-> התשובה: **B** ו־**D**. ‏deployment package הוא **קוד האפליקציה וכל התלויות והספריות** שהיא צריכה (ראה [[ט - Serverless עם Lambda/33 - כתיבה והגדרה של פונקציות#33.1 ממה מורכבת פונקציה|33.1]], [[#34.1 Deployment packages|34.1]]).
-> - **A** ו־**C:** הגדרות שצריך לשנות בלי פריסה מחדש לא שמים בחבילה. מעבירים אותן מבחוץ, למשל ב־environment variables (ראה [[ט - Serverless עם Lambda/33 - כתיבה והגדרה של פונקציות#33.6 הגדרות נוספות|33.6]]). וגם לא שומרים credentials בתוך הקוד (ראה [[ה - אבטחת גישה עם IAM/18 - מבוא ל-IAM#18.5 איפה שומרים פרטי גישה: קובץ credentials ו־profiles|18.5]]).
+> התשובה: **B** ו־**D**. ‏deployment package הוא **קוד האפליקציה וכל התלויות והספריות** שהיא צריכה (ראה [[ט - Serverless עם Lambda/32 - כתיבה והגדרה של פונקציות#32.1 ממה מורכבת פונקציה|32.1]], [[#33.1 Deployment packages|33.1]]).
+> - **A** ו־**C:** הגדרות שצריך לשנות בלי פריסה מחדש לא שמים בחבילה. מעבירים אותן מבחוץ, למשל ב־environment variables (ראה [[ט - Serverless עם Lambda/32 - כתיבה והגדרה של פונקציות#32.6 הגדרות נוספות|32.6]]). וגם לא שומרים credentials בתוך הקוד (ראה [[ה - אבטחת גישה עם IAM/18 - מבוא ל-IAM#18.5 איפה שומרים פרטי גישה: קובץ credentials ו־profiles|18.5]]).
 > - **E:** נתונים שמתעדכנים כל כמה שעות היו מחייבים פריסה חדשה בכל עדכון.
 >
 > מקור: [שאלות הדוגמה החינמיות של CertSafari למבחן Developer Associate (DVA-C02)](https://www.certsafari.com/aws/developer-associate/practice-questions), שאלה 19 (בניסוח חופשי).

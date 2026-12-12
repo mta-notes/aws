@@ -1,19 +1,19 @@
 ---
 publish: true
-url: rest-apis/28-building-an-api
+url: rest-apis/27-building-an-api
 description: איך יוצרים API ב-API Gateway ומה הכתובת שלו, איך routes מחברים בקשות לאינטגרציות, מה אפשר לחבר ב-backend, Lambda proxy מול non-proxy, mapping templates ו-first-class integrations.
 ---
-# חלק 28: בניית API, routes ואינטגרציות
+# חלק 27: בניית API, routes ואינטגרציות
 
 הפרק הזה מראה **איך בונים API ב־API Gateway ומחברים אותו ל־backend**. הרעיון המרכזי: כל בקשה מתאימה ל־**route** (שיטת HTTP ונתיב), וכל route מחובר ל**אינטגרציה** שעושה את העבודה בפועל. הפרק עונה על חמש שאלות:
 
-- איך יוצרים API, ואיך נראית הכתובת שלו? ([[#28.1 איך יוצרים API ואיך קוראים לו|28.1]], [[#28.2 הדרך הכי קצרה: HTTP API עם Lambda|28.2]])
-- איך קובעים איזו בקשה הולכת לאן? ([[#28.3 Routes: איזו בקשה הולכת לאן|28.3]], [[#28.4 ה־greedy path variable|28.4]])
-- מה אפשר לחבר מאחורי ה־API? ([[#28.5 מה אפשר לחבר מאחורי ה־API|28.5]])
-- מה קורה לבקשה בדרך, ואיך Lambda מחזירה תשובה? ([[#28.6 מה קורה לבקשה בדרך: ארבעה שלבים|28.6]], [[#28.7 Lambda: proxy מול non-proxy|28.7]])
-- איך משנים בקשות ותשובות בדרך, או קוראים לשירות AWS בלי Lambda? ([[#28.8 שינוי בקשות ותשובות בדרך|28.8]], [[#28.9 לקרוא לשירות AWS ישירות: first-class integrations|28.9]])
+- איך יוצרים API, ואיך נראית הכתובת שלו? ([[#27.1 איך יוצרים API ואיך קוראים לו|27.1]], [[#27.2 הדרך הכי קצרה: HTTP API עם Lambda|27.2]])
+- איך קובעים איזו בקשה הולכת לאן? ([[#27.3 Routes: איזו בקשה הולכת לאן|27.3]], [[#27.4 ה־greedy path variable|27.4]])
+- מה אפשר לחבר מאחורי ה־API? ([[#27.5 מה אפשר לחבר מאחורי ה־API|27.5]])
+- מה קורה לבקשה בדרך, ואיך Lambda מחזירה תשובה? ([[#27.6 מה קורה לבקשה בדרך: ארבעה שלבים|27.6]], [[#27.7 Lambda: proxy מול non-proxy|27.7]])
+- איך משנים בקשות ותשובות בדרך, או קוראים לשירות AWS בלי Lambda? ([[#27.8 שינוי בקשות ותשובות בדרך|27.8]], [[#27.9 לקרוא לשירות AWS ישירות: first-class integrations|27.9]])
 
-## 28.1 איך יוצרים API ואיך קוראים לו
+## 27.1 איך יוצרים API ואיך קוראים לו
 
 יוצרים ומנהלים API ב־API Gateway עם כמה כלים:
 
@@ -40,7 +40,7 @@ https://{restapi_id}.execute-api.{region}.amazonaws.com/{stage_name}/
 | --- | --- |
 | `{restapi_id}` | **המזהה** של ה־API |
 | `{region}` | ה־**Region** של AWS |
-| `{stage_name}` | **שם ה־stage** של הפריסה (מסבירים [[ח - REST APIs עם API Gateway/29 - פריסה והגנה על API#29.1 Stages\|בפרק 29.1]]) |
+| `{stage_name}` | **שם ה־stage** של הפריסה (מסבירים [[ח - REST APIs עם API Gateway/28 - פריסה והגנה על API#28.1 Stages\|בפרק 28.1]]) |
 
 ה־client קורא ל־API בבקשת **HTTPS** לכתובת הזאת. אפשר גם לייצא מה־API **SDK** לשימוש בקוד ה־client, אבל **הגישה המומלצת היא בקשות HTTPS רגילות**.
 
@@ -51,7 +51,7 @@ https://{restapi_id}.execute-api.{region}.amazonaws.com/{stage_name}/
 >
 > **למה זה לא מומלץ?** הקוד שבונה את ה־payload של הבקשה מה־SDK **לא טריוויאלי**. ובנוסף, הוא **מכריח לעבוד עם פרטי הגישה של ה־API בצד ה־client**, וזה **פרקטיקה רעה מבחינת אבטחה**. בקשות HTTPS פשוטות יותר לכתוב ומאובטחות יותר. כדאי רק להכיר את האפשרות, למקרים שבהם הגיוני להתחבר לשירות ישירות.
 
-## 28.2 הדרך הכי קצרה: HTTP API עם Lambda
+## 27.2 הדרך הכי קצרה: HTTP API עם Lambda
 
 כך יוצרים **HTTP API** שמחובר לפונקציית Lambda, עם ה־AWS CLI:
 
@@ -77,9 +77,9 @@ aws apigatewayv2 create-api \
 - **stage ברירת מחדל** שמוגדר **לפרוס שינויים אוטומטית**.
 
 > [!מלכודת] REST API דורש יותר עבודה
-> השלבים ליצירת REST API בסיסי דומים, אבל צריך עוד הגדרות. למשל, **חייבים ליצור לפחות stage אחד ולפרוס אליו** את ה־API (ראה [[ח - REST APIs עם API Gateway/29 - פריסה והגנה על API#29.1 Stages|29.1]]).
+> השלבים ליצירת REST API בסיסי דומים, אבל צריך עוד הגדרות. למשל, **חייבים ליצור לפחות stage אחד ולפרוס אליו** את ה־API (ראה [[ח - REST APIs עם API Gateway/28 - פריסה והגנה על API#28.1 Stages|28.1]]).
 
-## 28.3 Routes: איזו בקשה הולכת לאן
+## 27.3 Routes: איזו בקשה הולכת לאן
 
 סביר שה־API שלכם **עושה יותר מדבר אחד**, ולכן endpoint ברירת מחדל אחד לא ייתן לכם את כל מה שצריך. במקום זה מגדירים **routes**.
 
@@ -140,7 +140,7 @@ aws apigatewayv2 create-api \
 >     --target arn:aws:lambda:us-east-2:123456789012:function:updateFn
 > ```
 
-## 28.4 ה־greedy path variable
+## 27.4 ה־greedy path variable
 
 > [!הגדרה] `{proxy+}` (greedy path variable)
 > משתנה נתיב ש"בולע" **כל נתיב מקונן** שמגיע בקריאה ל־API. כך מגדירים **אינטגרציית Lambda אחת** לכל הנתיבים מתחת ל־endpoint, ונותנים לפונקציה (או לקוד אחר בשרת) להגיב לשינויים בכל המשאבים מתחתיו.
@@ -155,7 +155,7 @@ aws apigatewayv2 create-api \
 >     --target arn:aws:lambda:us-east-2:123456789012:function:readFn
 > ```
 
-## 28.5 מה אפשר לחבר מאחורי ה־API
+## 27.5 מה אפשר לחבר מאחורי ה־API
 
 הרבה שירותי AWS **לא נגישים ישירות** דרך HTTP URIs, ולכן אי אפשר לכתוב אליהם קריאות HTTP רגילות. במקום זה, API Gateway משמש **proxy** לבקשות לשירותי AWS ב־backend. החיבור הזה נקרא **אינטגרציה**.
 
@@ -163,7 +163,7 @@ aws apigatewayv2 create-api \
 
 ל־API Gateway אפשר לחבר:
 
-- **פונקציות Lambda** בחשבון שלכם ([[ט - Serverless עם Lambda/31 - מבוא ל-serverless ול-Lambda#31.4 מה זה Lambda ואיך הוא עובד|31.4]]). ל־API Gateway צריכה להיות הרשאה להפעיל את הפונקציה, והיא ניתנת ב־resource policy של הפונקציה ([[ט - Serverless עם Lambda/32 - הפעלת פונקציות והרשאות#32.7 הרשאת הפעלה: resource policy|32.7]]).
+- **פונקציות Lambda** בחשבון שלכם ([[ט - Serverless עם Lambda/30 - מבוא ל-serverless ול-Lambda#30.4 מה זה Lambda ואיך הוא עובד|30.4]]). ל־API Gateway צריכה להיות הרשאה להפעיל את הפונקציה, והיא ניתנת ב־resource policy של הפונקציה ([[ט - Serverless עם Lambda/31 - הפעלת פונקציות והרשאות#31.7 הרשאת הפעלה: resource policy|31.7]]).
 - **DynamoDB** או **S3**.
 - **state machines של AWS Step Functions.**
 - **HTTP endpoints** שמתארחים ב־AWS Elastic Beanstalk או ב־Amazon EC2.
@@ -172,9 +172,9 @@ aws apigatewayv2 create-api \
 > [!הגדרה] Mock endpoint
 > אפשרות ב־**REST APIs**: endpoint שמחזיר **נתוני ברירת מחדל**. שימושי ל**אבות טיפוס של front end**: ה־front end קורא ל־endpoint אמין כדי לוודא שכל התשתית במקום, ואחר כך מחליפים את ה־mock ב־backend אמיתי.
 
-שלושת סוגי ה־endpoints שרואים בצד השני של התמונה (Edge-optimized, ‏Regional ו־Private) קובעים **מי יכול להגיע ל־API**, והם מוסברים ב־[[ח - REST APIs עם API Gateway/29 - פריסה והגנה על API#29.4 סוגי endpoints: מי יכול להגיע ל־API|29.4]].
+שלושת סוגי ה־endpoints שרואים בצד השני של התמונה (Edge-optimized, ‏Regional ו־Private) קובעים **מי יכול להגיע ל־API**, והם מוסברים ב־[[ח - REST APIs עם API Gateway/28 - פריסה והגנה על API#28.4 סוגי endpoints: מי יכול להגיע ל־API|28.4]].
 
-## 28.6 מה קורה לבקשה בדרך: ארבעה שלבים
+## 27.6 מה קורה לבקשה בדרך: ארבעה שלבים
 
 בקשה שמגיעה ל־API Gateway עוברת **ארבעה שלבים**: שניים בדרך ל־backend, ושניים בדרך חזרה ל־client:
 
@@ -183,24 +183,24 @@ aws apigatewayv2 create-api \
 3. **Integration response:** המרה של התשובה שחזרה מה־backend, ושגיאות מותאמות (custom errors).
 4. **Method response:** מידול ואימות של ה־headers של התשובה שחוזרת ל־client.
 
-בשלבים האלה אפשר לשנות את הבקשה והתשובה ([[#28.8 שינוי בקשות ותשובות בדרך|28.8]]). ואם ה־backend הוא Lambda, יש גם בחירה בין שתי דרכים לעבוד ([[#28.7 Lambda: proxy מול non-proxy|28.7]]).
+בשלבים האלה אפשר לשנות את הבקשה והתשובה ([[#27.8 שינוי בקשות ותשובות בדרך|27.8]]). ואם ה־backend הוא Lambda, יש גם בחירה בין שתי דרכים לעבוד ([[#27.7 Lambda: proxy מול non-proxy|27.7]]).
 
-## 28.7 Lambda: proxy מול non-proxy
+## 27.7 Lambda: proxy מול non-proxy
 
-כש־backend הוא Lambda, API Gateway **עוטף** את בקשת ה־client במטא־דאטה ש־Lambda צריכה, ומעביר את הבקשה העטופה לפונקציה (זה ה־event שהפונקציה מקבלת, ראה [[ט - Serverless עם Lambda/33 - כתיבה והגדרה של פונקציות#33.2 ה־handler: event ו־context|33.2]]). **ההבדל הוא בתשובה**:
+כש־backend הוא Lambda, API Gateway **עוטף** את בקשת ה־client במטא־דאטה ש־Lambda צריכה, ומעביר את הבקשה העטופה לפונקציה (זה ה־event שהפונקציה מקבלת, ראה [[ט - Serverless עם Lambda/32 - כתיבה והגדרה של פונקציות#32.2 ה־handler: event ו־context|32.2]]). **ההבדל הוא בתשובה**:
 
 | | **Non-proxy (custom)** | **Proxy** |
 | --- | --- | --- |
 | **התשובה** | API Gateway **עוטף** את התשובה של הפונקציה | התשובה **עוברת כמו שהיא** (passed through) |
 | **קוד הסטטוס** | API Gateway מוסיף אותו (למשל 200, אם הפונקציה הצליחה) | **הפונקציה** קובעת אותו בעצמה |
-| **שינוי הבקשה והתשובה** | אפשר, עם mapping templates ([[#28.8 שינוי בקשות ותשובות בדרך\|28.8]]) | אין: זה מעבר פשוט |
+| **שינוי הבקשה והתשובה** | אפשר, עם mapping templates ([[#27.8 שינוי בקשות ותשובות בדרך\|27.8]]) | אין: זה מעבר פשוט |
 
 **Non-proxy: תשובה רגילה.** הפונקציה מחזירה `{ "message": "Hello from Lambda!" }`. כדי שזו תהיה תשובה תקינה לדפדפן או ל־HTTP client, API Gateway **עוטף** אותה: הוא מוסיף `isBase64Encoded`, ‏`headers` (‏content-type של JSON) ו־**`statusCode: 200`**, ושם את התשובה של הפונקציה ב־`body`.
 
 **Proxy: תשובת שגיאה מותאמת.** לפעמים, גם כשהקריאה הצליחה, רוצים להחזיר ל־client **מידע על שגיאה** ולא 200 OK. למשל, יש בעיית הרשאות. הקריאה ל־API עצמה הצליחה, ולכן API Gateway **היה מתייחס אליה כ־200 OK**. אבל מה שחשוב ל־client הוא שיש **בעיית הרשאות**. ב־proxy integration, הפונקציה מחזירה בעצמה **תשובה מותאמת**, עם `statusCode: 403`, ‏`headers`, ‏`cookies` ו־`body`.
 
 > [!מלכודת] ב־proxy הפונקציה חייבת להחזיר את המבנה המלא
-> מכיוון שהתשובה עוברת כמו שהיא, הפונקציה צריכה לבנות אותה בעצמה במבנה ש־API Gateway מצפה לו: JSON עם `statusCode`, ‏`headers` ו־`body`. אם היא מחזירה משהו אחר (למשל XML גולמי), API Gateway מחזיר שגיאה **502**, שגיאת **50x** בצד השרת ([[ח - REST APIs עם API Gateway/27 - מבוא ל-APIs ול-API Gateway#27.3 בקשה, תשובה וקודי סטטוס|27.3]]). את ה־XML צריך להכניס כמחרוזת לתוך `body`.
+> מכיוון שהתשובה עוברת כמו שהיא, הפונקציה צריכה לבנות אותה בעצמה במבנה ש־API Gateway מצפה לו: JSON עם `statusCode`, ‏`headers` ו־`body`. אם היא מחזירה משהו אחר (למשל XML גולמי), API Gateway מחזיר שגיאה **502**, שגיאת **50x** בצד השרת ([[ח - REST APIs עם API Gateway/26 - מבוא ל-APIs ול-API Gateway#26.3 בקשה, תשובה וקודי סטטוס|26.3]]). את ה־XML צריך להכניס כמחרוזת לתוך `body`.
 
 > [!לא-קריטי]- לא קריטי: איך שתי התשובות נראות ב־JSON
 > **Non-proxy:** התשובה מהפונקציה, ואיך API Gateway עוטף אותה:
@@ -236,7 +236,7 @@ aws apigatewayv2 create-api \
 > }
 > ```
 
-## 28.8 שינוי בקשות ותשובות בדרך
+## 27.8 שינוי בקשות ותשובות בדרך
 
 API Gateway יושב בין ה־client ל־backend, ולכן הוא יכול **להמיר את הבקשה** בדרך ל־backend, ו**להמיר את התשובה** בדרך חזרה. ב־non-proxy הוא יכול לשנות או להעשיר אותן, ולא רק לעטוף אותן.
 
@@ -332,7 +332,7 @@ API Gateway יושב בין ה־client ל־backend, ולכן הוא יכול **�
 
 למעבר פשוט בלי שינוי משתמשים ב־**Lambda proxy** וב־**HTTP proxy**. כשרוצים לשנות את הבקשה או התשובה, משתמשים בהמרות.
 
-## 28.9 לקרוא לשירות AWS ישירות: first-class integrations
+## 27.9 לקרוא לשירות AWS ישירות: first-class integrations
 
 עד עכשיו ה־route הוביל ל־Lambda או ל־HTTP endpoint. ב־HTTP API אפשר גם **לדלג על Lambda** ולקרוא ישירות לשירות AWS:
 
@@ -366,7 +366,7 @@ API Gateway יושב בין ה־client ל־backend, ולכן הוא יכול **�
 > - **Lambda non-proxy** = API Gateway עוטף את התשובה ויכול לשנות אותה (mapping templates ב־**VTL**). **Lambda proxy** = התשובה עוברת כמו שהיא, והפונקציה קובעת סטטוס (למשל 403) ומחזירה `statusCode`, ‏`headers` ו־`body`.
 > - **First-class integration** = route של HTTP API → API של שירות AWS ישירות, עם mapping שאתם מספקים.
 
-## 28.10 שאלות לתרגול
+## 27.10 שאלות לתרגול
 
 > [!שאלה|ltr] Question 1
 > An API in Amazon API Gateway uses a Lambda proxy integration. Clients receive HTTP 502 errors, although invoking the Lambda function directly returns a valid XML response.
@@ -379,8 +379,8 @@ API Gateway יושב בין ה־client ל־backend, ולכן הוא יכול **�
 > - D. The integration timed out
 
 > [!תשובה]- תשובה
-> התשובה: **B**. ב־**proxy integration** התשובה **עוברת כמו שהיא**, ולכן הפונקציה צריכה לבנות אותה בעצמה במבנה ש־API Gateway מצפה לו: ‏JSON עם `statusCode`, ‏`headers` ו־`body` (ראה [[#28.7 Lambda: proxy מול non-proxy|28.7]]). ‏XML גולמי לא עומד במבנה הזה, ו־API Gateway מחזיר **502**, שגיאת **50x** בצד השרת (ראה [[ח - REST APIs עם API Gateway/27 - מבוא ל-APIs ול-API Gateway#27.3 בקשה, תשובה וקודי סטטוס|27.3]]). את ה־XML צריך להכניס כמחרוזת לתוך `body`.
-> - **A:** ‏mapping templates משמשים להמרות ב־**non-proxy** (ראה [[#28.8 שינוי בקשות ותשובות בדרך|28.8]]), לא ב־proxy.
+> התשובה: **B**. ב־**proxy integration** התשובה **עוברת כמו שהיא**, ולכן הפונקציה צריכה לבנות אותה בעצמה במבנה ש־API Gateway מצפה לו: ‏JSON עם `statusCode`, ‏`headers` ו־`body` (ראה [[#27.7 Lambda: proxy מול non-proxy|27.7]]). ‏XML גולמי לא עומד במבנה הזה, ו־API Gateway מחזיר **502**, שגיאת **50x** בצד השרת (ראה [[ח - REST APIs עם API Gateway/26 - מבוא ל-APIs ול-API Gateway#26.3 בקשה, תשובה וקודי סטטוס|26.3]]). את ה־XML צריך להכניס כמחרוזת לתוך `body`.
+> - **A:** ‏mapping templates משמשים להמרות ב־**non-proxy** (ראה [[#27.8 שינוי בקשות ותשובות בדרך|27.8]]), לא ב־proxy.
 > - **C:** בלי הרשאה, ההפעלה עצמה הייתה נכשלת. הרמז בשאלה הוא **פורמט התשובה**.
 > - **D:** ‏timeout של האינטגרציה מחזיר **504** (Gateway Timeout), לא 502.
 >
