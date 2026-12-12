@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 370" width="900" height="370" role="img" aria-labelledby="t d" font-family="Heebo, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">Archives inside an S3 Glacier vault</title>
+  <desc id="d">An S3 Glacier vault holding three archives, each labeled "Archive": an image, a video and a file, each identified by its own archive ID.</desc>
+
+  <!-- Icons: Lucide (ISC license) -->
+
+  <!-- Light background, so the dark text stays readable on a dark page -->
+  <rect width="900" height="370" rx="24" fill="#ffffff"/>
+
+  <!-- Vault -->
+  <rect x="2" y="2" width="896" height="366" rx="24" fill="#f1f8ec" stroke="#3F8624" stroke-width="3"/>
+  <g transform="translate(348 26) scale(1.35)" fill="none" stroke="#2f6b1a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect width="18" height="18" x="3" y="3" rx="2"/>
+    <circle cx="7.5" cy="7.5" r=".5" fill="#2f6b1a"/>
+    <path d="m7.9 7.9 2.7 2.7"/>
+    <circle cx="16.5" cy="7.5" r=".5" fill="#2f6b1a"/>
+    <path d="m13.4 10.6 2.7-2.7"/>
+    <circle cx="7.5" cy="16.5" r=".5" fill="#2f6b1a"/>
+    <path d="m7.9 16.1 2.7-2.7"/>
+    <circle cx="16.5" cy="16.5" r=".5" fill="#2f6b1a"/>
+    <path d="m13.4 13.4 2.7 2.7"/>
+    <circle cx="12" cy="12" r="2"/>
+  </g>
+  <text x="391" y="52" font-size="28" font-weight="700" fill="#2f6b1a">Glacier vault</text>
+
+  <!-- Archive: image -->
+  <g transform="translate(190 160)">
+    <g>
+      <text y="-76" text-anchor="middle" font-size="20" font-weight="700" fill="#232F3E">Archive</text>
+      <g transform="rotate(-6)">
+        <rect x="-56" y="-56" width="112" height="112" rx="22" fill="#ffffff" stroke="#232F3E" stroke-width="2.5"/>
+        <g transform="translate(-36 -36) scale(3)" fill="none" stroke="#147EB8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/>
+          <circle cx="9" cy="9" r="2"/>
+          <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+        </g>
+      </g>
+      <rect x="-112" y="76" width="224" height="38" rx="19" fill="#ffffff" stroke="#3F8624" stroke-width="2"/>
+      <text y="101" text-anchor="middle" font-size="17" fill="#1f2937"><tspan fill="#475569">archive ID:</tspan><tspan dx="5" font-weight="700">TJgHcrOS…</tspan></text>
+    </g>
+  </g>
+
+  <!-- Archive: video -->
+  <g transform="translate(450 226)">
+    <g>
+      <text y="-76" text-anchor="middle" font-size="20" font-weight="700" fill="#232F3E">Archive</text>
+      <g transform="rotate(4)">
+        <rect x="-56" y="-56" width="112" height="112" rx="22" fill="#ffffff" stroke="#232F3E" stroke-width="2.5"/>
+        <g transform="translate(-36 -36) scale(3)" fill="none" stroke="#7c3aed" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/>
+          <rect x="2" y="6" width="14" height="12" rx="2"/>
+        </g>
+      </g>
+      <rect x="-112" y="76" width="224" height="38" rx="19" fill="#ffffff" stroke="#3F8624" stroke-width="2"/>
+      <text y="101" text-anchor="middle" font-size="17" fill="#1f2937"><tspan fill="#475569">archive ID:</tspan><tspan dx="5" font-weight="700">pQ8mXv3K…</tspan></text>
+    </g>
+  </g>
+
+  <!-- Archive: file -->
+  <g transform="translate(710 170)">
+    <g>
+      <text y="-76" text-anchor="middle" font-size="20" font-weight="700" fill="#232F3E">Archive</text>
+      <g transform="rotate(7)">
+        <rect x="-56" y="-56" width="112" height="112" rx="22" fill="#ffffff" stroke="#232F3E" stroke-width="2.5"/>
+        <g transform="translate(-36 -36) scale(3)" fill="none" stroke="#b45309" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/>
+          <path d="M14 2v4a2 2 0 0 0 2 2h4"/>
+          <path d="M10 9H8"/>
+          <path d="M16 13H8"/>
+          <path d="M16 17H8"/>
+        </g>
+      </g>
+      <rect x="-112" y="76" width="224" height="38" rx="19" fill="#ffffff" stroke="#3F8624" stroke-width="2"/>
+      <text y="101" text-anchor="middle" font-size="17" fill="#1f2937"><tspan fill="#475569">archive ID:</tspan><tspan dx="5" font-weight="700">Yb2nL9dA…</tspan></text>
+    </g>
+  </g>
+</svg>

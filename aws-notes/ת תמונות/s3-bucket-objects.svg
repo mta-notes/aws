@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 370" width="900" height="370" role="img" aria-labelledby="t d" font-family="Heebo, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
   <title id="t">Objects inside an S3 bucket</title>
-  <desc id="d">An S3 bucket holding three objects: an image with the key cat.jpg, a video with the key preview.mp4, and a file with the key report.pdf.</desc>
+  <desc id="d">An S3 bucket holding three objects, each labeled "Object": an image with the key cat.jpg, a video with the key preview.mp4, and a file with the key report.pdf.</desc>
 
   <!-- Icons: Lucide (ISC license) -->
 
@@ -18,6 +18,7 @@
   <!-- Object: image -->
   <g transform="translate(190 160)">
     <g>
+      <text y="-76" text-anchor="middle" font-size="20" font-weight="700" fill="#232F3E">Object</text>
       <g transform="rotate(-6)">
         <rect x="-56" y="-56" width="112" height="112" rx="22" fill="#ffffff" stroke="#232F3E" stroke-width="2.5"/>
         <g transform="translate(-36 -36) scale(3)" fill="none" stroke="#147EB8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -34,6 +35,7 @@
   <!-- Object: video -->
   <g transform="translate(450 226)">
     <g>
+      <text y="-76" text-anchor="middle" font-size="20" font-weight="700" fill="#232F3E">Object</text>
       <g transform="rotate(4)">
         <rect x="-56" y="-56" width="112" height="112" rx="22" fill="#ffffff" stroke="#232F3E" stroke-width="2.5"/>
         <g transform="translate(-36 -36) scale(3)" fill="none" stroke="#7c3aed" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -49,6 +51,7 @@
   <!-- Object: file -->
   <g transform="translate(710 170)">
     <g>
+      <text y="-76" text-anchor="middle" font-size="20" font-weight="700" fill="#232F3E">Object</text>
       <g transform="rotate(7)">
         <rect x="-56" y="-56" width="112" height="112" rx="22" fill="#ffffff" stroke="#232F3E" stroke-width="2.5"/>
         <g transform="translate(-36 -36) scale(3)" fill="none" stroke="#b45309" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
