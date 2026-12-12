@@ -37,7 +37,7 @@ description: איך מפרסמים API עם stages, stage variables ו-canary de
 > משתנה שהערך שלו **שונה בכל stage**, ואפשר להשתמש בו בהגדרות ה־API. כך אותו API מתחבר ל־**backend אחר בכל stage**, בלי לשנות את ה־API עצמו.
 
 > [!דוגמה] לדוגמה: stage variable שבוחר alias של Lambda
-> ב־API יש stage variable בשם `lambdaAlias`, ובכל stage הוא מקבל ערך אחר: ב־`prod` הוא `prod`, ב־`beta` הוא `beta`, וב־`dev` הוא `dev`. בצד ה־Lambda יש **aliases** עם אותם שמות ([[ט - Serverless עם Lambda/36 - פריסת פונקציות Lambda#36.5 Aliases|36.5]]), שכל אחד מצביע על גרסה אחרת של הפונקציה (מ־v0.0.1 עד v0.0.9). כך **כל stage מחובר לגרסה אחרת של הפונקציה**.
+> ב־API יש stage variable בשם `lambdaAlias`, ובכל stage הוא מקבל ערך אחר: ב־`prod` הוא `prod`, ב־`beta` הוא `beta`, וב־`dev` הוא `dev`. בצד ה־Lambda יש **aliases** עם אותם שמות ([[ט - Serverless עם Lambda/34 - פריסת פונקציות Lambda#34.5 Aliases|34.5]]), שכל אחד מצביע על גרסה אחרת של הפונקציה (מ־v0.0.1 עד v0.0.9). כך **כל stage מחובר לגרסה אחרת של הפונקציה**.
 >
 > | Stage | `lambdaAlias` | גרסת הפונקציה שה־alias מצביע עליה |
 > | --- | --- | --- |
@@ -204,7 +204,7 @@ ___
 > - E. Delete the `prod` stage and recreate it from the new deployment, since stages can't split traffic
 
 > [!תשובה]- תשובה
-> התשובה: **B** ו־**D**. זה בדיוק **canary release**: הגרסה החדשה מקבלת רק אחוז מהתעבורה של ה־stage (ראה [[#29.3 Canary deployments|29.3]]). המדדים נשלחים ל־CloudWatch, ו־**alarm** על ספים של שגיאות ו־latency מתריע על בעיה לפני שמעבירים את כל התעבורה (ראה [[ט - Serverless עם Lambda/37 - ניטור ודיבוג#37.2 Amazon CloudWatch|37.2]]).
+> התשובה: **B** ו־**D**. זה בדיוק **canary release**: הגרסה החדשה מקבלת רק אחוז מהתעבורה של ה־stage (ראה [[#29.3 Canary deployments|29.3]]). המדדים נשלחים ל־CloudWatch, ו־**alarm** על ספים של שגיאות ו־latency מתריע על בעיה לפני שמעבירים את כל התעבורה (ראה [[ט - Serverless עם Lambda/35 - ניטור ודיבוג#35.2 Amazon CloudWatch|35.2]]).
 > - **A:** לא צריך API נפרד. ה־canary הוא חלק מאותו stage.
 > - **C:** ב־canary אפשר דווקא **לדרוס** stage variables (`stageVariableOverrides` בדוגמה ב־[[#29.3 Canary deployments|29.3]]), וכך להפנות אותו לגרסה החדשה.
 > - **E:** ‏stages כן תומכים בחלוקת תעבורה, עם canary.

@@ -33,7 +33,7 @@ description: DynamoDB Streams (stream records ו-shards), global tables (replica
 > [!דוגמה] לדוגמה: ההעדפה של ג'יין
 > `UpdateItem` משנה את `FavoriteExercise` של ג'יין מ־Walking ל־Cycling. העדכון נכתב **באופן אסינכרוני** ל־stream, ונוצר record עם שני המצבים: `Walking` לפני, `Cycling` אחרי.
 
-שירותי AWS אחרים, כמו **AWS Lambda**, יכולים לצרוך streams. מקרי שימוש טובים: **לשלוח התראות** כשמשהו נוסף לטבלה, או **לבצע פעולה אוטומטית** כשערך מגיע לסף מסוים. איך Lambda מתחבר ל־stream נלמד ב[[ט - Serverless עם Lambda/33 - הפעלת פונקציות Lambda#33.4 Pull (polling)|פרק 33]].
+שירותי AWS אחרים, כמו **AWS Lambda**, יכולים לצרוך streams. מקרי שימוש טובים: **לשלוח התראות** כשמשהו נוסף לטבלה, או **לבצע פעולה אוטומטית** כשערך מגיע לסף מסוים. איך Lambda מתחבר ל־stream נלמד ב[[ט - Serverless עם Lambda/32 - הפעלת פונקציות והרשאות#32.4 Pull (polling)|פרק 32]].
 
 ## 26.2 Global tables: טבלה אחת בכמה Regions
 

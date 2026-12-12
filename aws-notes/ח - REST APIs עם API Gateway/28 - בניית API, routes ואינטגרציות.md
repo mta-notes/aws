@@ -163,7 +163,7 @@ aws apigatewayv2 create-api \
 
 ל־API Gateway אפשר לחבר:
 
-- **פונקציות Lambda** בחשבון שלכם ([[ט - Serverless עם Lambda/32 - מבוא ל-AWS Lambda#32.1 מה זה Lambda|32.1]]). ל־API Gateway צריכה להיות הרשאה להפעיל את הפונקציה, והיא ניתנת ב־resource policy של הפונקציה ([[ט - Serverless עם Lambda/34 - הרשאות ל-Lambda#34.2 הרשאות הפעלה: resource policy|34.2]]).
+- **פונקציות Lambda** בחשבון שלכם ([[ט - Serverless עם Lambda/31 - מבוא ל-serverless ול-Lambda#31.4 מה זה Lambda ואיך הוא עובד|31.4]]). ל־API Gateway צריכה להיות הרשאה להפעיל את הפונקציה, והיא ניתנת ב־resource policy של הפונקציה ([[ט - Serverless עם Lambda/32 - הפעלת פונקציות והרשאות#32.7 הרשאת הפעלה: resource policy|32.7]]).
 - **DynamoDB** או **S3**.
 - **state machines של AWS Step Functions.**
 - **HTTP endpoints** שמתארחים ב־AWS Elastic Beanstalk או ב־Amazon EC2.
@@ -187,7 +187,7 @@ aws apigatewayv2 create-api \
 
 ## 28.7 Lambda: proxy מול non-proxy
 
-כש־backend הוא Lambda, API Gateway **עוטף** את בקשת ה־client במטא־דאטה ש־Lambda צריכה, ומעביר את הבקשה העטופה לפונקציה (זה ה־event שהפונקציה מקבלת, ראה [[ט - Serverless עם Lambda/35 - כתיבה והגדרה של פונקציות#35.1 ה־handler|35.1]]). **ההבדל הוא בתשובה**:
+כש־backend הוא Lambda, API Gateway **עוטף** את בקשת ה־client במטא־דאטה ש־Lambda צריכה, ומעביר את הבקשה העטופה לפונקציה (זה ה־event שהפונקציה מקבלת, ראה [[ט - Serverless עם Lambda/33 - כתיבה והגדרה של פונקציות#33.2 ה־handler: event ו־context|33.2]]). **ההבדל הוא בתשובה**:
 
 | | **Non-proxy (custom)** | **Proxy** |
 | --- | --- | --- |

@@ -205,7 +205,7 @@ ___
 
 > [!תשובה]- תשובה
 > התשובה: **B**. ‏CloudTrail **רושם את כל בקשות ה־API** בחשבון, כולל מי ביצע אותן (ראה [[#20.4 צעד 3: להשתמש ב־AWS CloudTrail|20.4]]).
-> - **C:** ‏X-Ray עוקב אחרי בקשות **בתוך אפליקציה** (ראה [[ט - Serverless עם Lambda/37 - ניטור ודיבוג#37.4 AWS X-Ray|37.4]]).
+> - **C:** ‏X-Ray עוקב אחרי בקשות **בתוך אפליקציה** (ראה [[ט - Serverless עם Lambda/35 - ניטור ודיבוג#35.4 AWS X-Ray|35.4]]).
 > - **A** נותן המלצות, ו־**D** מנהל זהויות והרשאות, אבל לא רושם מי עשה מה.
 >
 > מקור: [שאלות הדוגמה הרשמיות של AWS למבחן CLF-C01](https://d1.awsstatic.com/training-and-certification/docs-cloud-practitioner/AWS-Certified-Cloud-Practitioner_Sample-Questions.pdf), שאלה 8 (בניסוח חופשי).

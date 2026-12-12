@@ -86,7 +86,7 @@ REST הוא **סגנון**, לא קוד. REST הוא התיאוריה, ו־RESTf
 | **Resource-Based** | ה־API מדבר על **משאבים** (שמות עצם, כמו `/products`), לא על **פעולות** (פעלים) |
 | **Layered System** | ה־client **לא צריך לדעת** אם יש מתווכים בדרך |
 
-העיקרון הראשון, **stateless**, חשוב במיוחד בעבודה עם Lambda: פונקציה לא שומרת מצב בין הפעלות (ראה [[ט - Serverless עם Lambda/32 - מבוא ל-AWS Lambda#32.6 סביבות ריצה זמניות ו־concurrency|32.6]]).
+העיקרון הראשון, **stateless**, חשוב במיוחד בעבודה עם Lambda: פונקציה לא שומרת מצב בין הפעלות (ראה [[ט - Serverless עם Lambda/33 - כתיבה והגדרה של פונקציות#33.3 איפה הפונקציה רצה: סביבה זמנית ו־cold start|33.3]]).
 
 ## 27.5 מה זה API gateway
 
@@ -106,7 +106,7 @@ REST הוא **סגנון**, לא קוד. REST הוא התיאוריה, ו־RESTf
 ## 27.6 Amazon API Gateway
 
 > [!הגדרה] Amazon API Gateway
-> שירות **מנוהל לגמרי ו־serverless** (ראה [[ט - Serverless עם Lambda/31 - מחשוב serverless#31.1 שרתים מול serverless|31.1]]), שבו מפתחים **יוצרים, מפרסמים, מתחזקים, מנטרים ומאבטחים** APIs בכל קנה מידה. הוא **"הדלת הקדמית"** (front door) שדרכה אפליקציות ניגשות לנתונים, ללוגיקה העסקית או לפונקציונליות של שירותי ה־backend.
+> שירות **מנוהל לגמרי ו־serverless** (ראה [[ט - Serverless עם Lambda/31 - מבוא ל-serverless ול-Lambda#31.1 שרתים מול serverless|31.1]]), שבו מפתחים **יוצרים, מפרסמים, מתחזקים, מנטרים ומאבטחים** APIs בכל קנה מידה. הוא **"הדלת הקדמית"** (front door) שדרכה אפליקציות ניגשות לנתונים, ללוגיקה העסקית או לפונקציונליות של שירותי ה־backend.
 
 ![[deck6-slide17.png|התרשים של Amazon API Gateway: ה־clients פונים אליו, יש לו cache ושליחת מדדים ל־CloudWatch, והוא מעביר בקשות ל־Lambda, ל־EC2, לשירותי AWS אחרים ולשירותים ב־VPC וב־on-premises]]
 
@@ -169,7 +169,7 @@ REST הוא **סגנון**, לא קוד. REST הוא התיאוריה, ו־RESTf
 > [!תשובה]- תשובה
 > התשובה: **C**. זה עיקרון ה־**statelessness** של REST: השרת **לא שומר מצב** של ה־client בין בקשות (ראה [[#27.4 REST ו־RESTful API|27.4]]). כל בקשה עומדת בפני עצמה, ולכן אפשר לגדול בלי תלות בסביבה מסוימת. מידע שחייבים לשמור נשמר מחוץ לפונקציה, למשל ב־DynamoDB.
 > - **A:** משתני סביבה הם הגדרות של הפונקציה, לא מקום למידע על session של משתמש.
-> - **B:** ‏`/tmp` שייכת לסביבת ריצה **זמנית**, שנמחקת אחרי זמן קצר (ראה [[ט - Serverless עם Lambda/32 - מבוא ל-AWS Lambda#32.6 סביבות ריצה זמניות ו־concurrency|32.6]]).
+> - **B:** ‏`/tmp` שייכת לסביבת ריצה **זמנית**, שנמחקת אחרי זמן קצר (ראה [[ט - Serverless עם Lambda/33 - כתיבה והגדרה של פונקציות#33.3 איפה הפונקציה רצה: סביבה זמנית ו־cold start|33.3]]).
 > - **D:** ‏sticky sessions קושרות client לשרת מסוים, וזה ההפך מ־stateless. ל־API Gateway גם אין אפשרות כזו.
 >
 > מקור: [שאלות התרגול החינמיות של Educative למבחן Developer Associate](https://www.educative.io/courses/aws-certified-developer-associate/free-aws-certified-developer-associate-exam-practice), שאלה 1 (בניסוח חופשי).
