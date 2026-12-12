@@ -5,7 +5,7 @@ description: איך DynamoDB מארגן נתונים - טבלאות, פריטי�
 ---
 # חלק 23: טבלאות, מפתחות ואינדקסים ב־DynamoDB
 
-הפרק הזה מסביר **איך DynamoDB מארגן נתונים**, ובמיוחד למה ה־**key** של הטבלה הוא הדבר הכי חשוב בה. הוא עונה על ארבע שאלות:
+הפרק הזה מסביר **איך DynamoDB מארגן נתונים**. הרעיון המרכזי: DynamoDB מוצא כל פריט לפי ה־**key** שלו, ולכן ה־key הוא הדבר הכי חשוב בטבלה. הפרק עונה על ארבע שאלות:
 
 - ממה בנויה טבלה, ומה אפשר לשמור בה? ([[#23.1 טבלה, פריט ו־attribute|23.1]], [[#23.2 מה אפשר לשמור ב־attribute|23.2]])
 - איך מזהים כל פריט? ([[#23.3 ה־primary key|23.3]])
@@ -14,37 +14,38 @@ description: איך DynamoDB מארגן נתונים - טבלאות, פריטי�
 
 ## 23.1 טבלה, פריט ו־attribute
 
-DynamoDB שומר נתונים ב**טבלאות**. כל טבלה בנויה משלוש שכבות:
+DynamoDB שומר נתונים ב**טבלאות**. כל טבלה מכילה **פריטים**, וכל פריט מכיל **attributes**. הכי קל להבין את זה מדוגמה: טבלה בשם `Music`, שבה כל פריט הוא שיר.
 
-> [!הגדרה] Table (טבלה)
-> המקום ש־DynamoDB שומר בו נתונים. טבלה מכילה **פריטים**.
+![[dynamodb-table-items-attributes.svg|הטבלה Music עם שלושה פריטים, וכל פריט הוא שיר. בכל פריט יש attributes, וכל attribute הוא שם וערך. Artist ו־SongTitle הם ה־key שמזהה את הפריט. לפריט הראשון אין Year, לשני אין Price, ולשלישי אין CriticRating ו־Year|800]]
 
-> [!הגדרה] Item (פריט)
-> **קבוצה של attributes** שאפשר לזהות באופן ייחודי מבין כל שאר הפריטים בטבלה. בטבלה יש אפס פריטים או יותר.
+בציור מסומנים שלושה מושגים. אם אתם מכירים מסד רלציוני ([[ז - NoSQL עם DynamoDB/22 - מסדי נתונים ב-AWS#22.1 שני סוגי מסדי נתונים|22.1]]), לכל אחד מהם יש מקביל שם:
 
-> [!הגדרה] Attribute
-> **רכיב נתונים בסיסי**: משהו שלא צריך לפרק ליותר חלקים. כל פריט מורכב מ־attribute אחד או יותר.
+- ① **Table** (טבלה): המקום ש־DynamoDB שומר בו נתונים. בטבלה יש אפס פריטים או יותר. כמו **טבלה** במסד רלציוני.
+- ② **Item** (פריט): קבוצה של attributes שאפשר לזהות באופן ייחודי מבין כל שאר הפריטים בטבלה. בציור, שיר אחד. כמו **שורה**.
+- ③ **Attribute**: רכיב נתונים בסיסי, משהו שלא צריך לפרק ליותר חלקים. כל פריט מורכב מ־attribute אחד או יותר. בציור, למשל `Genre` עם הערך `Country`. כמו **עמודה**.
 
-אם אתם מכירים מסד רלציוני ([[ז - NoSQL עם DynamoDB/22 - מסדי נתונים ב-AWS#22.1 שני סוגי מסדי נתונים|22.1]]): **פריט** מקביל ל**שורה**, ו־**attribute** מקביל ל**עמודה**.
+יש כאן הבדל אחד גדול ממסד רלציוני:
 
 > [!חשוב] בלי סכמה מוגדרת מראש
-> בניגוד למסד רלציוני, ב־DynamoDB **אין סכמה** שקובעת מראש אילו attributes יש בטבלה. לפריט יכול להיות **כל מספר של attributes**, ופריטים שונים **באותה טבלה** יכולים להיות עם attributes שונים. הדבר היחיד שחייב להיות בכל פריט הוא ה־**key** שלו ([[#23.3 ה־primary key|23.3]]).
+> במסד רלציוני קובעים מראש אילו עמודות יש, וכל שורה חייבת להתאים להן. ב־DynamoDB **אין סכמה**: לפריט יכול להיות **כל מספר של attributes**, ופריטים שונים **באותה טבלה** יכולים להיות עם attributes שונים. בציור, לשיר הראשון אין `Year`, לשני אין `Price`, ולשלישי אין `CriticRating` ו־`Year`, וזה בסדר.
+>
+> הדבר היחיד שחייב להיות בכל פריט הוא ה־**key** שלו, ה־attributes עם סמל המפתח בציור ([[#23.3 ה־primary key|23.3]]).
 
 ## 23.2 מה אפשר לשמור ב־attribute
 
-לכל attribute יש **שם וערך**. הערך יכול להיות משלושה סוגים:
+לכל attribute יש **שם וערך**. הערך הוא אחד משלושה סוגים, מהפשוט למורכב:
 
-| סוג | מה זה | אפשרויות |
-| --- | --- | --- |
-| **Scalar** | ערך בודד | Number, ‏String, ‏Binary, ‏Boolean, ‏Null |
-| **Set** | כמה ערכים מאותו סוג | String set, ‏Number set, ‏Binary set |
-| **Document** | מבנה בתוך מבנה | **List** (רשימה) ו־**Map** (קבוצת שדות עם שמות) |
+- **Scalar**: ערך בודד. האפשרויות: Number, ‏String, ‏Binary, ‏Boolean, ‏Null.
+- **Set**: כמה ערכים מאותו סוג. האפשרויות: String set, ‏Number set, ‏Binary set.
+- **Document**: מבנה בתוך מבנה. האפשרויות: **List** (רשימה) ו־**Map** (קבוצת שדות עם שמות).
 
-לפי זה יש שני סגנונות של פריטים: **key-value item**, שורה פשוטה עם attributes רגילים, ו־**document item**, שיש בו attributes מסוג List או Map, כמו ב־JSON.
+בטבלה `Music` כל ה־attributes הם Scalar: טקסט כמו `Genre`, או מספר כמו `Price`. ברוב המקרים זה מספיק.
 
 **הגודל של פריט** הוא סכום האורכים של **השמות והערכים** של כל ה־attributes שלו. פריט יכול להיות **עד 400 KB**.
 
-> [!לא-קריטי]- לא קריטי: דוגמה לכל אחד משני סוגי הפריטים
+> [!לא-קריטי]- לא קריטי: key-value item ו־document item
+> לפי סוגי הערכים יש שני סגנונות של פריטים: **key-value item**, שורה פשוטה עם attributes רגילים, ו־**document item**, שיש בו attributes מסוג List או Map, כמו ב־JSON.
+>
 > **Key-value item:** שורה אחת עם attributes פשוטים. `Title` הוא String, ‏`Price` הוא Number, ו־`InCirculation` הוא Boolean.
 >
 > | ItemNumber | Title | LeadActor | Price | InCirculation |
@@ -69,49 +70,44 @@ DynamoDB שומר נתונים ב**טבלאות**. כל טבלה בנויה מש
 
 ## 23.3 ה־primary key
 
+אם אין סכמה, איך DynamoDB יודע איזה פריט מחפשים? בעזרת ה־**primary key**: לכל פריט יש key, ואין שני פריטים עם אותו key. את ה־key מגדירים כשיוצרים את הטבלה.
+
 > [!הגדרה] Primary key
 > ה־attribute (או שני attributes) ש**מזהים באופן ייחודי כל פריט** בטבלה. **אין שני פריטים עם אותו primary key.**
 
 ל־primary key יש שני חלקים: **partition key** (חובה) ו־**sort key** (אופציונלי). לפי זה יש שני סוגים:
 
 > [!הגדרה] Simple primary key
-> מורכב מ**attribute אחד**, שנקרא **partition key**. DynamoDB בונה **אינדקס לא ממוין** על ה־attribute הזה, וכל פריט מזוהה לפי **ערך ה־partition key** שלו.
+> מורכב מ**attribute אחד**, שנקרא **partition key**. כל פריט מזוהה לפי **ערך ה־partition key** שלו, ולכן הערך הזה חייב להיות **ייחודי**.
 
 > [!הגדרה] Composite primary key
-> מורכב **משני attributes**: ה־**partition key** וה־**sort key**. DynamoDB בונה **אינדקס לא ממוין** על ה־partition key, ו**אינדקס ממוין** על ה־sort key.
+> מורכב **משני attributes**: ה־**partition key** וה־**sort key**. **שני פריטים יכולים להיות עם אותו partition key**, אבל אז הם **חייבים להיות עם sort key שונה**. **השילוב** של שניהם הוא שמזהה פריט באופן ייחודי.
 
-> [!חשוב] מה חייב להיות ייחודי?
-> ב־simple key, **ערך ה־partition key** חייב להיות ייחודי. ב־composite key **שני פריטים יכולים להיות עם אותו partition key**, אבל אז הם **חייבים להיות עם sort key שונה**. **השילוב** של שניהם הוא שמזהה פריט באופן ייחודי.
+![[dynamodb-simple-vs-composite-key.svg|למעלה, simple primary key: בטבלה SensorLocation כל SensorId מופיע פעם אחת, SensorA ו־SensorB, ולכל אחד מיקום אחד. למטה, composite primary key: בטבלה SensorReadings יש ל־SensorA שתי קריאות עם sort key שונה, וזה מותר, ל־SensorB קריאה אחת, ופריט נוסף עם SensorA ואותו Time אסור|800]]
 
 > [!דוגמה] לדוגמה: חיישנים עם simple key
 > בטבלה `SensorLocation` ה־primary key הוא `SensorId` בלבד, ולכן הוא ה־partition key. כל ערך מופיע פעם אחת (`SensorA`, ‏`SensorB`), ולכל חיישן יש **בדיוק מיקום אחד**: קו רוחב וקו אורך.
->
-> | SensorId (partition key) | Latitude | Longitude |
-> | --- | --- | --- |
-> | SensorA | 40.712784 | -74.005941 |
-> | SensorB | 35.689488 | 139.691706 |
 
 > [!דוגמה] לדוגמה: קריאות של חיישנים עם composite key
 > בטבלה `SensorReadings` ה־primary key הוא `SensorId` (‏partition key) ו־`Time` (‏sort key). לכל חיישן יש **הרבה פריטים**, קריאה אחת לכל זמן, וה**שילוב** של `SensorId` ו־`Time` מזהה כל פריט. כך אפשר **לשאול את הטבלה על כל הקריאות של חיישן מסוים**.
->
-> | SensorId (partition key) | Time (sort key) | Value |
-> | --- | --- | --- |
-> | SensorA | 2021-01-03T10:15:30 | 30 |
-> | SensorA | 2021-01-04T10:19:30 | 35 |
-> | SensorB | 2021-03-04T11:21:20 | 28 |
 
-אפשר לחשוב על זה כך: ה־primary key (‏partition key, ו־sort key אם יש) הוא ה־**key**, ושאר ה־attributes הם ה־**value** שמתאים לו. לכן DynamoDB הוא גם **key-value store** וגם **document store**.
+אפשר לחשוב על זה כך: ה־primary key (‏partition key, ו־sort key אם יש) הוא ה־**key**, ושאר ה־attributes הם ה־**value** שמתאים לו. לכן DynamoDB הוא גם **key-value store** (מחפשים לפי key ומקבלים value) וגם **document store**.
+
+> [!לא-קריטי]- לא קריטי: מה DynamoDB בונה בשביל ה־key
+> ב־**simple key** DynamoDB בונה **אינדקס לא ממוין** על ה־partition key, וכל פריט מזוהה לפי **ערך ה־partition key** שלו.
+>
+> ב־**composite key** DynamoDB בונה **אינדקס לא ממוין** על ה־partition key, ו**אינדקס ממוין** על ה־sort key.
 
 ## 23.4 Partitions: איפה הנתונים נשמרים
 
-עד עכשיו ראינו מה רואים מבחוץ: טבלה, פריטים ו־keys. מה קורה מתחת?
+עד עכשיו ראינו מה רואים מבחוץ: טבלה, פריטים ו־keys. מה קורה מתחת? DynamoDB לא שומר טבלה גדולה במקום אחד, אלא מחלק אותה ל־**partitions**, וכל פריט יושב באחד מהם.
 
 > [!הגדרה] Partition
 > **הקצאה של אחסון** לטבלה, על כונני **SSD** (solid state drives), שמשוכפלת **אוטומטית על פני כמה Availability Zones** ב־Region ([[ג - התשתית הגלובלית של AWS/11 - Regions ו-Availability Zones#11.4 Availability Zones|11.4]]).
 
 את ניהול ה־partitions DynamoDB עושה **לגמרי בעצמו**: אין צורך להקים אותם או לתחזק אותם. זה חלק ממה ש"שירות מנוהל" אומר ([[א - מושגי ענן/05 - מודל האחריות המשותפת#5.1 מי אחראי על מה|5.1]]).
 
-טבלה גדולה מתפרסת על **כמה partitions**, וכל פריט יושב באחד מהם. מי קובע באיזה? ה־**partition key**.
+נשאר לשאול: מי קובע באיזה partition הפריט ישב? ה־**partition key**, בעזרת hash function.
 
 > [!הגדרה] Hash function
 > פונקציה של DynamoDB שמקבלת את **ערך ה־partition key** כקלט, והפלט שלה **קובע לאיזה partition** הנתונים ייכנסו.
@@ -120,30 +116,30 @@ DynamoDB שומר נתונים ב**טבלאות**. כל טבלה בנויה מש
 
 בגלל זה ל־keys יש עוד שמות: ה־**partition key** נקרא גם **hash attribute**, וה־**sort key** נקרא גם **range attribute** (בקוד של `CreateTable` תראו אותם כ־`HASH` ו־`RANGE`, ב־[[ז - NoSQL עם DynamoDB/24 - הפעולות של DynamoDB#24.2 יצירת טבלה: CreateTable|24.2]]).
 
+![[dynamodb-partition-hash.svg|מוסיפים לטבלה Pets את הפריט Dog ו־Rover. DynamoDB מחשב hash של Dog, וה־hash בוחר את Partition 2 מבין שלושה partitions. שם כבר יש Dog ו־Fido וגם Dog ו־Spot, ולכן Rover נכתב ביניהם, כי הפריטים ב־partition ממוינים בסדר עולה לפי ה־sort key|800]]
+
 מה קורה בתוך ה־partition תלוי בסוג ה־key:
 
-| סוג ה־primary key | איך נבחר ה־partition | הסדר של הפריטים |
-| --- | --- | --- |
-| **Simple** | לפי ה־hash של ה־partition key | **לא ממוינים** |
-| **Composite** | לפי ה־hash של ה־partition key. כל הפריטים עם אותו partition key נשמרים **קרוב פיזית** זה לזה | **ממוינים בסדר עולה** לפי ה־sort key |
+- **Simple primary key:** ה־partition נבחר לפי ה־hash של ה־partition key. הפריטים **לא ממוינים**.
+- **Composite primary key:** ה־partition נבחר לפי ה־hash של ה־partition key. כל הפריטים עם אותו partition key נשמרים **קרוב פיזית** זה לזה, **ממוינים בסדר עולה** לפי ה־sort key.
 
 > [!דוגמה] לדוגמה: הטבלה Pets
 > **עם simple key** (‏`AnimalType`): כשמוסיפים פריט של `Dog`, DynamoDB מחשב את ה־hash של המחרוזת `Dog`, ולפיו בוחר partition. הפריטים לא נשמרים בסדר ממוין.
 >
-> **עם composite key** (‏`AnimalType` כ־partition key ו־`Name` כ־sort key): DynamoDB שוב מחשב את ה־hash של `Dog` כדי לבחור partition. ב־partition הזה כבר יש כמה פריטים עם `Dog`, ולכן הוא שומר את הפריט החדש **ביניהם**, בסדר עולה לפי ה־sort key. הפריט `Dog` + `Rover` נכתב בין `Fido` ל־`Spot`.
+> **עם composite key** (‏`AnimalType` כ־partition key ו־`Name` כ־sort key), כמו בציור: DynamoDB שוב מחשב את ה־hash של `Dog` כדי לבחור partition. ב־partition הזה כבר יש כמה פריטים עם `Dog`, ולכן הוא שומר את הפריט החדש **ביניהם**, בסדר עולה לפי ה־sort key. הפריט `Dog` + `Rover` נכתב בין `Fido` ל־`Spot`.
 
 ## 23.5 Secondary indexes: חיפוש לפי attributes אחרים
 
-שאילתה רגילה עובדת לפי ה־**primary key**. אבל מה אם רוצים לחפש לפי attribute שהוא **לא** ב־key? בלי עזרה, האפשרות היחידה היא **Scan**: לעבור על **כל הפריטים** בטבלה, וזה איטי ויקר ([[ז - NoSQL עם DynamoDB/24 - הפעולות של DynamoDB#24.5 קריאה: GetItem, Query ו־Scan|24.5]]). בשביל זה יש secondary indexes.
+שאילתה רגילה עובדת לפי ה־**primary key**. אבל מה אם רוצים לחפש לפי attribute שהוא **לא** ב־key, למשל את כל השירים של ז'אנר מסוים בטבלה `Music`? בלי עזרה, האפשרות היחידה היא **Scan**: לעבור על **כל הפריטים** בטבלה, וזה איטי ויקר ([[ז - NoSQL עם DynamoDB/24 - הפעולות של DynamoDB#24.5 קריאה: GetItem, Query ו־Scan|24.5]]). בשביל זה יש secondary indexes.
 
 > [!הגדרה] Secondary index
 > אינדקס שמגדיר **key חלופי** (alternate key), כדי להריץ שאילתות לפי attributes **שאינם חלק מה־primary key** של הטבלה, בנוסף לשאילתות לפי ה־primary key.
 
-אפשר לחשוב עליו כעל עותק של הטבלה שמסודר לפי key אחר. מה יש בו:
+אפשר לחשוב עליו כעל **עותק של הטבלה, מסודר לפי key אחר**. מה יש בו:
 
 - את ה־attributes של ה־**key החלופי**.
 - את ה־attributes של ה־**primary key** של הטבלה (‏partition key ו־sort key).
-- **תת־קבוצה אופציונלית** של attributes אחרים מטבלת הבסיס (**projected attributes**). כשיוצרים אינדקס, בוחרים אילו attributes **יועתקו** אליו. לכל הפחות, DynamoDB מעתיק את attributes ה־key.
+- אם רוצים, גם attributes אחרים מטבלת הבסיס (**projected attributes**). כשיוצרים את האינדקס בוחרים אילו attributes **יועתקו** אליו. לכל הפחות, DynamoDB מעתיק את attributes ה־key.
 
 יש שני סוגים של אינדקסים:
 
@@ -156,14 +152,22 @@ DynamoDB שומר נתונים ב**טבלאות**. כל טבלה בנויה מש
 > [!חשוב] איך מחליטים
 > אם ה־partition key **נשאר אותו דבר** ורק רוצים למיין או לחפש לפי attribute אחר → **LSI**. אם צריך **partition key אחר** → **GSI**.
 
+![[dynamodb-lsi-vs-gsi-keys.svg|שלוש שורות של keys. בטבלה Music ה־partition key הוא Artist וה־sort key הוא SongTitle. ב־LSI ה־partition key נשאר Artist ורק ה־sort key משתנה, ל־AlbumTitle. ב־GSI ה־partition key משתנה ל־Genre, וכאן גם ה־sort key משתנה, ל־AlbumTitle|800]]
+
 | | **Local secondary index** | **Global secondary index** |
 | --- | --- | --- |
 | **Partition key** | **אותו** כמו בטבלה | יכול להיות **שונה** |
 | **Sort key** | **שונה** (כל attribute סקלרי) | יכול להיות **שונה** |
 | **טווח** | partition אחד של הטבלה | כל הנתונים, בכל ה־partitions |
-| **מגבלת גודל** | סך הפריטים המאונדקסים לכל ערך partition key **עד 10 GB** | **אין** מגבלת גודל |
-| **Provisioned throughput** (כמה קריאות וכתיבות מותר לטבלה, ראו RCU ו־WCU ב־[[ז - NoSQL עם DynamoDB/24 - הפעולות של DynamoDB#24.2 יצירת טבלה: CreateTable\|24.2]]) | **משותף** עם הטבלה | **נפרד**, הגדרות קריאה/כתיבה משלו |
-| **כמה אפשר לטבלה** | עד **5** | עד **20** (ברירת מחדל) |
+| **Provisioned throughput** | **משותף** עם הטבלה | **נפרד**, הגדרות קריאה/כתיבה משלו |
+
+Provisioned throughput הוא כמה קריאות וכתיבות מותר לטבלה (RCU ו־WCU, ראו [[ז - NoSQL עם DynamoDB/24 - הפעולות של DynamoDB#24.2 יצירת טבלה: CreateTable|24.2]]).
+
+> [!לא-קריטי]- לא קריטי: מגבלות הגודל והמספר של אינדקסים
+> | | **Local secondary index** | **Global secondary index** |
+> | --- | --- | --- |
+> | **מגבלת גודל** | סך הפריטים המאונדקסים לכל ערך partition key **עד 10 GB** | **אין** מגבלת גודל |
+> | **כמה אפשר לטבלה** | עד **5** | עד **20** (ברירת מחדל) |
 
 שואלים אינדקס עם **Query**, כמעט כמו ששואלים את הטבלה עצמה.
 
@@ -201,7 +205,7 @@ DynamoDB שומר נתונים ב**טבלאות**. כל טבלה בנויה מש
 > - **Primary key** מזהה כל פריט. **Simple** = partition key בלבד. **Composite** = **partition key + sort key**: אותו partition key יכול לחזור, אבל **השילוב** ייחודי.
 > - **Partition** = הקצאת אחסון על SSD, משוכפלת בין AZs ומנוהלת על ידי DynamoDB. ה־**hash** של ה־**partition key** (‏hash attribute) קובע את ה־partition. עם composite key, הפריטים באותו partition **ממוינים לפי ה־sort key** (‏range attribute).
 > - **Secondary index** = key חלופי לחיפוש לפי attributes שאינם ב־primary key, עם projected attributes.
-> - **LSI** = אותו partition key, sort key שונה, עד 10 GB לכל ערך partition key, throughput משותף, עד 5. **GSI** = partition key ו־sort key שונים, על כל הנתונים, בלי מגבלת גודל, throughput נפרד, עד 20.
+> - **LSI** = אותו partition key, sort key שונה, throughput משותף. **GSI** = partition key ו־sort key שונים, על כל הנתונים, throughput נפרד. המגבלות (10 GB, ‏5 מול 20) בהערה הסגורה ב־[[#23.5 Secondary indexes: חיפוש לפי attributes אחרים|23.5]].
 
 ## 23.7 שאלות לתרגול
 
