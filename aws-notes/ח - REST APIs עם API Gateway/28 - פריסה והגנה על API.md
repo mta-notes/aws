@@ -83,7 +83,7 @@ description: איך מפרסמים API עם stages, stage variables ו-canary de
 
 | סוג | למי | זמין ב־ |
 | --- | --- | --- |
-| **Edge-optimized** | **clients מפוזרים גלובלית**. API Gateway משתמש ב־**CloudFront distribution** משלו כדי לקצר את זמן ההלוך־חזור של בקשות ותשובות ([[ג - התשתית הגלובלית של AWS/11 - Regions ו-Availability Zones#11.6 Points of Presence\|11.6]]) | **רק REST APIs** (לא HTTP ולא WebSocket) |
+| **Edge-optimized** | **clients מפוזרים גלובלית**. API Gateway משתמש ב־**CloudFront distribution** משלו כדי לקצר את זמן ההלוך־חזור של בקשות ותשובות ([[ג - התשתית הגלובלית של AWS/10 - Regions ו-Availability Zones#10.6 Points of Presence\|10.6]]) | **רק REST APIs** (לא HTTP ולא WebSocket) |
 | **Regional** | **clients באותו Region**. מומלץ למקרים כלליים | **כל הסוגים** (REST, ‏HTTP, ‏WebSocket) |
 | **Private** | נגיש **רק מתוך ה־Amazon VPC** שלכם. ל־APIs פנימיים או ל־microservices פרטיים | **רק REST APIs** |
 
@@ -104,7 +104,7 @@ description: איך מפרסמים API עם stages, stage variables ו-canary de
 
 ## 28.6 IAM resource policies
 
-ב־**REST APIs** אפשר להשתמש ב־**IAM resource policies** כדי לשלוט בגישה ל־endpoint של ה־API. אלה resource-based policies ([[ה - אבטחת גישה עם IAM/19 - הרשאות עם IAM#19.2 מבוססת זהות מול מבוססת משאב|19.2]]).
+ב־**REST APIs** אפשר להשתמש ב־**IAM resource policies** כדי לשלוט בגישה ל־endpoint של ה־API. אלה resource-based policies ([[ה - אבטחת גישה עם IAM/18 - הרשאות עם IAM#18.2 מבוססת זהות מול מבוססת משאב|18.2]]).
 
 > [!דוגמה] לדוגמה: שתי דוגמאות
 > 1. **הרשאות IAM** שמאפשרות למשתמשים **בחשבון AWS אחר** לגשת ל־API שלכם.
@@ -124,14 +124,14 @@ description: איך מפרסמים API עם stages, stage variables ו-canary de
   - **מדינה או אזור** מסוימים.
   - **user agents** מסוימים, **בוטים רעים** ו־**content scrapers**.
 
-WAF מסנן **בקשות**. להגנה מפני מתקפות **DDoS** יש שירות נפרד, **AWS Shield**, שמופיע ב־[[ג - התשתית הגלובלית של AWS/12 - קטגוריות השירותים#12.5 אבטחה, זהויות וציות|12.5]].
+WAF מסנן **בקשות**. להגנה מפני מתקפות **DDoS** יש שירות נפרד, **AWS Shield**, שמופיע ב־[[ג - התשתית הגלובלית של AWS/11 - קטגוריות השירותים#11.5 אבטחה, זהויות וציות|11.5]].
 
 ## 28.8 CORS
 
 > [!הגדרה] CORS (Cross-Origin Resource Sharing)
 > **יכולת אבטחה של הדפדפן** ש**מגבילה בקשות HTTP בין origins**, שמתחילות מסקריפטים שרצים בדפדפן.
 
-ראינו CORS גם ב־S3 ([[ד - פתרונות אחסון עם S3/16 - ניהול גישה ל-S3#16.4 CORS|16.4]]). כאן זה אותו רעיון, על ה־API.
+ראינו CORS גם ב־S3 ([[ד - פתרונות אחסון עם S3/15 - ניהול גישה ל-S3#15.4 CORS|15.4]]). כאן זה אותו רעיון, על ה־API.
 
 > [!הגדרה] Origin
 > **פרוטוקול + דומיין + פורט**. לכן אלה origins **שונים**:
@@ -222,7 +222,7 @@ ___
 > - D. AWS Firewall Manager
 
 > [!תשובה]- תשובה
-> התשובה: **C**. ‏AWS WAF הוא firewall לאפליקציות web ול־APIs. הוא מגן מפני פרצות נפוצות, וחוסם בקשות לפי המקור שלהן, למשל טווחי IP (ראה [[#28.7 AWS WAF|28.7]]). פורסים אותו על API Gateway, וגם CloudFront משתמש בו (ראה [[ג - התשתית הגלובלית של AWS/11 - Regions ו-Availability Zones#11.6 Points of Presence|11.6]]).
+> התשובה: **C**. ‏AWS WAF הוא firewall לאפליקציות web ול־APIs. הוא מגן מפני פרצות נפוצות, וחוסם בקשות לפי המקור שלהן, למשל טווחי IP (ראה [[#28.7 AWS WAF|28.7]]). פורסים אותו על API Gateway, וגם CloudFront משתמש בו (ראה [[ג - התשתית הגלובלית של AWS/10 - Regions ו-Availability Zones#10.6 Points of Presence|10.6]]).
 > - **D:** ‏Firewall Manager לא מסנן בקשות בעצמו, אלא מנהל באופן מרכזי חוקי WAF בכמה חשבונות.
 > - **A:** ‏Shield מגן מפני מתקפות DDoS.
 > - **B:** ‏GuardDuty מזהה איומים לפי הפעילות בחשבון.
@@ -243,8 +243,8 @@ ___
 > - E. Configure the S3 bucket for static website hosting
 
 > [!תשובה]- תשובה
-> התשובות: **D** ו־**E**. הדף מגיע מהדומיין של האתר ב־S3, וה־API נמצא בדומיין אחר, אז ה־**API** צריך לתמוך ב־CORS (ראה [[#28.8 CORS|28.8]]). כדי שהטופס יוגש כאתר, מגדירים את ה־bucket ל**אירוח אתר סטטי** (ראה [[ד - פתרונות אחסון עם S3/14 - יצירת buckets#14.3 גישה ל־bucket עם URL|14.3]]).
-> - **A:** ‏CORS על ה־bucket מתיר לדומיינים אחרים לגשת **ל־bucket** (ראה [[ד - פתרונות אחסון עם S3/16 - ניהול גישה ל-S3#16.4 CORS|16.4]]). כאן הבקשה החוצה הולכת ל־API.
+> התשובות: **D** ו־**E**. הדף מגיע מהדומיין של האתר ב־S3, וה־API נמצא בדומיין אחר, אז ה־**API** צריך לתמוך ב־CORS (ראה [[#28.8 CORS|28.8]]). כדי שהטופס יוגש כאתר, מגדירים את ה־bucket ל**אירוח אתר סטטי** (ראה [[ד - פתרונות אחסון עם S3/13 - יצירת buckets#13.3 גישה ל־bucket עם URL|13.3]]).
+> - **A:** ‏CORS על ה־bucket מתיר לדומיינים אחרים לגשת **ל־bucket** (ראה [[ד - פתרונות אחסון עם S3/15 - ניהול גישה ל-S3#15.4 CORS|15.4]]). כאן הבקשה החוצה הולכת ל־API.
 > - **B:** אין יתרון בשרת EC2 בשביל דף סטטי.
 > - **C:** הבעיה היא לא מכסה.
 >

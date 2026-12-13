@@ -103,7 +103,7 @@ DynamoDB שומר נתונים ב**טבלאות**. כל טבלה מכילה **פ
 עד עכשיו ראינו מה רואים מבחוץ: טבלה, פריטים ו־keys. מה קורה מתחת? DynamoDB לא שומר טבלה גדולה במקום אחד, אלא מחלק אותה ל־**partitions**, וכל פריט יושב באחד מהם.
 
 > [!הגדרה] Partition
-> **הקצאה של אחסון** לטבלה, על כונני **SSD** (solid state drives), שמשוכפלת **אוטומטית על פני כמה Availability Zones** ב־Region ([[ג - התשתית הגלובלית של AWS/11 - Regions ו-Availability Zones#11.4 Availability Zones|11.4]]).
+> **הקצאה של אחסון** לטבלה, על כונני **SSD** (solid state drives), שמשוכפלת **אוטומטית על פני כמה Availability Zones** ב־Region ([[ג - התשתית הגלובלית של AWS/10 - Regions ו-Availability Zones#10.4 Availability Zones|10.4]]).
 
 את ניהול ה־partitions DynamoDB עושה **לגמרי בעצמו**: אין צורך להקים אותם או לתחזק אותם. זה חלק ממה ש"שירות מנוהל" אומר ([[א - מושגי ענן/05 - מודל האחריות המשותפת#5.1 מי אחראי על מה|5.1]]).
 

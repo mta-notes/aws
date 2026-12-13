@@ -1,11 +1,11 @@
 ---
 publish: true
-url: s3-storage/14-creating-buckets
+url: s3-storage/13-creating-buckets
 description: הכללים לשמות של buckets, בחירת Region ל-bucket, גישה ל-bucket עם virtual-host-style URL, ומבנה תיקיות עם prefixes.
 ---
-# חלק 14: יצירת buckets
+# חלק 13: יצירת buckets
 
-## 14.1 שמות של buckets
+## 13.1 שמות של buckets
 
 כשיוצרים S3 bucket נותנים לו שם, ויש כללים:
 
@@ -21,9 +21,9 @@ description: הכללים לשמות של buckets, בחירת Region ל-bucket, 
 > [!מלכודת] אי אפשר לשנות שם
 > אחרי שיוצרים bucket **אי אפשר לשנות את השם שלו**, אז בוחרים בזהירות.
 
-## 14.2 בחירת Region ל־bucket
+## 13.2 בחירת Region ל־bucket
 
-כשיוצרים bucket **חייבים לציין Region**. בבחירה שוקלים את מה שיכול להשפיע על הנתונים ב־bucket ([[ג - התשתית הגלובלית של AWS/11 - Regions ו-Availability Zones#11.3 איך בוחרים Region|כמו שראינו בפרק 11.3]]):
+כשיוצרים bucket **חייבים לציין Region**. בבחירה שוקלים את מה שיכול להשפיע על הנתונים ב־bucket ([[ג - התשתית הגלובלית של AWS/10 - Regions ו-Availability Zones#10.3 איך בוחרים Region|כמו שראינו בפרק 10.3]]):
 
 - **Latency**
 - **עלות**
@@ -32,7 +32,7 @@ description: הכללים לשמות של buckets, בחירת Region ל-bucket, 
 > [!מלכודת] גם Region אי אפשר לשנות
 > אחרי שיוצרים bucket **אי אפשר לשנות את ה־Region שלו**.
 
-## 14.3 גישה ל־bucket עם URL
+## 13.3 גישה ל־bucket עם URL
 
 ניגשים ל־bucket דרך ה־**S3 console** או באופן תכנותי. בנוסף, לכל אובייקט יש כתובת (**URL**) משלו.
 
@@ -66,7 +66,7 @@ https://my-photos.s3.eu-west-1.amazonaws.com/cat.jpg
 
 (כשמשתמשים ב־bucket כדי **לארח אתר סטטי**, האתר מקבל כתובת נוספת, שונה במקצת: במקום `s3` כתוב `s3-website`.)
 
-## 14.4 מבנה תיקיות עם prefixes
+## 13.4 מבנה תיקיות עם prefixes
 
 **ב־S3 אין באמת תיקיות.** ב־bucket יש רק אובייקטים, זה לצד זה, ולכל אחד key. כשה־key מכיל `/`, ה־console **מציג** את זה כאילו יש תיקיות.
 
@@ -87,7 +87,7 @@ https://my-photos.s3.eu-west-1.amazonaws.com/cat.jpg
 > - לכל אובייקט יש **URL**. ב־**virtual-host-style** שם ה־bucket הוא חלק מהדומיין. אתר סטטי מקבל כתובת של `s3-website` (רק HTTP), וצריך להפעיל אירוח ולתת הרשאת קריאה ציבורית.
 > - **אין באמת תיקיות:** יש רק keys. **Prefix** הוא התחלה של key, ושאילתה עם prefix מחזירה רק את האובייקטים שמתחילים בו.
 
-## 14.5 שאלות לתרגול
+## 13.5 שאלות לתרגול
 
 > [!שאלה|ltr] Question 1
 > Which storage service can be used as a low-cost option for hosting static websites?
@@ -98,7 +98,7 @@ https://my-photos.s3.eu-west-1.amazonaws.com/cat.jpg
 > - D. Amazon S3
 
 > [!תשובה]- תשובה
-> התשובה: **D**. מגדירים S3 bucket לאירוח אתר סטטי, מעלים אליו את קבצי האתר, וניגשים אליו ב־URL של `s3-website` (ראה [[#14.3 גישה ל־bucket עם URL|14.3]]).
+> התשובה: **D**. מגדירים S3 bucket לאירוח אתר סטטי, מעלים אליו את קבצי האתר, וניגשים אליו ב־URL של `s3-website` (ראה [[#13.3 גישה ל־bucket עם URL|13.3]]).
 > - **A:** ‏Glacier הוא ארכיון, והשליפה ממנו לא מיידית.
 > - **B** ו־**C:** מסד נתונים ומערכת קבצים, לא אירוח אתרים.
 >

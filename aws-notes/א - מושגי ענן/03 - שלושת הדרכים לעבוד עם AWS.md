@@ -42,7 +42,7 @@ description: שלוש הדרכים לעבוד עם AWS (Management Console, CLI 
 > [!הגדרה] AWS Command Line Interface (CLI)
 > כלי לעבודה עם AWS בפקודות מהטרמינל, ב־Linux, ב־macOS או ב־Windows. אפשר להריץ פקודה אחת בכל פעם, או לאסוף כמה פקודות לסקריפט.
 
-ה־AWS CLI הוא כלי **קוד פתוח**, ועם הגדרה מינימלית מקבלים בו יכולות **שקולות ל־Console**. לפני הפקודה הראשונה מגדירים לו פרטי גישה עם `aws configure` ([[ה - אבטחת גישה עם IAM/18 - מבוא ל-IAM#18.5 איפה שומרים פרטי גישה: קובץ credentials ו־profiles|18.5]]).
+ה־AWS CLI הוא כלי **קוד פתוח**, ועם הגדרה מינימלית מקבלים בו יכולות **שקולות ל־Console**. לפני הפקודה הראשונה מגדירים לו פרטי גישה עם `aws configure` ([[ה - אבטחת גישה עם IAM/17 - מבוא ל-IAM#17.5 איפה שומרים פרטי גישה: קובץ credentials ו־profiles|17.5]]).
 
 לכל פקודה ב־AWS CLI יש מבנה קבוע:
 
@@ -109,7 +109,7 @@ aws ec2 run-instances --cli-input-json file://./lcf/webserver.json
 **באיזה Region ה־SDK עובד?** כל שירות רץ ב־Region מסוים, ולכן ה־SDK צריך לדעת באיזה. יש שתי דרכים:
 
 - **ב־client עצמו:** מציינים את ה־Region כשיוצרים אותו, למשל `boto3.client('dynamodb', region_name='us-east-1')`. כדי לעבוד עם כמה Regions יוצרים client נפרד לכל אחד.
-- **Region ברירת מחדל:** נקבע בקובץ ההגדרות `~/.aws/config`, בשורה כמו `region=us-west-2`, וה־SDK משתמש בו כשה־client לא קיבל Region. שימו לב: זה הקובץ `config`, ולא `credentials`, שבו שומרים את פרטי הגישה ([[ה - אבטחת גישה עם IAM/18 - מבוא ל-IAM#18.5 איפה שומרים פרטי גישה: קובץ credentials ו־profiles|18.5]]).
+- **Region ברירת מחדל:** נקבע בקובץ ההגדרות `~/.aws/config`, בשורה כמו `region=us-west-2`, וה־SDK משתמש בו כשה־client לא קיבל Region. שימו לב: זה הקובץ `config`, ולא `credentials`, שבו שומרים את פרטי הגישה ([[ה - אבטחת גישה עם IAM/17 - מבוא ל-IAM#17.5 איפה שומרים פרטי גישה: קובץ credentials ו־profiles|17.5]]).
 
 > [!אמלק] אמל"ק
 > - **שלוש דרכים לעבוד:** Management Console (ממשק גרפי), CLI (פקודות) ו־SDK (מתוך הקוד). אפשר גם לקרוא ל־API ישירות. CLI ו־SDK הם **ניהול תכנותי**, שמתאים לסקריפטים.
@@ -204,7 +204,7 @@ ___
 > [!תשובה]- תשובה
 > התשובה: **C**. ה־Console הוא ממשק גרפי בדפדפן (ראה [[#3.1 AWS Management Console|3.1]]): מפעילים את ה־instance, מסתכלים על ההגדרות ומוחקים אותו, בלי להכין כלום מראש.
 > - **B:** ‏SDK צריך סביבת פיתוח ושפת תכנות מותקנות (ראה [[#3.4 AWS SDK|3.4]]).
-> - **D:** את ה־CLI צריך להתקין ולהגדיר לו פרטי גישה עם `aws configure` (ראה [[ה - אבטחת גישה עם IAM/18 - מבוא ל-IAM#18.5 איפה שומרים פרטי גישה: קובץ credentials ו־profiles|18.5]]).
+> - **D:** את ה־CLI צריך להתקין ולהגדיר לו פרטי גישה עם `aws configure` (ראה [[ה - אבטחת גישה עם IAM/17 - מבוא ל-IAM#17.5 איפה שומרים פרטי גישה: קובץ credentials ו־profiles|17.5]]).
 > - **A:** צריך קודם לכתוב template מלא.
 >
 > מקור: [שאלות הדוגמה החינמיות של CertSafari למבחן Cloud Practitioner (CLF-C02)](https://www.certsafari.com/aws/cloud-practitioner-foundational/practice-questions), שאלה 15 (בניסוח חופשי).
@@ -241,7 +241,7 @@ ___
 > [!תשובה]- תשובה
 > התשובה: **A**. מציינים את ה־Region **כשיוצרים את ה־client**, למשל עם `region_name` (ראה [[#3.4 AWS SDK|3.4]]).
 > - **B:** אפשר לציין Region, בשתי דרכים (ראה [[#3.4 AWS SDK|3.4]]).
-> - **C:** ‏`AWS_PROFILE` בוחר איזה **profile** להשתמש בו (ראה [[ה - אבטחת גישה עם IAM/18 - מבוא ל-IAM#18.5 איפה שומרים פרטי גישה: קובץ credentials ו־profiles|18.5]]), לא Region.
+> - **C:** ‏`AWS_PROFILE` בוחר איזה **profile** להשתמש בו (ראה [[ה - אבטחת גישה עם IAM/17 - מבוא ל-IAM#17.5 איפה שומרים פרטי גישה: קובץ credentials ו־profiles|17.5]]), לא Region.
 > - **D:** לפי הקורס, Region ברירת המחדל נקבע בקובץ `~/.aws/config`. קובץ ה־`credentials` מיועד לפרטי הגישה.
 >
 > מקור: ה־Knowledge Check של הקורס (AWS Academy Cloud Development).
@@ -260,6 +260,6 @@ ___
 > [!תשובה]- תשובה
 > התשובה: **A**, **B** ו־**C**. שלוש הדרכים לעבוד עם ה־API של AWS הן ה־Console, ה־CLI וה־SDKs (ראה [[#3.1 AWS Management Console|3.1]], [[#3.2 AWS CLI|3.2]] ו־[[#3.4 AWS SDK|3.4]]).
 > - **D:** ‏X-Ray עוקב אחרי בקשות שעוברות באפליקציה ומציג מפה של הרכיבים (ראה [[ט - Serverless עם Lambda/34 - ניטור ודיבוג#34.4 AWS X-Ray|34.4]]). הוא לא דרך לקרוא ל־API.
-> - **E:** ‏CloudTrail **רושם** קריאות API (ראה [[ג - התשתית הגלובלית של AWS/12 - קטגוריות השירותים#12.8 ניהול ומשילות|12.8]]), ולא דרך לשלוח אותן.
+> - **E:** ‏CloudTrail **רושם** קריאות API (ראה [[ג - התשתית הגלובלית של AWS/11 - קטגוריות השירותים#11.8 ניהול ומשילות|11.8]]), ולא דרך לשלוח אותן.
 >
 > מקור: ה־Knowledge Check של הקורס (AWS Academy Cloud Development).
