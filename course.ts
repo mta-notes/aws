@@ -14,7 +14,7 @@ const site = await createSite({
   color: "#c2410c",
 
   hero: {
-    lead: "ממושגי הענן, התמחור והתשתית הגלובלית, דרך S3, IAM ו-Cognito, ועד DynamoDB, API Gateway ו-Lambda. כל החומר מהמצגות, מסודר לפי פרקים, עם צילומי מסך מהשקפים.",
+    lead: "ממושגי הענן, התמחור והתשתית הגלובלית, דרך S3, IAM ו-Cognito, ועד DynamoDB, API Gateway, Lambda, EC2 ו-FastAPI. כל החומר מהמצגות, מסודר לפי פרקים, עם צילומי מסך מהשקפים.",
   },
 })
 
